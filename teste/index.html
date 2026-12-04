@@ -2904,7 +2904,8 @@
     e.preventDefault();
     const texto = ci.value.trim(); if (!texto) return;
     const r = S.postsMap.get(postAberto) || postAbertoDados; if (!r) return;
-    if (Date.now() - ultimoComentario < 5000) { $("#comsAviso").textContent = "Espera uns segundinhos pra comentar de novo."; $("#comsAviso").hidden = false; return; }
+    const faltaC = Math.ceil((5000 - (Date.now() - ultimoComentario)) / 1000);
+    if (faltaC > 0) { $("#comsAviso").textContent = "Dá pra comentar de novo em " + faltaC + " s."; $("#comsAviso").hidden = false; return; }
     // Monta a lista de marcações: escolhidas na lista ou nomes conhecidos sem ambiguidade
     const mencoes = [];
     for (const m of texto.matchAll(/@([\p{L}\d_]+)/gu)) {
