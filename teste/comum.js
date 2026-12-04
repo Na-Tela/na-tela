@@ -166,8 +166,8 @@ function visto(ts) {
   const t = ms(ts); if (!t) return "";
   const d = Date.now() - t;
   if (d < ONLINE_MS) return "Online agora";
-  if (d < 60 * 60 * 1000) return "Visto há " + Math.round(d / 60000) + " min";
-  if (d < 24 * 60 * 60 * 1000) return "Visto há " + Math.round(d / 3600000) + " h";
+  if (d < 60 * 60 * 1000) return "Visto há " + Math.floor(d / 60000) + " min";
+  if (d < 24 * 60 * 60 * 1000) return "Visto há " + Math.floor(d / 3600000) + " h";
   if (d < 48 * 60 * 60 * 1000) return "Visto ontem";
   return "Visto em " + new Date(t).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
 }
