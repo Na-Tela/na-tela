@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>Telão · Trela</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="estilo.css?v=202612042022">
+<link rel="stylesheet" href="estilo.css?v=202612042110">
 <style>
   html,body{height:100%;overflow:hidden;background:#09060d;margin:0}
   /* --u = 1% da largura do telão (16:9). O JS ajusta; este é só o valor inicial. */
@@ -159,6 +159,11 @@
   .vivo .vi-rot{flex:none;font-family:var(--f-mono);font-size:calc(var(--u) * 1.15);letter-spacing:.16em;text-transform:uppercase;color:var(--c,var(--neon));margin-right:calc(var(--u) * 1.4)}
   .vivo .vi-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 calc(var(--u) * 1.9)/1.1 var(--f-body)}
   .vivo .vi-txt.troca{animation:viTroca .5s ease-out}
+  .vivo .vi-rolo{display:inline-block}
+  .vivo .vi-txt.rola{text-overflow:clip}
+  .vivo .vi-txt.rola .vi-rolo{animation:viRola var(--dur,6s) ease-in-out infinite alternate}
+  @keyframes viRola{0%,18%{transform:none}82%,100%{transform:translateX(var(--dx,0))}}
+  @media (prefers-reduced-motion:reduce){.vivo .vi-txt.rola .vi-rolo{animation:none}.vivo .vi-txt.rola{text-overflow:ellipsis}.vivo .vi-rolo{display:inline}}
   @keyframes viTroca{from{opacity:0;transform:translateY(calc(var(--u) * 1))}to{opacity:1;transform:none}}
   .vivo .vi-cta{flex:none;font-family:var(--f-mono);font-size:calc(var(--u) * 1.05);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-left:calc(var(--u) * 1.4)}
   .selo-ev{background:var(--c2,var(--neon));color:#140c1b}
@@ -383,11 +388,11 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="config.js?v=202612042022"></script>
+<script src="config.js?v=202612042110"></script>
 <script>window.SESSAO_EQUIPE = true;</script>
-<script src="marca.js?v=202612042022"></script>
-<script src="comum.js?v=202612042022"></script>
-<script src="equipe.js?v=202612042022"></script>
+<script src="marca.js?v=202612042110"></script>
+<script src="comum.js?v=202612042110"></script>
+<script src="equipe.js?v=202612042110"></script>
 <script>
   // Escrito sem recursos novos de JavaScript pra rodar em navegador de Smart TV
   const $ = id => document.getElementById(id);
@@ -837,8 +842,16 @@
     box.style.setProperty("--c", e.m.cor);
     $("viIc").innerHTML = e.m.ic;
     const t = $("viTxt");
-    if (e.k === "contagem") { const d = ateDe(e.c); t.innerHTML = escHtml(e.m.titulo(e.c)) + ' <span class="cont-tv">' + (d ? faltam(d) : "") + "</span>"; }
-    else t.textContent = (e.k === "roleta" ? "Regra da vez: " : e.m.rotulo + ": ") + e.m.titulo(e.c);
+    if (e.k === "contagem") { t.dataset.txt = ""; t.classList.remove("rola"); const d = ateDe(e.c); t.innerHTML = escHtml(e.m.titulo(e.c)) + ' <span class="cont-tv">' + (d ? faltam(d) : "") + "</span>"; }
+    else {
+      // Texto comprido não fica cortado com "…": ele desliza devagar pra mostrar o resto
+      const txt = (e.k === "roleta" ? "Regra da vez: " : e.m.rotulo + ": ") + e.m.titulo(e.c);
+      if (t.dataset.txt !== txt) {
+        t.dataset.txt = txt; t.classList.remove("rola");
+        const r = document.createElement("span"); r.className = "vi-rolo"; r.textContent = txt; t.replaceChildren(r);
+        requestAnimationFrame(() => { const dx = r.scrollWidth - t.clientWidth; if (dx > 4) { t.style.setProperty("--dx", -dx + "px"); t.style.setProperty("--dur", Math.max(4.5, dx / 70).toFixed(1) + "s"); t.classList.add("rola"); } });
+      }
+    }
     $("viCta").textContent = e.k === "contagem" ? "" : (evs.length > 1 ? (viAtual % evs.length + 1) + "/" + evs.length + " · " : "") + "Participa pelo app";
     if (trocar) { t.classList.remove("troca"); void t.offsetWidth; t.classList.add("troca"); }
   }

@@ -160,6 +160,8 @@ button.pill{color:var(--cerveja)}
 .tema[aria-pressed="true"] .chk{background:var(--cerveja);border-color:var(--cerveja)}
 .tema[aria-pressed="true"] .chk::after{content:"✓";display:grid;place-items:center;font-size:11px;font-weight:800;height:100%}
 .tema.hot b{color:#ff8fc2}
+@media (max-width:359px){.temas{grid-template-columns:1fr}}
+
 .tema:disabled{opacity:.6;cursor:default}
 .text{font-weight:800;font-size:clamp(22px,6.4vw,27px);line-height:1.22;letter-spacing:-.3px;text-wrap:balance;flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
 .text .lead{font-family:var(--f-display);font-weight:400;font-size:.78em;color:var(--tinta-2);letter-spacing:0}
@@ -235,6 +237,11 @@ button.pill{color:var(--cerveja)}
 .score th{color:var(--nevoa);font-weight:700;font-size:12px;text-align:right;padding:4px 6px}
 .score th:first-child{text-align:left}
 .score td{padding:7px 6px;border-top:1px solid var(--linha);text-align:right}
+.score td.sai{width:36px;padding:2px 0 2px 4px}
+.score td.sai .x{width:auto;min-width:32px;padding:0 6px;font-size:13px}
+.score td.sai .x.arma{background:var(--tomate,#e5482f);color:#fff;font-weight:800}
+.sai-dica{margin:6px 0 0;font-size:12.5px;color:var(--nevoa)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .score td:first-child{text-align:left;font-weight:700;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .danger{border:0;border-radius:12px;padding:12px;background:transparent;border:1px solid var(--tomate);color:#ff8f7d;font-weight:800}
 .confirm{display:flex;gap:8px}
@@ -469,6 +476,7 @@ span.st-ok{font-size:13px;font-weight:700;flex:none}
     <div>
       <h4>Placar</h4>
       <table class="score" id="scoreTable"></table>
+      <p class="sai-dica" id="saiDica" hidden>Alguém foi embora? Toca no ✕ do lado do nome.</p>
     </div>
     <div id="rulesWrap">
       <h4>Regras valendo</h4>
@@ -1064,6 +1072,21 @@ function nextPlayer(){
   if(g.first==null) g.first=g.turn; else if(g.turn===g.first) g.round++;
   return S.players[g.turn];
 }
+// Alguém foi embora no meio da partida (jogo num celular só)
+function saiuDaRoda(id){
+  var g=S.game, i=-1;
+  S.players.forEach(function(p,k){ if(p.id===id) i=k; });
+  if(!g||i<0||S.players.length<=2) return;
+  var nome=S.players[i].name, n;
+  S.players.splice(i,1); n=S.players.length;
+  if(g.turn>=i) g.turn--;
+  if(g.turn<0) g.turn=n-1;
+  if(g.first!=null){ if(g.first>i) g.first--; else if(g.first===i) g.first=i%n; }
+  if(g.bag) g.bag=g.bag.filter(function(x){ return x!==id; });
+  var era=g.cur&&(g.cur.pid===id||g.cur.tid===id), daVez=g.cur&&g.cur.pid===id;
+  save(); toast(nome+" saiu da roda.");
+  if(era){ closeAll(); draw(daVez); } else { renderMenu(); renderGame(false); }
+}
 function pickTarget(exceptId){
   var others=S.players.filter(function(p){ return p.id!==exceptId; });
   var min=Math.min.apply(null,others.map(function(p){return p.targeted;}));
@@ -1311,10 +1334,12 @@ function openOv(id){ $(id).hidden=false; var f=$(id).querySelector("button,input
 function closeAll(){ ["ovMenu","ovHow","ovAmigos"].forEach(function(id){ $(id).hidden=true; }); resetEnd(); }
 function renderMenu(){
   var g=S.game; if(!g) return;
-  $("scoreTable").innerHTML='<tr><th>Jogador</th><th>Pontos</th><th>Doses</th><th>Pulos</th></tr>'+
+  var podeTirar=!ON && S.players.length>2;
+  $("scoreTable").innerHTML='<tr><th>Jogador</th><th>Pontos</th><th>Doses</th><th>Pulos</th>'+(podeTirar?'<th><span class="sr">Saiu</span></th>':'')+'</tr>'+
     S.players.slice().sort(function(a,b){return b.did-a.did;}).map(function(p){
-      return '<tr><td>'+esc(p.name)+'</td><td>'+p.did+'</td><td>'+p.drank+'</td><td>'+p.skips+'</td></tr>';
+      return '<tr><td>'+esc(p.name)+'</td><td>'+p.did+'</td><td>'+p.drank+'</td><td>'+p.skips+'</td>'+(podeTirar?'<td class="sai"><button type="button" class="x" data-sai="'+p.id+'" aria-label="'+esc(p.name)+' saiu da roda">✕</button></td>':'')+'</tr>';
     }).join("");
+  $("saiDica").hidden=!podeTirar;
   $("rulesWrap").hidden=!g.rules.length;
   $("rulesList").innerHTML=g.rules.map(function(r,i){ return '<li><span>'+esc(r.t)+'</span><button type="button" class="x" data-rule="'+i+'" aria-label="Encerrar regra">✕</button></li>'; }).join("");
   $("menuTitle").textContent="Pausa · rodada "+g.round;
@@ -1348,6 +1373,10 @@ document.addEventListener("click",function(e){
     if(ON&&k!=="som") salvarCfgMesa(); else save();
     renderSetup(); if(k==="som"&&+v) { audio(); sfx("did"); } return; }
   if((b=t.closest("[data-act]"))){ act(b.getAttribute("data-act"), b.getAttribute("data-w")); return; }
+  if((b=t.closest("[data-sai]"))){
+    // 1º toque pede confirmação, 2º tira da roda
+    if(!b.classList.contains("arma")){ Array.prototype.forEach.call(document.querySelectorAll("[data-sai].arma"),function(x){ x.classList.remove("arma"); x.textContent="✕"; }); b.classList.add("arma"); b.textContent="Tirar"; return; }
+    saiuDaRoda(b.getAttribute("data-sai")); return; }
   if((b=t.closest("[data-rule]"))){ if(ON){ tirarRegraOnline(+b.getAttribute("data-rule")); return; } S.game.rules.splice(+b.getAttribute("data-rule"),1); save(); renderMenu(); renderGame(false); return; }
   if(t.closest("#btnTimer")){ startTimer($("btnTimer")); return; }
   if(t.closest("#btnEnd")){ $("endArea").innerHTML='<p style="margin-bottom:8px">Encerrar agora e ver o resultado?</p><div class="confirm"><button class="ghost" type="button" id="btnEndNo">Continuar jogando</button><button class="danger" type="button" id="btnEndYes">Ver resultado</button></div>'; return; }
@@ -1848,8 +1877,8 @@ if(hot && hot.ready) hot.ready(boot); else boot(hot && hot.data || {});
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="config.js?v=202612042022"></script>
-<script src="marca.js?v=202612042022"></script>
-<script src="comum.js?v=202612042022"></script>
+<script src="config.js?v=202612042110"></script>
+<script src="marca.js?v=202612042110"></script>
+<script src="comum.js?v=202612042110"></script>
 </body>
 </html>
