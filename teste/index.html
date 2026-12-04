@@ -602,6 +602,10 @@
   .perfil-topo p{margin:0;font-size:13px;color:var(--muted)}
   .perfil-topo p.on{color:var(--ok)}
   .acoes-p{display:flex;gap:8px;width:100%}
+  .seguranca-p{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:4px;font-size:13px;color:var(--muted)}
+  .seguranca-p button{background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;padding:8px 4px;cursor:pointer}
+  .check-s{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0;font-family:var(--f-body);margin:0;cursor:pointer}
+  .folha .check-s input{width:18px;height:18px;flex:none;accent-color:var(--laranja)}
   .acoes-p .bt{flex:1}
   .dia-p{font:700 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lilas);margin:4px 0 -4px}
   .mais-p{width:36px;height:36px;padding:0;font-size:18px;letter-spacing:0}
@@ -937,6 +941,16 @@
     try { await pegarToken(); toast(EU.uid, "Pronto! Tu vai ser avisado no celular mesmo com o Trela fechado."); return true; }
     catch (e) { console.warn("[Trela] push", e); erroToast(e && e.code === "permission-denied" ? "Não deu pra salvar: as regras do banco precisam ser publicadas." : "Não deu pra ativar agora. Tenta de novo. (" + String((e && (e.code || e.message)) || "erro").slice(0, 60) + ")"); return false; }
   }
+  // Sair da conta: tira este celular das notificações dela (senão os avisos da conta
+  // continuam chegando aqui mesmo depois de sair, e quem entrar depois no mesmo celular vê)
+  async function esquecerAparelho(uid) {
+    const tok = pushToken; pushToken = null; guardado.salvar("trela-push-token", null);
+    if (tok && uid) await db.doc("tokens/" + uid + "/aparelhos/" + tok).delete().catch(() => {});
+  }
+  async function sairDaConta() {
+    await esquecerAparelho(EU && EU.uid);
+    auth.signOut();
+  }
   // Faixa embaixo do logo: some quando a notificação está ligada
   const notifBloqueada = () => "Notification" in window && Notification.permission === "denied";
   function desenharPush() {
@@ -971,7 +985,7 @@
   });
   function janelaPush(depois, tentativa) {
     const seguir = () => { if (depois) depois(); };
-    if (!EU || ehIOS || !pushConfigurado() || pushLigado()) return seguir();   // iPhone: sem notificação no celular, só o sino
+    if (!EU || ehIOS || !pushConfigurado() || pushLigado() || ("Notification" in window && Notification.permission === "granted")) return seguir();   // iPhone: sem notificação no celular, só o sino
     // outra janela aberta (convite de drink, match...): espera ela fechar e aparece depois
     if (!$("#veu").hidden) { if ((tentativa || 0) < 40) setTimeout(() => janelaPush(depois, (tentativa || 0) + 1), 3000); return; }
     if (pushDispensadoAgora) return seguir();
@@ -1158,20 +1172,20 @@
   function bt(txt, cls, f) { const b = el("button", "bt" + (cls ? " " + cls : ""), txt); b.type = "button"; b.onclick = f; return b; }
   let toastT;
   function toast(uid, texto, aoTocar) {
-    const t = $("#toast"); t.replaceChildren(avatar(uid, "p"), el("span", "", texto)); t.hidden = false;
+    const t = $("#toast"); t.style.borderColor = ""; t.replaceChildren(avatar(uid, "p"), el("span", "", texto)); t.hidden = false;
     t.onclick = () => { t.hidden = true; aoTocar && aoTocar(); };
     clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3500);
   }
   // Aviso do sistema (reserva, agenda): ícone do sino + título
   function toastSistema(a, aoTocar) {
-    const t = $("#toast"), ic = el("span", "av p"); ic.style.setProperty("--c", "var(--neon)"); ic.style.color = "#140c1b";
+    const t = $("#toast"), ic = el("span", "av p"); t.style.borderColor = ""; ic.style.setProperty("--c", "var(--neon)"); ic.style.color = "#140c1b";
     ic.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC_SINO[a.sub] || IC_SINO.geral) + "</svg>";
     t.replaceChildren(ic, el("span", "", a.titulo + (a.texto ? (/[.!?]$/.test(a.titulo) ? " " : ". ") + a.texto : ""))); t.hidden = false;
     t.onclick = () => { t.hidden = true; aoTocar && aoTocar(); };
     clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 7000);
   }
   function toastEvento(e) {
-    const t = $("#toast"), ic = el("span", "av p"); ic.innerHTML = e.m.ic.replace('width="22" height="22"', 'width="16" height="16"'); ic.style.setProperty("--c", e.m.cor); ic.style.color = "#140c1b";
+    const t = $("#toast"), ic = el("span", "av p"); t.style.borderColor = ""; ic.innerHTML = e.m.ic.replace('width="22" height="22"', 'width="16" height="16"'); ic.style.setProperty("--c", e.m.cor); ic.style.color = "#140c1b";
     t.replaceChildren(ic, el("span", "", "Começou: " + e.m.rotulo + " · " + e.m.titulo(e.c))); t.hidden = false;
     t.onclick = () => { t.hidden = true; abrirEvento(e.k); };
     clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 5000);
@@ -1484,7 +1498,7 @@
     const chamarDicas = () => auth.currentUser && auth.currentUser.getIdToken().then(t => fetch("/api/dicas", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ base: BASE_APP }) })).catch(() => {});
     const tDicas = setInterval(chamarDicas, 10 * 60 * 1000); setTimeout(chamarDicas, 90 * 1000); parar.push(() => clearInterval(tDicas));
     // Notificações no celular: cartão de convite e token sempre em dia
-    setTimeout(() => { desenharPush(); if (pushLigado() && pushPossivel()) pegarToken().catch(() => {}); }, 1500);
+    setTimeout(() => { if (!ehIOS && pushPossivel() && Notification.permission === "granted") pegarToken().then(desenharPush).catch(() => {}); desenharPush(); }, 1500);
 
     // Tenho interesse: os meus interesses e os matches
     parar.push(db.collection("interesses").where("de", "==", uid).onSnapshot(q => {
@@ -1627,7 +1641,7 @@
         EU.nome = n; marcarPresenca(); fecharFolha(); redesenhar();
       }),
       ...extras,
-      bt("Sair", "perigo", () => { fecharFolha(); auth.signOut(); }),
+      bt("Sair", "perigo", () => { fecharFolha(); sairDaConta(); }),
       Object.assign(bt("Excluir minha conta", "", confirmarExclusao), { style: "border:0;color:var(--muted);text-decoration:underline;padding:6px" })]);
   }
 
@@ -1673,8 +1687,15 @@
       apagarTudo(db.collection("bloqueios").where("de", "==", uid)),
       apagarTudo(db.collection("avisos").doc(uid).collection("itens")),
       apagarTudo(db.collection("telao").where("autor", "==", uid)),
+      apagarTudo(db.collection("interesses").where("de", "==", uid)),
+      apagarTudo(db.collection("matches").where("membros", "array-contains", uid)),
+      apagarTudo(db.collection("curtidas").where("de", "==", uid)),
+      apagarTudo(db.collection("karaoke").where("autor", "==", uid)),
+      apagarTudo(db.collection("bingos").where("de", "==", uid)),
+      apagarTudo(db.collection("tokens").doc(uid).collection("aparelhos")),
       db.doc("avatares/" + uid).delete().catch(() => {})
     ]);
+    pushToken = null; guardado.salvar("trela-push-token", null);
     await db.doc("usuarios/" + uid).delete().catch(() => {});
     await u.delete();
     guardado.salvar("trela-reagi", {});
@@ -1726,8 +1747,9 @@
     const texto = $("#texto").value.trim();
     if (tipo === "recado" && texto.length < 2) return status("Escreve o recado antes de mandar.", "erro");
     if (tipo === "foto" && !foto) return status("Escolhe uma foto antes de mandar.", "erro");
-    if (Date.now() - ultimoEnvio < 30000) return status("Calma! Espera uns segundinhos pra mandar outro.", "erro");
-    $("#enviar").disabled = true;
+    const falta = Math.ceil((30000 - (Date.now() - ultimoEnvio)) / 1000);
+    if (falta > 0) return status("Calma! Dá pra mandar outro em " + falta + " s.", "erro");
+    $("#enviar").disabled = true; $("#enviar").textContent = tipo === "foto" ? "Mandando a foto…" : "Mandando…";
     try {
       const base = { tipo, autor: EU.uid, nome: EU.nome, texto, cor, criado: agoraServidor() };
       // Foto vai direto pro telão; só a legenda passa pelo filtro
@@ -1744,10 +1766,10 @@
       ultimoEnvio = Date.now();
       $("#texto").value = ""; contar();
       if (tipo === "foto") { foto = null; $("#foto").value = ""; $("#fotoCam").value = ""; $("#fotoPrev").hidden = true; $("#fotoTxt").hidden = false; $("#fotoTxt").textContent = "Toca aqui ou usa os botões abaixo"; }
-      telaoId ? acompanhar(telaoId) : aguardarAprovacao(filaId, tipo);
+      telaoId ? acompanhar(telaoId, tipo) : aguardarAprovacao(filaId, tipo);
     } catch (err) {
       status("Não deu pra enviar. Confere a internet e tenta de novo.", "erro");
-    } finally { $("#enviar").disabled = false; }
+    } finally { $("#enviar").disabled = false; $("#enviar").textContent = "Mandar pro telão"; }
   });
 
   // Retorno: posição na fila e tempo
@@ -1756,20 +1778,21 @@
   function aguardarAprovacao(filaId, t) {
     pararRastreio();
     status(`<b>Recebido!</b>${t === "foto" ? "A foto" : "O recado"} passa pela equipe antes. Se for aprovado, aparece aqui quando estiver chegando a vez.`);
-    pararAcomp = db.collection("telao").where("deFila", "==", filaId).limit(1).onSnapshot(s => { if (!s.empty) acompanhar(s.docs[0].id); }, () => {});
+    pararAcomp = db.collection("telao").where("deFila", "==", filaId).limit(1).onSnapshot(s => { if (!s.empty) acompanhar(s.docs[0].id, t); }, () => {});
   }
-  function acompanhar(telaoId) {
+  function acompanhar(telaoId, t) {
     pararRastreio();
+    const foto = t === "foto";
     let estado = null, jaApareceu = false;
     status("<b>Foi!</b>Entrando na fila do telão…");
     const desenhar = () => {
       if (!estado) return;
       if (estado.atual === telaoId) { jaApareceu = true; return status("<b>Tá no telão agora!</b>Olha pra TV!", "agora"); }
-      if (jaApareceu) { pararRastreio(); return status("<b>Já passou!</b>Ele volta de vez em quando durante a noite. Manda outro?"); }
+      if (jaApareceu) { pararRastreio(); return status(foto ? "<b>Já passou!</b>Ela volta de vez em quando durante a noite. Manda outra?" : "<b>Já passou!</b>Ele volta de vez em quando durante a noite. Manda outro?"); }
       const i = (estado.proximos || []).indexOf(telaoId);
       if (i < 0) return status("<b>Foi!</b>Entrando na fila do telão…");
       const resta = Math.max(0, estado.dur - (Date.now() - (ms(estado.inicio) || Date.now())) / 1000) + i * estado.dur;
-      status(`<b>${resta < 5 ? "É o próximo!" : "Aparece em ~" + Math.ceil(resta / 5) * 5 + " s"}</b>Teu recado é o ${i + 1}º da fila`);
+      status(`<b>${resta < 5 ? "É o próximo!" : "Aparece em ~" + Math.ceil(resta / 5) * 5 + " s"}</b>${foto ? "Tua foto é a " + (i + 1) + "ª" : "Teu recado é o " + (i + 1) + "º"} da fila`);
     };
     pararAcomp = db.doc("estado/telao").onSnapshot(s => { estado = s.exists ? s.data() : null; desenhar(); }, () => {});
     relogio = setInterval(desenhar, 1000);
@@ -1858,10 +1881,12 @@
         } catch (e) { erroToast("Não deu pra pedir agora. Tenta de novo."); }
       }), bt("Cancelar", "", fecharFolha)]);
   }
+  const postsVisiveis = () => S.posts.filter(r => !r.autor || !S.bloqueados.has(r.autor));
   function renderFeed() {
-    $("#feedCount").textContent = S.posts.length ? S.posts.length + " na noite" : "";
-    if (!S.posts.length) return $("#feed").replaceChildren(el("div", "vazio", "Nada por aqui ainda. Manda o primeiro recado da noite!"));
-    $("#feed").replaceChildren(...S.posts.filter(r => !r.autor || !S.bloqueados.has(r.autor)).map(postCard));
+    const lista = postsVisiveis();
+    $("#feedCount").textContent = lista.length ? lista.length + " na noite" : "";
+    if (!lista.length) return $("#feed").replaceChildren(el("div", "vazio", "Nada por aqui ainda. Manda o primeiro recado da noite!"));
+    $("#feed").replaceChildren(...lista.map(postCard));
   }
   function reagir(r, k, b) {
     if (reagi[r.id] && reagi[r.id][k]) return;
@@ -1929,7 +1954,7 @@
     if (roletaChave && chave !== roletaChave) {
       // espera o telão terminar de girar (uns 5 s) pra revelar junto
       setTimeout(() => {
-        const t = $("#toast"), ic = el("span", "av p"); ic.innerHTML = EVENTOS.roleta.ic.replace('width="22" height="22"', 'width="16" height="16"'); ic.style.setProperty("--c", EVENTOS.roleta.cor); ic.style.color = "#140c1b";
+        const t = $("#toast"), ic = el("span", "av p"); t.style.borderColor = ""; ic.innerHTML = EVENTOS.roleta.ic.replace('width="22" height="22"', 'width="16" height="16"'); ic.style.setProperty("--c", EVENTOS.roleta.cor); ic.style.color = "#140c1b";
         t.replaceChildren(ic, el("span", "", "Nova regra: " + r.texto)); t.hidden = false;
         t.onclick = () => { t.hidden = true; abrirEvento("roleta"); };
         clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 7000);
@@ -2167,7 +2192,7 @@
       bt("Hoje não", "", () => { fecharFolha(); seguir(); })]);
   }
   function desenharAberto() { const on = abertoAgora(EU); $("#gvAberto").checked = on; $("#gvAbertoBox").classList.toggle("on", on); desenharPush(); }
-  $("#gvSair").onclick = () => { fecharMenu(); auth.signOut(); };
+  $("#gvSair").onclick = () => { fecharMenu(); sairDaConta(); };
   document.querySelectorAll(".gv-item[data-ir]").forEach(b => b.onclick = () => {
     const d = b.dataset.ir; fecharMenu();
     if (d === "eventos") abrirEventos();
@@ -2539,7 +2564,7 @@
   const karaokeAgora = () => S.karaoke.filter(x => x.status === "cantando")[0] || null;
   const karaokeProximo = () => karaokeFila()[0] || null;
   function toastKaraoke(texto) {
-    const t = $("#toast"), ic = el("span", "av p"); ic.innerHTML = EVENTOS.karaoke.ic.replace('width="22" height="22"', 'width="16" height="16"'); ic.style.setProperty("--c", EVENTOS.karaoke.cor); ic.style.color = "#140c1b";
+    const t = $("#toast"), ic = el("span", "av p"); t.style.borderColor = ""; ic.innerHTML = EVENTOS.karaoke.ic.replace('width="22" height="22"', 'width="16" height="16"'); ic.style.setProperty("--c", EVENTOS.karaoke.cor); ic.style.color = "#140c1b";
     t.replaceChildren(ic, el("span", "", texto)); t.hidden = false;
     t.onclick = () => { t.hidden = true; abrirEvento("karaoke"); };
     clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 7000);
@@ -2805,7 +2830,7 @@
     const feedTop = $("#feedTitle").offsetTop - hs.scrollTop;
     $("#fade").classList.toggle("some", noFim);
     $("#mais").classList.toggle("some", noFim);
-    $("#maisTxt").textContent = feedTop > hs.clientHeight - 60 ? "Rolou hoje" + (S.posts.length ? " · " + S.posts.length : "") : "Tem mais";
+    $("#maisTxt").textContent = feedTop > hs.clientHeight - 60 ? "Rolou hoje" + (postsVisiveis().length ? " · " + postsVisiveis().length : "") : "Tem mais";
   }
   hs.addEventListener("scroll", checarMais, { passive: true });
   window.addEventListener("resize", checarMais);
@@ -2905,7 +2930,7 @@
       // Avisa quem foi marcado
       mencoes.forEach(m => db.collection("avisos").doc(m.uid).collection("itens").add({ tipo: "mencao", de: EU.uid, deNome: EU.nome, postId: r.id, texto: alvoTexto, criado: agoraServidor(), lida: false })
         .then(ref => avisarCelular({ tipo: "aviso", dono: m.uid, id: ref.id })).catch(() => {}));
-    } catch (err) { $("#comsAviso").textContent = "Não deu pra enviar. Tenta de novo."; $("#comsAviso").hidden = false; }
+    } catch (err) { if (!ci.value) ci.value = texto; ultimoComentario = 0; $("#comsAviso").textContent = "Não deu pra enviar. Confere a internet e tenta de novo."; $("#comsAviso").hidden = false; }
   });
 
   // ================= GALERA =================
@@ -2955,6 +2980,31 @@
     if (S.amizades.has(uid)) await desfazerAmizade(uid);
   }
   const desbloquear = uid => db.doc("bloqueios/" + EU.uid + "_" + uid).delete().catch(() => {});
+  function confirmarBloqueio(uid) {
+    const nome = perfil(uid).nome;
+    folha([el("h4", "", "Bloquear " + nome + "?"),
+      el("p", "", nome + " não vai conseguir te mandar pedido de amizade, interesse nem drink, e some do teu Rolou hoje e do Quem tá no Trela. " + nome + " não fica sabendo. Dá pra desbloquear depois no perfil."),
+      bt("Bloquear", "perigo", async () => {
+        fecharFolha(); await bloquear(uid);
+        toast(uid, nome + " foi bloqueado(a)."); if (telaAtual() === "tPerfil") renderPerfil(); redesenhar();
+      }),
+      bt("Cancelar", "", fecharFolha)]);
+  }
+  function denunciarPerfil(uid) {
+    const nome = perfil(uid).nome;
+    const motivo = el("textarea"); motivo.maxLength = 300; motivo.placeholder = "Conta pra equipe o que aconteceu (opcional)"; motivo.setAttribute("aria-label", "O que aconteceu");
+    motivo.style.cssText = "min-height:80px;resize:vertical";
+    const blq = el("label", "check-s"), cx = el("input"); cx.type = "checkbox"; cx.checked = true; blq.append(cx, " Bloquear " + nome + " também");
+    const env = bt("Mandar denúncia", "perigo", async () => {
+      env.disabled = true; env.textContent = "Mandando…";
+      try {
+        await db.collection("denuncias").add({ de: EU.uid, deNome: EU.nome, contra: uid, contraNome: String(nome).slice(0, 40), texto: ("Pelo perfil: " + (motivo.value.trim() || "sem detalhes")).slice(0, 500), criado: agoraServidor() });
+        if (cx.checked) await bloquear(uid);
+        folha([el("h4", "", "Denúncia enviada"), el("p", "", "A equipe do Trela recebeu" + (cx.checked ? " e " + nome + " foi bloqueado(a) pra ti." : ".") + " Se for urgente, fala com alguém no balcão."), bt("Ok", "sim", () => { fecharFolha(); if (telaAtual() === "tPerfil") renderPerfil(); })]);
+      } catch (e) { env.disabled = false; env.textContent = "Mandar denúncia"; erroToast("Não deu pra denunciar agora. Tenta de novo."); }
+    });
+    folha([el("h4", "", "Denunciar " + nome + "?"), el("p", "", "Só a equipe do Trela vê. " + nome + " não fica sabendo quem denunciou."), motivo, blq, env, bt("Cancelar", "", fecharFolha)]);
+  }
 
   function linhaPessoa(uid, sub, subCls, extra, ponto, aoTocar) {
     const row = el("div", "pessoa");
@@ -3107,6 +3157,13 @@
     topo.append(acoes);
     if (abertoAgora(p)) topo.insertBefore(el("span", "tag-aberto", "Aberto pra conhecer gente"), acoes);
     if (relacao(p.id) !== "bloqueado") topo.append(blocoSocial(p));
+    // Segurança: bloquear e denunciar direto do perfil (antes só dava pelo chat, e só com amigos)
+    if (relacao(p.id) !== "bloqueado") {
+      const seg = el("div", "seguranca-p");
+      const bl = el("button", "", "Bloquear"); bl.type = "button"; bl.onclick = () => confirmarBloqueio(p.id);
+      const dn = el("button", "", "Denunciar"); dn.type = "button"; dn.onclick = () => denunciarPerfil(p.id);
+      seg.append(bl, el("span", "", "·"), dn); topo.append(seg);
+    }
     const out = [topo];
     if (postsPerfil === null) out.push(el("div", "vazio-s", "Carregando posts…"));
     else if (!postsPerfil.length) out.push(el("div", "secao", "Ainda não postou nada"));
