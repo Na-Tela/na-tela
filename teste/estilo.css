@@ -19,7 +19,9 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--lilas);outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,[role="button"]:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--lilas);outline-offset:2px}
+/* toque: sem a espera do toque duplo (zoom) nos botões e links */
+a,button,summary,label,input,select,textarea,[role="button"]{touch-action:manipulation}
 .logo{font-family:var(--f-logo);color:var(--neon);line-height:.9;text-shadow:0 0 6px var(--neon),0 0 22px rgba(255,63,164,.55)}
 .logo img{display:block;height:1.3em;width:auto;max-width:100%}
 #tLogin .logo img,.cortina .logo img,.carregando .logo img{margin:0 auto}

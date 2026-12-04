@@ -48,7 +48,8 @@ body{margin:0;background:var(--garrafa);color:var(--texto);font-family:var(--f-b
   -webkit-tap-highlight-color:transparent;min-height:100%}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--cerveja);outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--cerveja);outline-offset:2px}
+a,button,summary,label,input,textarea{touch-action:manipulation}
 .bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
   background:radial-gradient(600px 380px at 50% -80px,rgba(169,92,242,.22),transparent 70%)}
 .bg i{position:absolute;bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid rgba(255,63,164,.25);
@@ -84,10 +85,11 @@ textarea.field{min-height:96px;resize:vertical;font-size:15px;line-height:1.4}
 .x:hover{background:var(--garrafa-3);color:var(--texto)}
 .empty{color:var(--nevoa);font-size:14px;margin:0;padding:10px 4px}
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.mode{position:relative;border:2px solid var(--linha);background:var(--garrafa);border-radius:14px;padding:12px 10px 12px;text-align:left;display:flex;flex-direction:column;gap:4px;min-width:0}
-.mode b{font-family:var(--f-display);font-weight:400;font-size:17px;line-height:1;padding-right:22px;overflow-wrap:anywhere}
-@media (max-width:420px){.mode{padding-top:30px}.mode b{padding-right:0}}
-@media (max-width:340px){.mode{padding-left:8px;padding-right:8px}.mode b{font-size:15px}}
+.mode{position:relative;border:2px solid var(--linha);background:var(--garrafa);border-radius:14px;padding:12px 10px 12px;text-align:left;display:flex;flex-direction:column;gap:4px;min-width:0;container-type:inline-size}
+/* nome do nível nunca parte no meio: a letra diminui pra caber na largura do cartão */
+.mode b{font-family:var(--f-display);font-weight:400;font-size:min(17px,calc((100cqi - 22px) / 4.9));line-height:1;padding-right:22px;overflow-wrap:break-word}
+@media (max-width:420px){.mode{padding-top:30px}.mode b{padding-right:0;font-size:min(17px,calc(100cqi / 4.9))}}
+@media (max-width:340px){.mode{padding-left:8px;padding-right:8px}}
 .mode span{font-size:12.5px;color:var(--nevoa);line-height:1.3}
 .mode .chk{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;border:2px solid var(--linha);display:grid;place-items:center;font-size:11px;color:var(--tinta)}
 .mode[aria-pressed="true"]{border-color:var(--cerveja);background:var(--garrafa-3)}
@@ -153,14 +155,15 @@ button.pill{color:var(--cerveja)}
 .lvl.aniversario,.lvl.universitario,.lvl.firma{color:#7a3fc4}
 .temas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .tema{position:relative;border:2px solid var(--linha);background:var(--garrafa);border-radius:14px;padding:11px 12px;text-align:left;display:flex;flex-direction:column;gap:3px;min-width:0;color:inherit;font:inherit;cursor:pointer}
-.tema b{font-family:var(--f-display);font-weight:400;font-size:16px;line-height:1.05;padding-right:22px;overflow-wrap:anywhere}
+.tema b{font-family:var(--f-display);font-weight:400;font-size:16px;line-height:1.05;padding-right:22px;overflow-wrap:break-word}
 .tema span{font-size:12.5px;color:var(--nevoa);line-height:1.3}
 .tema .chk{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;border:2px solid var(--linha)}
 .tema[aria-pressed="true"]{border-color:var(--cerveja);background:var(--garrafa-3)}
 .tema[aria-pressed="true"] .chk{background:var(--cerveja);border-color:var(--cerveja)}
 .tema[aria-pressed="true"] .chk::after{content:"✓";display:grid;place-items:center;font-size:11px;font-weight:800;height:100%}
 .tema.hot b{color:#ff8fc2}
-@media (max-width:359px){.temas{grid-template-columns:1fr}}
+/* celular: um baralho por linha, pra o nome caber inteiro */
+@media (max-width:459px){.temas{grid-template-columns:1fr}}
 
 .tema:disabled{opacity:.6;cursor:default}
 .text{font-weight:800;font-size:clamp(22px,6.4vw,27px);line-height:1.22;letter-spacing:-.3px;text-wrap:balance;flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
@@ -310,7 +313,7 @@ span.st-ok{font-size:13px;font-weight:700;flex:none}
     <a class="volta" href="./">&lsaquo; Voltar pro Trela</a>
     <div class="brand">
       <div>
-        <h1 class="logo">Encara<em>ou</em>Bebe</h1>
+        <h1 class="logo">Encara<br><em>ou</em>Bebe</h1>
         <p class="tagline">O jogo da roda. Encare o desafio ou pague a dose.</p>
       </div>
       <button class="iconbtn" type="button" id="btnHowSetup" aria-label="Como jogar">?</button>
@@ -322,7 +325,8 @@ span.st-ok{font-size:13px;font-weight:700;flex:none}
       <button type="button" class="no" id="btnDiscard">Descartar</button>
     </div>
 
-    <div class="block mesa" id="mesaBox" hidden></div>
+    <!-- já vem com o conteúdo de quem não entrou, pra a página não pular quando o JS carrega -->
+    <div class="block mesa" id="mesaBox"><h2>Jogar com os amigos do app</h2><p class="hint">Entra no app do Trela pra convidar teus amigos. Cada um acompanha no próprio celular.</p><a class="ghost" href="./" style="text-align:center;text-decoration:none">Entrar no app</a></div>
 
     <div class="block">
       <h2 id="rodaTitulo">Quem está na roda <small id="pCount"></small></h2>
@@ -1877,8 +1881,8 @@ if(hot && hot.ready) hot.ready(boot); else boot(hot && hot.data || {});
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="config.js?v=202612042110"></script>
-<script src="marca.js?v=202612042110"></script>
-<script src="comum.js?v=202612042110"></script>
+<script src="config.js?v=202612042238"></script>
+<script src="marca.js?v=202612042238"></script>
+<script src="comum.js?v=202612042238"></script>
 </body>
 </html>

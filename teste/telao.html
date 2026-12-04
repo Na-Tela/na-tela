@@ -7,11 +7,11 @@
 <meta name="robots" content="noindex">
 <title>Telão · Trela</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="estilo.css?v=202612042110">
+<link rel="stylesheet" href="estilo.css?v=202612042238">
 <style>
   html,body{height:100%;overflow:hidden;background:#09060d;margin:0}
   /* --u = 1% da largura do telão (16:9). O JS ajusta; este é só o valor inicial. */
-  :root{--u:10px}
+  :root{--u:10px;--u:min(1vw,1.7778vh);--u:min(1vw,1.7778dvh)}   /* já nasce no tamanho certo, sem a tela pular */
   body{display:flex;align-items:center;justify-content:center}
   .tv{position:relative;width:calc(var(--u) * 100);height:calc(var(--u) * 56.25);overflow:hidden;cursor:none;flex:none}
   .glow{position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(60% 70% at 15% 10%,rgba(169,92,242,.28),transparent 60%),radial-gradient(50% 60% at 95% 100%,rgba(255,63,164,.22),transparent 60%)}
@@ -313,7 +313,7 @@
   .giro-box.revela .roda-wrap{width:calc(var(--u) * 14);height:calc(var(--u) * 14)}
   .giro-box.revela .giro-tit{font-size:calc(var(--u) * 5.6);animation:sobeTx .7s ease-out both}
   .giro-tit .nova{display:block;font-family:var(--f-mono);font-size:calc(var(--u) * 1.6);letter-spacing:.2em;color:var(--ok);margin-bottom:calc(var(--u) * 1)}
-  .cortina{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;overflow:auto;background:rgba(9,6,13,.92);z-index:5;cursor:default;padding:16px}
+  .cortina{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;overflow:auto;background:rgba(9,6,13,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:5;cursor:default;padding:16px}
   .cortina > div > * + *{margin-top:12px}
   .cortina > div{display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:440px;text-align:center}
   .cortina p{color:var(--muted);margin:0;font-size:14px}
@@ -388,11 +388,11 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="config.js?v=202612042110"></script>
+<script src="config.js?v=202612042238"></script>
 <script>window.SESSAO_EQUIPE = true;</script>
-<script src="marca.js?v=202612042110"></script>
-<script src="comum.js?v=202612042110"></script>
-<script src="equipe.js?v=202612042110"></script>
+<script src="marca.js?v=202612042238"></script>
+<script src="comum.js?v=202612042238"></script>
+<script src="equipe.js?v=202612042238"></script>
 <script>
   // Escrito sem recursos novos de JavaScript pra rodar em navegador de Smart TV
   const $ = id => document.getElementById(id);
