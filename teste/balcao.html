@@ -68,6 +68,15 @@
   .dk .bts .ok{background:#ff7a2e;border-color:#ff7a2e;color:#1a0b05}
   @media (max-width:560px){.dk{grid-template-columns:minmax(0,1fr)}.dk .bts button{flex:1}}
   .vazio{color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:10px;padding:16px;text-align:center}
+  /* Atalhos pras partes do balcão (fica preso no topo ao rolar) */
+  .atalhos{position:-webkit-sticky;position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:10px 16px;background:rgba(12,8,16,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .atalhos::-webkit-scrollbar{display:none}
+  .atalhos a{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font:700 13px/1 var(--f-body);white-space:nowrap}
+  .atalhos a em{font-style:normal;font:700 11px/1 var(--f-mono);background:var(--laranja);color:#1a0b05;border-radius:999px;padding:3px 6px}
+  .atalhos a em:empty{display:none}
+  .atalhos a.pendente{border-color:var(--laranja)}
+  .atalhos a[data-n="acLigadas"] em{background:var(--neon);color:#1d0612}
+  #secFila,#secDen,#secTelao,#secAcoes,#formBar,#blocoCasa,#formAviso,#drinksBox{scroll-margin-top:64px}
 
   /* ---------- Ações especiais ---------- */
   .acoes-esp{display:flex;flex-direction:column;gap:14px}
@@ -165,6 +174,7 @@
   @media (max-width:700px){
     /* No celular: o que pede ação primeiro, formulários depois */
     .painel{gap:22px}
+    .atalhos{order:-1;margin:0 -14px;padding:10px 14px}
     .topo,.cols{display:contents}
     .o-drinks{order:0}.o-fila{order:1}.o-den{order:2}.o-acoes{order:3}.o-recado{order:4}.o-aviso{order:4}.o-casa{order:4}.o-noite{order:5}.o-telao{order:6}
     body{padding:16px 14px calc(32px + env(safe-area-inset-bottom))}
@@ -234,6 +244,17 @@
   <div id="porta"></div>
 
   <div class="painel" id="painel" hidden>
+    <!-- Atalhos: a página é comprida (no celular passa de 6.000 px). Os números mostram o que está esperando a equipe. -->
+    <nav class="atalhos" id="atalhos" aria-label="Ir para">
+      <a href="#secFila" data-n="nFila">Pra decidir<em></em></a>
+      <a href="#secDen" data-n="nDen">Denúncias<em></em></a>
+      <a href="#drinksBox" data-n="drinksN" data-se="drinksBox" hidden>Drinks<em></em></a>
+      <a href="#secAcoes" data-n="acLigadas">Ações<em></em></a>
+      <a href="#formBar">Recado</a>
+      <a href="#blocoCasa">Foto da casa</a>
+      <a href="#formAviso">Aviso</a>
+      <a href="#secTelao">No telão</a>
+    </nav>
     <div class="topo">
       <form class="bloco trela o-recado" id="formBar" novalidate>
         <h2>Recado do Trela</h2>
@@ -290,7 +311,7 @@
       <p class="anunciado" id="drinksMsg" role="status"></p>
     </section>
 
-    <section class="acoes-esp o-acoes" aria-labelledby="tituloAcoes">
+    <section class="acoes-esp o-acoes" id="secAcoes" aria-labelledby="tituloAcoes">
       <header class="ac-cab">
         <div><h2 id="tituloAcoes">Ações especiais</h2><p>Liga só o que vai rolar na noite. Participações, votos e pedidos zeram às 6h, junto com a noite.</p></div>
         <div class="ac-todos">
@@ -424,16 +445,41 @@
     </section>
 
     <div class="cols">
-      <div class="o-fila"><h3>Pra decidir <span id="nFila"></span></h3><div class="lista" id="fila"></div></div>
-      <div class="o-den">
+      <div class="o-fila" id="secFila"><h3>Pra decidir <span id="nFila"></span></h3><div class="lista" id="fila"></div></div>
+      <div class="o-den" id="secDen">
         <h3>Denúncias <span id="nDen"></span></h3><div class="lista" id="denuncias"></div>
         <h3 style="margin-top:20px">Contas suspensas</h3><div class="lista" id="suspensos"></div>
       </div>
-      <div class="o-telao"><h3>No telão</h3><div class="lista" id="telao"></div></div>
+      <div class="o-telao" id="secTelao"><h3>No telão</h3><div class="lista" id="telao"></div></div>
     </div>
   </div>
   <footer class="lennon-pe" data-marca-lennon></footer>
 </div>
+<script>
+// Atalhos do balcão: copia os números de cada parte (fila, denúncias, drinks, ações ligadas) pro atalho
+(function () {
+  var nav = document.getElementById("atalhos"); if (!nav) return;
+  var links = nav.querySelectorAll("a");
+  function atualizar() {
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i], fonte = a.getAttribute("data-n"), se = a.getAttribute("data-se");
+      if (se) { var alvo = document.getElementById(se), esc = !alvo || alvo.hidden; if (a.hidden !== esc) a.hidden = esc; }
+      if (!fonte) continue;
+      var f = document.getElementById(fonte), m = f ? (f.textContent || "").match(/\d+/) : null;
+      var n = m ? +m[0] : 0, em = a.querySelector("em");
+      var txt = n ? String(n) : ""; if (em.textContent !== txt) em.textContent = txt;   // só mexe se mudou (senão o observador entra em laço)
+      if (fonte !== "acLigadas") a.classList.toggle("pendente", n > 0);
+    }
+  }
+  if (window.MutationObserver) new MutationObserver(atualizar).observe(document.getElementById("painel"), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
+  nav.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a") : null; if (!a) return;
+    var alvo = document.querySelector(a.getAttribute("href")); if (!alvo) return;
+    e.preventDefault(); alvo.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  atualizar();
+})();
+</script>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -586,8 +632,10 @@
       c.append(a); return c;
     }
     const c = el("div", "card alerta"); c.style.setProperty("--c", "var(--laranja)");
-    c.append(el("div", "alvo", "Conversa privada · " + d.deNome + " denunciou " + d.contraNome));
-    c.append(el("p", "", d.texto ? "“" + d.texto + "”" : "(sem mensagem)"));
+    const doPerfil = String(d.texto || "").indexOf("Pelo perfil:") === 0;
+    c.append(el("div", "alvo", (doPerfil ? "Perfil · " : "Conversa privada · ") + d.deNome + " denunciou " + d.contraNome));
+    const textoDen = doPerfil ? String(d.texto).slice(12).trim() : d.texto;
+    c.append(el("p", "", textoDen ? "“" + textoDen + "”" : "(sem mensagem)"));
     const meta = el("div", "meta"); meta.append(el("span", "tipo", "Denúncia"), el("span", "", horaDe(d.criado))); c.append(meta);
     const a = el("div", "acoes");
     a.append(botao("Suspender " + d.contraNome, "perigo", async () => {
