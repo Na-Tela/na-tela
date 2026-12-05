@@ -181,6 +181,19 @@
     .logo{font-size:40px}
     .acoes button{padding:13px 8px}
   }
+  /* ===== Visual novo do balcão (só /teste) =====
+     No computador o que pede decisão (Pra decidir, Denúncias, No telão) vinha lá no fim, depois das Ações especiais.
+     Agora fica logo embaixo dos atalhos, numa faixa de triagem, igual já era no celular. */
+  @media (min-width:701px){
+    .atalhos{order:-2}
+    .cols{order:-1;background:linear-gradient(180deg,rgba(169,92,242,.07),transparent 80%);border:1px solid var(--line);border-radius:18px;padding:16px}
+  }
+  .bloco,.acao,.ac-todos{border-radius:18px}
+  .bloco h2{letter-spacing:.01em}
+  h3{display:flex;align-items:center;gap:8px}
+  .o-fila h3::before,.o-den h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
+  .o-fila h3:has(span:not(:empty))::before,.o-den h3:has(span:not(:empty))::before{background:#E63B2E;box-shadow:0 0 8px #E63B2E}
+  .card{border-radius:14px}
   /* ===== Abertura do Na Tela =====
      1) os cantos formam um quadrado com o ponto no meio  2) o quadro se abre e aparece "na tela"
      3) "na tela" vira assinatura embaixo e o neon do bar acende dentro do quadro  4) os cantos correm até as bordas e o app aparece */

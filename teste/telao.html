@@ -341,16 +341,67 @@
     #ligar{font-size:34px;padding:22px}
   }
   .auto{font-size:14px;color:var(--muted)}
+
+  /* =====================================================================
+     Visual novo do telão (só /teste), no espírito "Repouso Neon" da Na Tela:
+     fundo fundo com grade de cruzinhas, moldura de cantos amarelos (fita de palco),
+     ponto vermelho de "no ar" com relógio, e o recado assentado no centro.
+     ===================================================================== */
+  .tv{background:#09060d}
+  /* cruz miúda a cada 5% da largura, sumindo nas bordas */
+  .grade-tv{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;opacity:.5;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M25 21.5v7M21.5 25h7' stroke='%23fff' stroke-opacity='.28' stroke-width='1'/%3E%3C/svg%3E") 0 0/calc(var(--u) * 5) calc(var(--u) * 5);
+    -webkit-mask-image:radial-gradient(85% 75% at 50% 50%,#000 25%,transparent 85%);mask-image:radial-gradient(85% 75% at 50% 50%,#000 25%,transparent 85%)}
+  /* moldura: os quatro cantos amarelos da marca, por dentro da borda */
+  .moldura-tv{position:absolute;left:calc(var(--u) * 1.6);right:calc(var(--u) * 1.6);top:calc(var(--u) * 1.6);bottom:calc(var(--u) * 1.9);pointer-events:none;z-index:2;--l:calc(var(--u) * 2.2);--e:calc(var(--u) * .28);
+    background:
+      linear-gradient(var(--fita),var(--fita)) left top/var(--l) var(--e) no-repeat,linear-gradient(var(--fita),var(--fita)) left top/var(--e) var(--l) no-repeat,
+      linear-gradient(var(--fita),var(--fita)) right top/var(--l) var(--e) no-repeat,linear-gradient(var(--fita),var(--fita)) right top/var(--e) var(--l) no-repeat,
+      linear-gradient(var(--fita),var(--fita)) left bottom/var(--l) var(--e) no-repeat,linear-gradient(var(--fita),var(--fita)) left bottom/var(--e) var(--l) no-repeat,
+      linear-gradient(var(--fita),var(--fita)) right bottom/var(--l) var(--e) no-repeat,linear-gradient(var(--fita),var(--fita)) right bottom/var(--e) var(--l) no-repeat;opacity:.85}
+  :root{--fita:#FFD23F;--grava:#E63B2E}
+  .logo{font-size:calc(var(--u) * 5.2)}
+  /* canto de cima à direita: "no ar" com o relógio, e o nome da noite embaixo */
+  .noite{display:flex;flex-direction:column;align-items:flex-end}
+  .noite .no-ar{display:flex;align-items:center;font-family:var(--f-mono);font-size:calc(var(--u) * 1.15);letter-spacing:.18em;color:var(--ink)}
+  .noite .no-ar i{width:calc(var(--u) * .9);height:calc(var(--u) * .9);border-radius:50%;background:var(--grava);margin-right:calc(var(--u) * .8);box-shadow:0 0 calc(var(--u) * .9) var(--grava);animation:noAr 2.4s ease-in-out infinite}
+  .noite .no-ar span{color:var(--muted);margin:0 calc(var(--u) * .7)}
+  .noite .no-ar time{font-variant-numeric:tabular-nums}
+  @keyframes noAr{0%,100%{opacity:1}50%{opacity:.35}}
+  .noite b{margin-top:calc(var(--u) * .5);font-size:calc(var(--u) * 3);max-width:calc(var(--u) * 40);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* recado: um fio neon na cor do recado separa o texto de quem mandou */
+  .palco .de{position:relative;padding-top:calc(var(--u) * 1.4)}
+  .palco .de::before{content:"";position:absolute;left:0;top:0;width:calc(var(--u) * 6);height:calc(var(--u) * .25);border-radius:9px;background:var(--c,var(--neon));box-shadow:0 0 calc(var(--u) * 1.2) var(--c,var(--neon))}
+  .texto{font-size:calc(var(--u) * 5.8);text-shadow:0 0 calc(var(--u) * 2.4) rgba(0,0,0,.45)}
+  .texto.vazio{color:rgba(246,239,230,.55)}
+  /* QR: cartão com cantos amarelos e chamada mais clara */
+  .qr{border-radius:calc(var(--u) * 1.2);box-shadow:0 0 0 calc(var(--u) * .25) rgba(255,210,63,.0),0 calc(var(--u) * 1.4) calc(var(--u) * 3.6) rgba(0,0,0,.55)}
+  .qr p{font-size:calc(var(--u) * 1.55)}
+  .qr p small{display:block;margin-top:calc(var(--u) * .5);font-family:var(--f-mono);font-size:calc(var(--u) * .95);letter-spacing:.12em;color:#6b5a7c}
+  /* termômetro: mais baixo e mais leve, alinhado com o QR embaixo */
+  .termo{top:calc(var(--u) * 16)!important;bottom:calc(var(--u) * 4)!important;background:rgba(23,18,31,.72)!important;border-color:rgba(169,92,242,.4)!important}
+  /* faixa ao vivo: mesma linha de base do QR e do termômetro */
+  .vivo{background:rgba(23,18,31,.8);bottom:calc(var(--u) * 4)}
+  .com-vivo .palco{bottom:calc(var(--u) * 10)}
+  .lennon-tv{bottom:calc(var(--u) * 2.3);right:calc(var(--u) * 5)}
+  .barra{height:calc(var(--u) * .45)}
+  .barra i{box-shadow:0 0 calc(var(--u) * 1) var(--neon)}
+  /* tela de ligar: o contorno de foco do botão não encosta mais no texto de baixo */
+  #ligar{margin-bottom:10px}
+  #ligar + .auto{margin-top:18px}
+  @media (prefers-reduced-motion:reduce){.noite .no-ar i{animation:none}}
 </style>
 </head>
 <body>
 <div class="tv" id="tv">
   <div class="glow"></div>
+  <div class="grade-tv" aria-hidden="true"></div>
+  <div class="moldura-tv" aria-hidden="true"></div>
   <div class="corfundo" id="corFundo" aria-hidden="true"></div>
   <div class="flash" id="flash" aria-hidden="true"></div>
   <div class="topo">
     <div class="logo"><img src="logo.svg?v=3" alt="trela"></div>
-    <div class="noite">Hoje no Trela<b id="noite">Bem-vindos</b>
+    <div class="noite"><span class="no-ar"><i aria-hidden="true"></i>No ar<span aria-hidden="true">·</span><time id="relogio"></time></span><b id="noite">Bem-vindos</b>
     </div>
   </div>
   <div class="palco" id="palco"><div class="corpo"><p class="texto vazio">Manda o primeiro recado da noite</p></div></div>
@@ -360,7 +411,7 @@
     </div>
   <div class="lado">
     <div class="fila" id="fila" hidden>Na fila<b id="nFila">0</b></div>
-    <div class="qr"><div id="qrcode"></div><p>Escaneia e entra no Trela</p></div>
+    <div class="qr"><div id="qrcode"></div><p>Escaneia e manda teu recado<small>Aparece aqui na hora</small></p></div>
   </div>
   <div class="vivo" id="vivo" hidden><span class="vi-ic" id="viIc"></span><span class="vi-rot">Ao vivo</span><span class="vi-txt" id="viTxt"></span><span class="vi-cta" id="viCta">Participa pelo app</span></div>
   <div class="lennon-tv" data-marca-lennon="tv"></div>
@@ -493,6 +544,12 @@
     return new Set(lista.slice(0, MAX_GALERA).map(r => r.id));
   }
 
+  // Relógio do canto (hora de Brasília do aparelho), atualiza a cada 20 s
+  (function () {
+    var r = $("relogio"); if (!r) return;
+    function bate() { var d = new Date(); r.textContent = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+    bate(); setInterval(bate, 20000);
+  })();
   function iniciar() {
     db.doc("config/geral").onSnapshot(s => { $("noite").textContent = (s.exists && s.data().noite) || "Bem-vindos"; }, () => {});
     iniciarEventos();

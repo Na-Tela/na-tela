@@ -623,6 +623,77 @@
   .toast{position:absolute;left:14px;right:14px;top:calc(70px + env(safe-area-inset-top));z-index:6;background:var(--panel2);border:1px solid var(--ok);border-radius:14px;padding:11px 13px;font-size:14px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5);animation:sobeF .2s ease-out;cursor:pointer}
   .carregando{display:grid;place-items:center;height:100%;color:var(--muted)}
   @media (prefers-reduced-motion:reduce){.tela.sub,.folha,.toast,.mais i{animation:none}}
+  /* =====================================================================
+     Visual novo do app (só /teste). Ideia: o app é o "controle remoto" do telão.
+     O que tu escreve já aparece como vai sair no telão, na cor escolhida,
+     dentro da moldura de cantos amarelos da marca. Menos faixas empilhadas no topo.
+     ===================================================================== */
+  :root{--fita:#FFD23F;--grava:#E63B2E}
+  #tHome{background:radial-gradient(120% 38% at 50% -6%,rgba(169,92,242,.20),transparent 70%),var(--bg)}
+  #tHome .appbar{border-bottom:0;padding:12px 16px 8px}
+  .appbar .logo{font-size:34px}
+  .ico{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.09)}
+  /* faixas do topo: viram pílulas finas, uma embaixo da outra, sem ocupar a tela toda */
+  .push-faixa,.aovivo{width:auto;margin:0 12px 8px;border:1px solid var(--line);border-radius:14px;padding:8px 12px;min-height:44px}
+  .push-faixa{background:rgba(255,63,164,.08);border-color:rgba(255,63,164,.35);font-size:13px}
+  .aovivo{background:rgba(255,255,255,.035);font-size:13px}
+  .aovivo .av-ic{width:26px;height:26px}
+  .aovivo .av-rot{font-size:9.5px}
+  /* "quem tá no Trela": mais baixo, avatares sem tampar a letra do vizinho, texto em 2 linhas no máximo */
+  .quem-atalho{padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(255,63,164,.16),rgba(169,92,242,.16));box-shadow:inset 0 0 0 1px rgba(255,63,164,.32)}
+  .quem-atalho .pilha .av{width:32px;height:32px;font-size:13px}
+  .quem-atalho .pilha .av + .av{margin-left:-7px}
+  .quem-atalho b{font-size:18px}
+  .quem-atalho > div > span{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  /* ---- Manda pro telão: um mini telão ---- */
+  #sendForm{position:relative;gap:12px!important;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px 14px 14px}
+  #tHome #sendForm h2{display:flex;align-items:center;gap:10px;text-align:left;font-size:26px}
+  #tHome #sendForm h2::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--grava);box-shadow:0 0 0 4px rgba(230,59,46,.18)}
+  #tHome #sendForm h2 em{color:var(--c,var(--neon));text-shadow:0 0 14px var(--c,var(--neon))}
+  #sendForm .abas{background:var(--bg)}
+  #rotTexto{display:flex;justify-content:space-between}
+  #rotTexto::after{content:"Prévia do telão";color:var(--c,var(--neon));opacity:.9}
+  #texto{min-height:150px;padding:22px 18px;border-radius:14px;border:0;text-align:center;
+    font:400 25px/1.08 var(--f-display);text-transform:uppercase;letter-spacing:.01em;color:var(--c,var(--neon));caret-color:var(--ink);
+    text-shadow:0 0 18px rgba(0,0,0,.4);
+    background:
+      linear-gradient(var(--fita),var(--fita)) left 8px top 8px/14px 2px no-repeat,linear-gradient(var(--fita),var(--fita)) left 8px top 8px/2px 14px no-repeat,
+      linear-gradient(var(--fita),var(--fita)) right 8px top 8px/14px 2px no-repeat,linear-gradient(var(--fita),var(--fita)) right 8px top 8px/2px 14px no-repeat,
+      linear-gradient(var(--fita),var(--fita)) left 8px bottom 8px/14px 2px no-repeat,linear-gradient(var(--fita),var(--fita)) left 8px bottom 8px/2px 14px no-repeat,
+      linear-gradient(var(--fita),var(--fita)) right 8px bottom 8px/14px 2px no-repeat,linear-gradient(var(--fita),var(--fita)) right 8px bottom 8px/2px 14px no-repeat,
+      radial-gradient(90% 90% at 30% 70%,rgba(255,63,164,.22),transparent 70%),#09060d;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+  @supports (background:color-mix(in srgb,red 10%,blue)){
+    #texto{background:
+      linear-gradient(var(--fita),var(--fita)) left 8px top 8px/14px 2px no-repeat,linear-gradient(var(--fita),var(--fita)) left 8px top 8px/2px 14px no-repeat,
+      linear-gradient(var(--fita),var(--fita)) right 8px top 8px/14px 2px no-repeat,linear-gradient(var(--fita),var(--fita)) right 8px top 8px/2px 14px no-repeat,
+      linear-gradient(var(--fita),var(--fita)) left 8px bottom 8px/14px 2px no-repeat,linear-gradient(var(--fita),var(--fita)) left 8px bottom 8px/2px 14px no-repeat,
+      linear-gradient(var(--fita),var(--fita)) right 8px bottom 8px/14px 2px no-repeat,linear-gradient(var(--fita),var(--fita)) right 8px bottom 8px/2px 14px no-repeat,
+      radial-gradient(90% 90% at 30% 70%,color-mix(in srgb,var(--c,#ff3fa4) 30%,transparent),transparent 72%),#09060d}}
+  #texto::placeholder{color:var(--c,var(--neon));opacity:.32}
+  #texto:focus-visible{outline:2px solid var(--c,var(--lilas));outline-offset:2px}
+  .chars{margin-top:6px}
+  /* cor: bolinhas na hora, sem abrir janela */
+  .cores-linha{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cores-linha > span{flex-basis:100%;font:400 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .cores-linha > span b{color:var(--c,var(--neon));font-weight:700}
+  .cores-linha button{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--k);cursor:pointer;box-shadow:0 0 0 2px var(--panel),0 0 0 3px transparent;transition:transform .15s,box-shadow .15s}
+  .cores-linha button[aria-checked="true"]{transform:scale(1.08);box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--k),0 0 16px var(--k)}
+  #sendForm .btn{background:var(--c,var(--neon));box-shadow:0 10px 28px -12px var(--c,var(--neon));transition:background .25s,box-shadow .25s}
+  #sendForm .btn{color:#140c1b}
+  /* ---- Rolou hoje: cada post parece um pedacinho do telão ---- */
+  .feed-title{border-top:0;padding-top:6px}
+  .item{border:1px solid var(--line);border-radius:18px;padding:14px;position:relative;overflow:hidden;background:var(--panel)}
+  .item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);box-shadow:0 0 14px var(--c)}
+  .item.bar::before{background:var(--laranja);box-shadow:0 0 14px var(--laranja)}
+  /* o texto do post herdava o balão do chat (fundo cinza e largura 78%): agora é texto solto, no jeito do telão */
+  .item p.msg{background:none;max-width:none;padding:0;border-radius:0;cursor:default}
+  .item:not(.bar) p.msg{font:400 23px/1.08 var(--f-display);text-transform:uppercase;letter-spacing:.01em;color:var(--c);text-wrap:balance}
+  .item.bar p.msg{font:600 16px/1.35 var(--f-body)}
+  .reagir{background:rgba(255,255,255,.04);padding:6px 10px}
+  .comentar{border-color:rgba(255,255,255,.12)}
+  .instalar{border-color:var(--line);background:rgba(169,92,242,.08)}
+  @media (prefers-reduced-motion:reduce){.cores-linha button,#sendForm .btn{transition:none}}
 </style>
 </head>
 <body>
@@ -1717,7 +1788,24 @@
     contar();
   });
   // Cor do recado: um botão só ("Alterar cor") abre a lista; a última escolhida fica guardada no celular
-  function desenharCor() { $("#corBt").style.setProperty("--c", CORES[cor]); $("#corNome").textContent = CORES_NOME[cor]; }
+  function desenharCor() {
+    $("#corBt").style.setProperty("--c", CORES[cor]); $("#corNome").textContent = CORES_NOME[cor];
+    // a cor pinta a prévia do telão, o título e o botão de mandar
+    $("#sendForm").style.setProperty("--c", CORES[cor]);
+    const linha = $("#coresLinha");
+    if (linha) { linha.querySelector("b").textContent = CORES_NOME[cor]; linha.querySelectorAll("button").forEach(b => b.setAttribute("aria-checked", String(b.dataset.cor === cor))); }
+  }
+  // Cores em bolinhas direto no formulário (um toque troca); o botão antigo fica escondido
+  (function () {
+    const linha = el("div", "cores-linha"); linha.id = "coresLinha"; linha.setAttribute("role", "radiogroup"); linha.setAttribute("aria-label", "Cor do recado no telão");
+    const rot = el("span", "", "Cor no telão · "); rot.append(el("b", "", "")); linha.append(rot);
+    Object.keys(CORES).forEach(k => {
+      const b = el("button"); b.type = "button"; b.dataset.cor = k; b.setAttribute("role", "radio"); b.setAttribute("aria-label", CORES_NOME[k]); b.style.setProperty("--k", CORES[k]);
+      b.onclick = () => { cor = k; guardado.salvar("trela-cor", k); desenharCor(); };
+      linha.append(b);
+    });
+    $("#corBt").hidden = true; $("#corBt").after(linha);
+  })();
   cor = CORES[guardado.ler("trela-cor", "")] ? guardado.ler("trela-cor", "") : "neon"; desenharCor();
   $("#corBt").onclick = () => {
     const grade = el("div", "cor-grade");
@@ -3198,7 +3286,7 @@
     const chave = gente.map(p => p.id + (online(p) ? 1 : 0) + (abertoAgora(p) ? 1 : 0) + (p.fotoV ? ms(p.fotoV) : "")).join() + fotosPerfil.size;
     if (b.dataset.k === chave) return; b.dataset.k = chave;
     $("#quemPilha").replaceChildren(...gente.slice().sort((a, x) => (online(x) - online(a))).slice(0, 4).map(p => avatar(p.id)));
-    $("#quemAtalhoTxt").textContent = gente.length + (gente.length === 1 ? " pessoa abriu" : " pessoas abriram") + " o app hoje" + (on ? " · " + on + " online" : "") + (ab ? " · " + ab + " aberto" + (ab === 1 ? "" : "s") + " pra conhecer gente" : "") + (cardapioAtivo ? ". Marca interesse e paga um drink por aqui." : ". Marca interesse em alguém por aqui.");
+    $("#quemAtalhoTxt").textContent = gente.length + (gente.length === 1 ? " pessoa hoje" : " pessoas hoje") + (on ? " · " + on + " online" : "") + (ab ? " · " + ab + " aberto" + (ab === 1 ? "" : "s") + " pra conhecer gente" : "") + "";
   }
   $("#quemAtalho").onclick = () => abrirQuem();
   let filtroQuem = false, quemIdx = 0, quemAss = "";
