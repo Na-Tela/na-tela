@@ -25,12 +25,12 @@ a,button,summary,label,input,select,textarea,[role="button"]{touch-action:manipu
 .logo{font-family:var(--f-logo);color:var(--neon);line-height:.9;text-shadow:0 0 6px var(--neon),0 0 22px rgba(255,63,164,.55)}
 .logo img{display:block;height:1.3em;width:auto;max-width:100%}
 #tLogin .logo img,.cortina .logo img,.carregando .logo img{margin:0 auto}
-label{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+label{font-family:var(--f-body);font-weight:600;font-size:13px;letter-spacing:.01em;text-transform:none;color:var(--muted);display:block;margin-bottom:6px}
 input,textarea{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:16px/1.4 var(--f-body);border-radius:12px;padding:12px}
 textarea{resize:none;min-height:110px}
 .btn{background:var(--neon);color:#1d0612;border:0;border-radius:999px;padding:15px;font:400 21px/1 var(--f-display);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;width:100%}
 .btn:disabled{opacity:.4;cursor:not-allowed}
-.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font:700 12px/1 var(--f-body);text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 14px;font:600 13px/1 var(--f-body);cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- Marca "feito por Na Tela" ---------- */

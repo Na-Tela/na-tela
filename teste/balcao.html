@@ -7,13 +7,13 @@
 <meta name="robots" content="noindex">
 <title>Balcão · Trela</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="estilo.css?v=202612042238">
+<link rel="stylesheet" href="estilo.css?v=202612081928">
 <style>
   body{padding:20px 16px 40px}
   .wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
   header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
   .logo{font-size:48px}
-  .logo small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-shadow:none;margin-top:6px}
+  .logo small{display:block;font-family:var(--f-body);font-weight:600;font-size:13px;letter-spacing:.01em;text-transform:none;color:var(--muted);text-shadow:none;margin-top:6px}
   .login{max-width:360px;display:flex;flex-direction:column;gap:12px}
   .erro{color:var(--laranja);font-size:14px;min-height:20px}
   .painel{display:flex;flex-direction:column;gap:24px}
@@ -31,7 +31,7 @@
   .casa{border-color:var(--neon);background:linear-gradient(180deg,rgba(255,63,164,.09),transparent 60%),var(--panel)}
   .casa h2{color:var(--neon)}
   .casa-bts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .casa-bts button,.casa-env button{border-radius:12px;padding:13px 10px;font:700 14px/1.1 var(--f-body);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px}
+  .casa-bts button,.casa-env button{border-radius:12px;padding:13px 10px;font:700 15px/1.1 var(--f-body);text-transform:none;letter-spacing:0;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px}
   .casa-bts .tirar,.casa-env .mandar{background:var(--neon);border-color:var(--neon);color:#1d0612}
   .casa-bts button:disabled,.casa-env button:disabled{opacity:.5;cursor:default}
   .casa-prev{display:flex;flex-direction:column;gap:10px}
@@ -41,7 +41,7 @@
   .card .pedido-foto{font-size:13px;color:var(--ink)}
   .cartela-cx .btn{font-size:16px;padding:11px}
   .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-  h3{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:400}
+  h3{font-family:var(--f-body);font-size:14px;letter-spacing:.01em;text-transform:none;color:var(--muted);margin:0 0 10px;font-weight:400}
   .lista{display:flex;flex-direction:column;gap:10px}
   .card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
   .card.alerta{border-left-color:var(--laranja)}
@@ -52,7 +52,7 @@
   .meta .aviso{color:var(--laranja)}
   .meta .tipo{color:var(--ink)}
   .acoes{display:flex;gap:8px}
-  .acoes button{flex:1;border-radius:8px;padding:10px;font:700 12px/1.1 var(--f-body);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
+  .acoes button{flex:1;border-radius:8px;padding:10px;font:700 13px/1.1 var(--f-body);text-transform:none;letter-spacing:0;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
   .acoes .sim{background:var(--ok);border-color:var(--ok);color:#06210f}
   .acoes .perigo{border-color:var(--laranja);color:var(--laranja)}
   .drinks{border-color:#ff7a2e;background:linear-gradient(180deg,rgba(255,122,46,.08),transparent 60%),var(--panel)}
@@ -64,7 +64,7 @@
   .dk p{margin:2px 0 0;font-size:13px;color:var(--muted)}
   .dk p em{font-style:normal;color:var(--ink);font-weight:700}
   .dk .bts{display:flex;gap:6px}
-  .dk .bts button{border-radius:10px;padding:10px 12px;font:700 12px/1.1 var(--f-body);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
+  .dk .bts button{border-radius:10px;padding:10px 12px;font:700 13px/1.1 var(--f-body);text-transform:none;letter-spacing:0;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
   .dk .bts .ok{background:#ff7a2e;border-color:#ff7a2e;color:#1a0b05}
   @media (max-width:560px){.dk{grid-template-columns:minmax(0,1fr)}.dk .bts button{flex:1}}
   .vazio{color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:10px;padding:16px;text-align:center}
@@ -85,7 +85,7 @@
   .ac-todos{--c:var(--neon);display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
   .ac-todos.ligada{border-color:var(--neon);box-shadow:0 0 0 1px var(--neon) inset}
   .ac-todos b{display:block;font:700 15px/1.2 var(--f-body)}
-  .ac-todos span#acLigadas{display:block;font:400 10px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+  .ac-todos span#acLigadas{display:block;font:600 12px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--muted);margin-top:5px}
   .ac-todos.ligada span#acLigadas{color:var(--neon)}
   @media (max-width:700px){.ac-todos{width:100%;justify-content:space-between}}
   .acoes-esp > header h2{font-family:var(--f-display);font-weight:400;font-size:28px;text-transform:uppercase;margin:0}
@@ -105,7 +105,7 @@
   .chave input:checked + span{background:var(--c,var(--neon))}
   .chave input:checked + span::after{transform:translateX(22px)}
   .chave input:focus-visible + span{outline:2px solid var(--lilas);outline-offset:2px}
-  .estado{font:400 10px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px;display:block}
+  .estado{font:600 12px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--muted);margin-top:6px;display:block}
   .acao.ligada .estado{color:var(--c,var(--neon))}
   .campos{display:flex;flex-direction:column;gap:10px}
   .campos .dupla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
@@ -114,10 +114,10 @@
   .campos textarea{min-height:64px;resize:vertical}
   select{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:15px/1.4 var(--f-body);border-radius:12px;padding:10px 12px}
   .acao-bts{display:flex;flex-wrap:wrap;gap:8px}
-  .acao-bts button,.acao-bts a{flex:1 1 auto;text-align:center;text-decoration:none;border-radius:10px;padding:11px 12px;font:700 12px/1.1 var(--f-body);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
+  .acao-bts button,.acao-bts a{flex:1 1 auto;text-align:center;text-decoration:none;border-radius:10px;padding:11px 12px;font:700 13px/1.1 var(--f-body);text-transform:none;letter-spacing:0;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
   .acao-bts .forte{background:var(--c,var(--neon));border-color:var(--c,var(--neon));color:#140c1b}
   .acao-bts button:disabled{opacity:.4;cursor:default}
-  .sub-t{font:400 10px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:4px 0 0}
+  .sub-t{font:600 12px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--muted);margin:4px 0 0}
   .ranking{display:flex;flex-direction:column;gap:8px}
   .rk{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px 8px 8px}
   .rk.top{border-color:var(--c,var(--neon));background:rgba(255,63,164,.07)}
@@ -128,8 +128,8 @@
   .rk .quem b{display:block;font-size:14px}
   .rk .quem span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rk .n{flex:none;text-align:right;font:400 22px/1 var(--f-display)}
-  .rk .n small{display:block;font:400 9px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:3px}
-  .rk .mini,.musica .mini{flex:none;border-radius:999px;padding:7px 10px;font:700 11px/1 var(--f-body);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
+  .rk .n small{display:block;font:600 11px var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--muted);margin-top:3px}
+  .rk .mini,.musica .mini{flex:none;border-radius:999px;padding:7px 10px;font:700 12px/1 var(--f-body);text-transform:none;letter-spacing:0;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
   .rk-bts{display:flex;gap:6px;flex:none}
   @media (max-width:700px){
     .rk{flex-wrap:wrap}
@@ -155,7 +155,7 @@
   .musica b{display:block;font-size:14px;overflow-wrap:anywhere}
   .musica span{font-size:12px;color:var(--muted)}
   .regra-agora{background:var(--bg);border:1px solid var(--c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
-  .regra-agora small{font:400 10px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+  .regra-agora small{font:600 12px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--c)}
   .regra-agora b{font-size:16px;line-height:1.3}
   .regra-agora span{font:400 11px var(--f-mono);color:var(--muted);letter-spacing:.06em}
   #rRegras{min-height:150px;font-size:14px;line-height:1.5}
@@ -192,7 +192,7 @@
   .bloco h2{letter-spacing:.01em}
   h3{display:flex;align-items:center;gap:8px}
   .o-fila h3::before,.o-den h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
-  .o-fila h3:has(span:not(:empty))::before,.o-den h3:has(span:not(:empty))::before{background:#E63B2E;box-shadow:0 0 8px #E63B2E}
+  .o-fila h3:has(span:not(:empty))::before,.o-den h3:has(span:not(:empty))::before{background:#E63B2E;box-shadow:none}
   .card{border-radius:14px}
   /* ===== Abertura do Na Tela =====
      1) os cantos formam um quadrado com o ponto no meio  2) o quadro se abre e aparece "na tela"
@@ -227,6 +227,13 @@
   @keyframes abSai{to{opacity:0;visibility:hidden}}
   .abertura.sai{animation:abSai .3s ease-in forwards}
   @media (prefers-reduced-motion:reduce){.ab-marca,.ab-txt,.ab-dot,.ab-nome,.ab-logo{animation:none!important}.ab-logo{display:none}.abertura{animation:abSai .4s ease-in 1.2s forwards}}
+
+  /* Menos cara de IA (só /teste): cards sem faixa colorida na lateral e
+     "nada aqui" como texto simples, sem caixa tracejada. */
+  .card,.dk{border-left-width:1px;border-left-color:var(--line)}
+  .card.alerta{border-color:rgba(255,90,31,.6)}
+  .vazio,.vazio-p{border:0;padding:6px 0;text-align:left}
+  h3{font-weight:600}
 </style>
 </head>
 <body>
@@ -497,11 +504,11 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="config.js?v=202612042238"></script>
+<script src="config.js?v=202612081928"></script>
 <script>window.SESSAO_EQUIPE = true;</script>
-<script src="marca.js?v=202612042238"></script>
-<script src="comum.js?v=202612042238"></script>
-<script src="equipe.js?v=202612042238"></script>
+<script src="marca.js?v=202612081928"></script>
+<script src="comum.js?v=202612081928"></script>
+<script src="equipe.js?v=202612081928"></script>
 <script>
   const $ = id => document.getElementById(id);
   const auth = appTrela.auth();

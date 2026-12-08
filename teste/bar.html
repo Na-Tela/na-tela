@@ -9,13 +9,13 @@
 <title>Equipe · Trela</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="estilo.css?v=202612042238">
+<link rel="stylesheet" href="estilo.css?v=202612081928">
 <style>
   body{min-height:100dvh;padding:28px 16px calc(32px + env(safe-area-inset-bottom));background:radial-gradient(70% 40% at 15% 0%,rgba(169,92,242,.22),transparent 70%),radial-gradient(60% 40% at 100% 100%,rgba(255,63,164,.18),transparent 70%),var(--bg)}
   .wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
   header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
   .logo{font-size:58px}
-  .logo small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-shadow:none;margin-top:8px}
+  .logo small{display:block;font-family:var(--f-body);font-weight:600;font-size:13px;letter-spacing:.01em;text-transform:none;color:var(--muted);text-shadow:none;margin-top:8px}
   #porta{display:flex;justify-content:center}
   .ola{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(30px,6vw,44px);line-height:1;text-transform:uppercase;text-wrap:balance}
   .ola em{font-style:normal;color:var(--laranja)}
@@ -27,7 +27,7 @@
   .card .ic{font-size:30px;line-height:1}
   .card h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:32px;line-height:1;text-transform:uppercase;color:var(--c)}
   .card p{margin:0;color:var(--muted);font-size:14px;flex:1}
-  .card .ir{font:700 12px/1 var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--ink)}
+  .card .ir{font:700 13px/1 var(--f-body);text-transform:none;letter-spacing:0;color:var(--ink)}
   .card .ir::after{content:" →"}
   .tv{--c:var(--neon)}
   .bc{--c:var(--laranja)}
@@ -35,7 +35,7 @@
   .rs{--c:var(--ok);min-height:0}
   .ag{--c:#ffc94d;min-height:0}
   .chips{display:flex;gap:6px;flex-wrap:wrap}
-  .chip{font:700 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
+  .chip{font:600 13px/1 var(--f-body);letter-spacing:.01em;text-transform:none;padding:5px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
   .chip.tem{background:var(--laranja);border-color:var(--laranja);color:#1a0b05}
   .conectar{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
   .conectar-topo{display:flex;align-items:flex-start}
@@ -137,11 +137,11 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="config.js?v=202612042238"></script>
+<script src="config.js?v=202612081928"></script>
 <script>window.SESSAO_EQUIPE = true;</script>
-<script src="marca.js?v=202612042238"></script>
-<script src="comum.js?v=202612042238"></script>
-<script src="equipe.js?v=202612042238"></script>
+<script src="marca.js?v=202612081928"></script>
+<script src="comum.js?v=202612081928"></script>
+<script src="equipe.js?v=202612081928"></script>
 <script>
   const $ = id => document.getElementById(id);
   const auth = appTrela.auth();
