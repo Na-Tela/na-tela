@@ -68,8 +68,11 @@ service cloud.firestore {
     match /usuarios/{uid} {
       allow read: if logado();
       allow create, update: if pessoa() && uid == eu()
-        && request.resource.data.keys().hasOnly(['nome', 'cor', 'criado', 'ultimoAcesso', 'fotoV', 'aberto'])
+        && request.resource.data.keys().hasOnly(['nome', 'cor', 'criado', 'ultimoAcesso', 'fotoV', 'aberto', 'sinal', 'sinalEm'])
         && (request.resource.data.get('aberto', null) == null || request.resource.data.aberto == request.time || request.resource.data.aberto == resource.data.get('aberto', null))
+        // Sinaleira da noite (só no /teste por enquanto): verde, amarelo ou vermelho, com a hora em que foi acesa
+        && (request.resource.data.get('sinal', null) == null || request.resource.data.sinal in ['verde', 'amarelo', 'vermelho'])
+        && (request.resource.data.get('sinalEm', null) == null || request.resource.data.sinalEm == request.time || request.resource.data.sinalEm == resource.data.get('sinalEm', null))
         && nomeOk(request.resource.data.nome) && !suspeito(request.resource.data.nome)
         && request.resource.data.ultimoAcesso == request.time;
       // Excluir a própria conta

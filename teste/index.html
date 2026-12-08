@@ -24,7 +24,7 @@
 <meta property="og:image" content="https://trela-telao.vercel.app/icone-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&amp;display=swap">
-<link rel="stylesheet" href="estilo.css?v=202612081928">
+<link rel="stylesheet" href="estilo.css?v=202612082000">
 <style>
   /* ===== Abertura do Na Tela =====
      1) os cantos formam um quadrado com o ponto no meio  2) o quadro se abre e aparece "na tela"
@@ -110,10 +110,7 @@
   .quem-nav button:disabled{opacity:.3}
   .quem-nav span{font:400 13px var(--f-mono);color:var(--muted);min-width:70px;text-align:center}
   .perfil-eu-foto{border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
-  .aberto-t{color:var(--ouro)!important}
-  .tag-aberto{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ouro);background:var(--ouro);color:#2a1c00;border-radius:999px;padding:4px 10px;font:600 13px/1 var(--f-body);letter-spacing:.01em;text-transform:none}
-  .tag-aberto::before{content:"";width:7px;height:7px;border-radius:50%;background:#2a1c00}
-  .quem-foto .tag-aberto{position:absolute;left:10px;top:10px;z-index:1;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+  .aberto-t{color:#3ddc97!important}
   .push-faixa{flex:none;display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid rgba(255,63,164,.35);background:linear-gradient(90deg,rgba(255,63,164,.2),rgba(169,92,242,.14));color:var(--ink);padding:10px 16px;font:700 14px/1.2 var(--f-body);cursor:pointer;text-align:left}
   .push-faixa svg{flex:none;color:var(--neon)}
   .push-faixa span{flex:1;min-width:0}
@@ -720,12 +717,31 @@
   .abas{border-radius:12px}
   .abas button{border-radius:9px;text-transform:none;letter-spacing:0;font-size:14px}
   /* ===== Aberto pra conhecer gente: card na home + anel dourado no avatar ===== */
-  .av.aberto{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ouro)}
-  .quem-atalho .pilha .av.aberto{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ouro)}
-  .quem-foto .av.aberto,.vence .ft-v .av.aberto{box-shadow:none}
-  .gv-topo .eu .av.aberto{box-shadow:0 0 0 2px var(--panel2),0 0 0 4px var(--ouro)}
-  .bt-aberto{color:var(--ouro);border-color:rgba(255,201,77,.45)!important}
-  .bt-aberto.on{background:var(--ouro)!important;border-color:var(--ouro)!important;color:#2a1c00}
+  .bt-sinal{width:auto!important;padding:0 10px}
+  .bt-sinal .luzes{display:flex;gap:4px}
+  .bt-sinal .luzes i{width:9px;height:9px;border-radius:50%;opacity:.28}
+  .bt-sinal .luzes i:nth-child(1){background:#ff4d5e}.bt-sinal .luzes i:nth-child(2){background:#ffc94d}.bt-sinal .luzes i:nth-child(3){background:#3ddc97}
+  .bt-sinal:not([class*=" s-"]) .luzes i{opacity:.75}
+  .bt-sinal.s-vermelho .luzes i:nth-child(1),.bt-sinal.s-amarelo .luzes i:nth-child(2),.bt-sinal.s-verde .luzes i:nth-child(3){opacity:1;transform:scale(1.35)}
+  .bt-sinal.s-verde{border-color:#3ddc97!important}.bt-sinal.s-amarelo{border-color:#ffc94d!important}.bt-sinal.s-vermelho{border-color:#ff4d5e!important}
+  .av.s-verde{--sc:#3ddc97}.av.s-amarelo{--sc:#ffc94d}.av.s-vermelho{--sc:#ff4d5e}
+  .av[class*=" s-"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--sc)}
+  .quem-atalho .pilha .av[class*=" s-"]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--sc)}
+  .gv-topo .eu .av[class*=" s-"]{box-shadow:0 0 0 2px var(--panel2),0 0 0 4px var(--sc)}
+  .quem-foto .av[class*=" s-"],.vence .ft-v .av[class*=" s-"]{box-shadow:none}
+  .tag-sinal{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font:600 13px/1 var(--f-body);text-transform:none;letter-spacing:.01em;color:#1a1410;background:var(--sc)}
+  .tag-sinal::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .tag-sinal.s-verde{--sc:#3ddc97}.tag-sinal.s-amarelo{--sc:#ffc94d}.tag-sinal.s-vermelho{--sc:#ff4d5e}
+  .quem-foto .tag-sinal{position:absolute;left:10px;top:10px;z-index:1;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+  .sinal-ops{display:flex;flex-direction:column;gap:8px;text-align:left}
+  .sinal-op{display:flex;align-items:center;gap:14px;width:100%;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 14px;color:var(--ink);cursor:pointer;text-align:left}
+  .sinal-op i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--sc)}
+  .sinal-op span{flex:1;min-width:0}
+  .sinal-op b{display:block;font:400 20px/1.05 var(--f-display);text-transform:uppercase;letter-spacing:.02em;color:var(--sc)}
+  .sinal-op small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+  .sinal-op.s-verde{--sc:#3ddc97}.sinal-op.s-amarelo{--sc:#ffc94d}.sinal-op.s-vermelho{--sc:#ff4d5e}
+  .sinal-op.atual{border-color:var(--sc);background:#1d1822}
+  .quem-card.aberto{border-color:#3ddc97}
 </style>
 </head>
 <body>
@@ -776,7 +792,7 @@
   <div class="tela" id="tHome" hidden>
     <div class="appbar">
       <div class="logo"><img src="logo.svg?v=3" alt="trela"></div>
-      <button class="ico bt-aberto" id="btnAberto" type="button" aria-pressed="false" aria-label="Aberto pra conhecer gente: desligado" title="Aberto pra conhecer gente"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></button>
+      <button class="ico bt-sinal" id="btnAberto" type="button" aria-label="Sinaleira: apagada" title="Sinaleira"><span class="luzes" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <button class="ico" id="btnSino" type="button" aria-label="Notificações"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span class="badge" id="badgeSino" hidden></span></button>
       <button class="ico" id="btnGalera" type="button" aria-label="Amigos e conversas"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg><span class="badge" id="badge" hidden></span></button>
       <button class="ico" id="btnMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="gaveta"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="ponto" id="pontoMenu" hidden></span></button>
@@ -957,9 +973,9 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
-<script src="config.js?v=202612081928"></script>
-<script src="marca.js?v=202612081928"></script>
-<script src="comum.js?v=202612081928"></script>
+<script src="config.js?v=202612082000"></script>
+<script src="marca.js?v=202612082000"></script>
+<script src="comum.js?v=202612082000"></script>
 <script>
   const $ = s => document.querySelector(s);
   const NOME_REACAO = { fogo: "Fogo", riso: "Risada", amor: "Amor" };
@@ -1111,7 +1127,21 @@
   // Vibra só se a pessoa já tocou na tela (antes disso o navegador bloqueia e reclama)
   function vibrar(padrao) { try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(padrao); } catch (e) {} }
   // "Aberto pra conhecer gente": vale só na noite em que foi ligado (zera às 6h)
-  const abertoAgora = p => !!p && ms(p.aberto) >= inicioDaNoite().getTime();
+  // Sinaleira da noite: verde (chega junto), amarelo (depende), vermelho (só curtindo). Vale até as 6h.
+  // "aberto" antigo (sem sinal) conta como verde, pra quem ligou pelo app oficial.
+  const SINAIS = {
+    verde: { cor: "#3ddc97", nome: "Sinal verde", curto: "Chega junto", txt: "Tô na pista, pode chegar junto" },
+    amarelo: { cor: "#ffc94d", nome: "Sinal amarelo", curto: "Depende do papo", txt: "Depende do papo… e do drink" },
+    vermelho: { cor: "#ff4d5e", nome: "Sinal vermelho", curto: "Só curtindo", txt: "Comprometido ou só vim beber com a galera" }
+  };
+  function sinalDe(p) {
+    if (!p) return null; const noite = inicioDaNoite().getTime();
+    if (p.sinal && SINAIS[p.sinal] && ms(p.sinalEm) >= noite) return p.sinal;
+    if (!p.sinal && ms(p.aberto) >= noite) return "verde";
+    return null;
+  }
+  const abertoAgora = p => sinalDe(p) === "verde";
+  function tagSinal(p, curto) { const k = sinalDe(p); if (!k) return null; const t = el("span", "tag-sinal s-" + k, curto ? SINAIS[k].curto : SINAIS[k].nome + " · " + SINAIS[k].curto); return t; }
   function perfil(uid) {
     if (EU && uid === EU.uid) return { id: uid, ...EU, ultimoAcesso: FS.Timestamp.now() };
     if (!perfis.has(uid)) {
@@ -1136,7 +1166,7 @@
   }
   function avatar(uid, cls) {
     const p = perfil(uid);
-    const a = el("span", "av" + (cls ? " " + cls : "") + (uid !== EU?.uid && online(p) ? " on" : "") + (abertoAgora(p) ? " aberto" : ""), (p.nome || "?")[0].toUpperCase());
+    const a = el("span", "av" + (cls ? " " + cls : "") + (uid !== EU?.uid && online(p) ? " on" : "") + (sinalDe(p) ? " s-" + sinalDe(p) : ""), (p.nome || "?")[0].toUpperCase());
     a.style.setProperty("--c", p.cor || corDe(uid)); a.setAttribute("aria-hidden", "true");
     const f = fotoPerfil(uid, p.fotoV);
     if (f) { a.textContent = ""; a.style.backgroundImage = "url(" + f + ")"; a.classList.add("com-foto"); }
@@ -1418,7 +1448,7 @@
         if (!nome || motivoSuspeito(nome)) nome = await pedirNome(nome);
         await ref.set({ nome, cor, criado: agoraServidor(), ultimoAcesso: agoraServidor() });
       } else { nome = s.data().nome; cor = s.data().cor || cor; }
-      EU = { uid: u.uid, nome, cor, fotoV: s.exists ? s.data().fotoV || null : null, aberto: s.exists ? s.data().aberto || null : null };
+      EU = { uid: u.uid, nome, cor, fotoV: s.exists ? s.data().fotoV || null : null, aberto: s.exists ? s.data().aberto || null : null, sinal: s.exists ? s.data().sinal || null : null, sinalEm: s.exists ? s.data().sinalEm || null : null };
       iniciarApp();
     } catch (e) {
       folha([el("h4", "", "Não deu pra carregar"), el("p", "", "Confere a internet e tenta de novo."), bt("Tentar de novo", "sim", () => location.reload())], true);
@@ -2299,39 +2329,46 @@
   $("#gavetaFundo").onclick = fecharMenu;
   document.addEventListener("keydown", e => { if (e.key === "Escape" && menuAberto()) fecharMenu(); });
   $("#gvPerfil").onclick = () => { fecharMenu(); abrirMeuPerfil(); };
-  async function marcarAberto(on) {
-    EU.aberto = on ? FS.Timestamp.now() : null; desenharAberto(); redesenhar();
-    try { await db.doc("usuarios/" + EU.uid).set({ nome: EU.nome, cor: EU.cor, ultimoAcesso: agoraServidor(), aberto: on ? agoraServidor() : null }, { merge: true }); toast(EU.uid, on ? "Pronto! A galera vê teu selo dourado até às 6h." : "Desligado. Teu selo dourado saiu."); }
-    catch (err) { EU.aberto = on ? null : FS.Timestamp.now(); desenharAberto(); redesenhar(); erroToast(err && err.code === "permission-denied" ? "Não deu pra salvar: as regras do banco precisam ser publicadas." : "Não deu pra salvar agora. Tenta de novo."); }
+  async function marcarSinal(k) {
+    const antes = { sinal: EU.sinal, sinalEm: EU.sinalEm, aberto: EU.aberto }, agora = FS.Timestamp.now();
+    EU.sinal = k || null; EU.sinalEm = k ? agora : null; EU.aberto = k === "verde" ? agora : null; desenharSinal(); redesenhar();
+    try {
+      await db.doc("usuarios/" + EU.uid).set({ nome: EU.nome, cor: EU.cor, ultimoAcesso: agoraServidor(), sinal: k || null, sinalEm: k ? agoraServidor() : null, aberto: k === "verde" ? agoraServidor() : null }, { merge: true });
+      toast(EU.uid, k ? SINAIS[k].nome + "! A galera vê a cor na tua foto até às 6h." : "Sinaleira apagada. Ninguém vê cor na tua foto.");
+    } catch (err) { Object.assign(EU, antes); desenharSinal(); redesenhar(); erroToast(err && err.code === "permission-denied" ? "Não deu pra salvar: as regras do banco precisam ser publicadas." : "Não deu pra salvar agora. Tenta de novo."); }
   }
-  // Ao entrar: pergunta uma vez por noite se a pessoa está aberta pra conhecer gente (depois segue pro "depois")
+  // Folha com as três cores (ao abrir o app e no botão do topo)
+  function folhaSinal(depois) {
+    const atual = sinalDe(EU), n = hojeNoTrela().filter(p => sinalDe(p)).length;
+    const fim = () => { fecharFolha(); if (depois) setTimeout(depois, 500); };
+    const ops = Object.keys(SINAIS).map(k => {
+      const b = el("button", "sinal-op s-" + k + (atual === k ? " atual" : "")); b.type = "button";
+      b.append(el("i", "", ""), el("span", "", ""));
+      b.lastChild.append(el("b", "", SINAIS[k].nome), el("small", "", SINAIS[k].txt));
+      b.onclick = () => { fim(); if (atual !== k) marcarSinal(k); };
+      return b;
+    });
+    folha([el("h4", "", atual ? "Mudou o clima?" : "Como tá tua sinaleira hoje?"),
+      el("p", "", "A cor aparece na tua foto pra galera do Trela até às 6h." + (n ? " " + n + (n === 1 ? " pessoa já acendeu a dela." : " pessoas já acenderam a delas.") : "")),
+      el("div", "sinal-ops", ""), ...(atual ? [bt("Apagar minha sinaleira", "", () => { fim(); marcarSinal(null); })] : []), bt(atual ? "Deixa como tá" : "Agora não", "", fim)]);
+    $("#folha .sinal-ops").append(...ops);
+  }
+  // Ao entrar: pergunta uma vez por noite (depois segue pro "depois")
   function perguntarAberto(depois) {
     const seguir = () => { if (depois) setTimeout(depois, 500); };
-    if (!EU || !$("#veu").hidden || abertoAgora(EU) || guardado.ler("trela-aberto-perguntado", "") === chaveNoite()) return seguir();
+    if (!EU || !$("#veu").hidden || sinalDe(EU) || guardado.ler("trela-aberto-perguntado", "") === chaveNoite()) return seguir();
     guardado.salvar("trela-aberto-perguntado", chaveNoite());
-    folha([el("span", "tag-aberto", "Aberto pra conhecer gente"), el("h4", "", "Hoje tu tá aberto pra conhecer gente?"),
-      el("p", "", "Quem diz sim ganha esse selo dourado no perfil e um anel dourado na foto, só até às 6h. Dá pra mudar no botão dourado do lado do sino quando quiser."),
-      bt("Sim, tô aberto", "sim", () => { fecharFolha(); marcarAberto(true); seguir(); }),
-      bt("Hoje não", "", () => { fecharFolha(); seguir(); })]);
+    folhaSinal(depois);
   }
-  // Botão dourado no topo (ao lado do sino): aceso = aberto pra conhecer gente
-  function desenharAberto() {
-    const on = abertoAgora(EU), b = $("#btnAberto");
-    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
-    b.setAttribute("aria-label", "Aberto pra conhecer gente: " + (on ? "ligado" : "desligado"));
+  // Botão da sinaleira no topo (ao lado do sino): mostra a cor atual
+  function desenharSinal() {
+    const k = sinalDe(EU), b = $("#btnAberto");
+    b.className = "ico bt-sinal" + (k ? " s-" + k : "");
+    b.setAttribute("aria-label", "Sinaleira: " + (k ? SINAIS[k].nome + ", " + SINAIS[k].curto.toLowerCase() : "apagada"));
     desenharPush();
   }
-  $("#btnAberto").onclick = () => {
-    const n = hojeNoTrela().filter(abertoAgora).length, quem = n ? (n === 1 ? "1 pessoa já tá aberta hoje." : n + " pessoas já tão abertas hoje.") : "";
-    if (abertoAgora(EU)) folha([el("span", "tag-aberto", "Aberto pra conhecer gente"), el("h4", "", "Tu tá aberto pra conhecer gente"),
-      el("p", "", "A galera vê teu selo dourado até às 6h. " + quem),
-      bt("Ver quem tá aberto", "sim", () => { fecharFolha(); filtroQuem = true; abrirQuem(); }),
-      bt("Desligar", "", () => { fecharFolha(); marcarAberto(false); })]);
-    else folha([el("span", "tag-aberto", "Aberto pra conhecer gente"), el("h4", "", "Tá aberto pra conhecer gente hoje?"),
-      el("p", "", "Liga e tu ganha o selo dourado no perfil e no Quem tá no Trela até às 6h. " + quem),
-      bt("Sim, tô aberto", "sim", () => { fecharFolha(); marcarAberto(true); }),
-      bt("Agora não", "", fecharFolha)]);
-  };
+  const desenharAberto = desenharSinal;
+  $("#btnAberto").onclick = () => folhaSinal();
   $("#gvSair").onclick = () => { fecharMenu(); sairDaConta(); };
   document.querySelectorAll(".gv-item[data-ir]").forEach(b => b.onclick = () => {
     const d = b.dataset.ir; fecharMenu();
@@ -3200,12 +3237,12 @@
       if (agora.length) {
         const f = el("div", "filtro-g");
         const b1 = el("button", filtroAbertos ? "" : "on", "Todos · " + agora.length); b1.type = "button"; b1.onclick = () => { filtroAbertos = false; renderGalera(); };
-        const b2 = el("button", filtroAbertos ? "on" : "", "Abertos pra conhecer gente · " + nAbertos); b2.type = "button"; b2.onclick = () => { filtroAbertos = true; renderGalera(); };
+        const b2 = el("button", filtroAbertos ? "on" : "", "Sinal verde · " + nAbertos); b2.type = "button"; b2.onclick = () => { filtroAbertos = true; renderGalera(); };
         f.append(b1, b2); out.push(f);
       }
       const lista = agora.filter(p => !filtroAbertos || abertoAgora(p)).sort((a, b) => abertoAgora(b) - abertoAgora(a));
-      if (filtroAbertos && !lista.length) out.push(el("div", "vazio-s", "Ninguém tá aberto ainda. Liga o teu no botão dourado lá em cima, do lado do sino!"));
-      lista.forEach(p => out.push(linhaPessoa(p.id, (abertoAgora(p) ? "Aberto pra conhecer gente · " : "") + (ehAmigo(p.id) ? "Teu amigo · " + (online(p) ? "online agora" : visto(p.ultimoAcesso).toLowerCase()) : online(p) ? "Online agora" : visto(p.ultimoAcesso)), abertoAgora(p) ? "aberto-t" : online(p) ? "on" : "", botaoRelacao(p.id, true), false, () => abrirPerfil(p.id))));
+      if (filtroAbertos && !lista.length) out.push(el("div", "vazio-s", "Ninguém tá de sinal verde ainda. Acende o teu na sinaleira lá em cima, do lado do sino!"));
+      lista.forEach(p => out.push(linhaPessoa(p.id, (sinalDe(p) ? SINAIS[sinalDe(p)].nome + " · " : "") + (ehAmigo(p.id) ? "Teu amigo · " + (online(p) ? "online agora" : visto(p.ultimoAcesso).toLowerCase()) : online(p) ? "Online agora" : visto(p.ultimoAcesso)), abertoAgora(p) ? "aberto-t" : online(p) ? "on" : "", botaoRelacao(p.id, true), false, () => abrirPerfil(p.id))));
       out.push(el("p", "nota", "Aparece aqui só quem está com o app do Trela aberto agora."));
     }
     $("#galeraScroll").replaceChildren(...out);
@@ -3269,7 +3306,7 @@
       const foto = el("button", "perfil-eu-foto"); foto.type = "button"; foto.setAttribute("aria-label", "Editar perfil e foto");
       foto.append(avatar(EU.uid, "g")); foto.onclick = editarMeuPerfil;
       topo.append(foto, el("h4", "", EU.nome));
-      if (abertoAgora(EU)) topo.append(el("span", "tag-aberto", "Aberto pra conhecer gente"));
+      if (sinalDe(EU)) topo.append(tagSinal(EU));
       const n = postsPerfil ? postsPerfil.length : 0;
       topo.append(el("p", "", "Assim a galera vê teu perfil"));
       const acoes = el("div", "acoes-p"); acoes.append(bt("Editar perfil e foto", "sim", editarMeuPerfil)); topo.append(acoes);
@@ -3296,7 +3333,7 @@
     else if (rel === "amigo") acoes.append(bt("Conversar", "sim", () => abrirChat(p.id)), bt("Desfazer amizade", "", () => confirmarDesfazer(p.id)));
     else { const b = botaoRelacao(p.id); b.className = b.className.replace("mini", "bt"); acoes.append(b); }
     topo.append(acoes);
-    if (abertoAgora(p)) topo.insertBefore(el("span", "tag-aberto", "Aberto pra conhecer gente"), acoes);
+    if (sinalDe(p)) topo.insertBefore(tagSinal(p), acoes);
     if (relacao(p.id) !== "bloqueado") topo.append(blocoSocial(p));
     // Segurança: bloquear e denunciar direto do perfil (antes só dava pelo chat, e só com amigos)
     if (relacao(p.id) !== "bloqueado") {
@@ -3331,10 +3368,10 @@
     const b = $("#quemAtalho"); if (!b) return;
     const gente = hojeNoTrela(); b.hidden = !gente.length; if (!gente.length) return;
     const on = gente.filter(online).length, ab = gente.filter(abertoAgora).length;
-    const chave = gente.map(p => p.id + (online(p) ? 1 : 0) + (abertoAgora(p) ? 1 : 0) + (p.fotoV ? ms(p.fotoV) : "")).join() + fotosPerfil.size;
+    const chave = gente.map(p => p.id + (online(p) ? 1 : 0) + (sinalDe(p) || "") + (p.fotoV ? ms(p.fotoV) : "")).join() + fotosPerfil.size;
     if (b.dataset.k === chave) return; b.dataset.k = chave;
     $("#quemPilha").replaceChildren(...gente.slice().sort((a, x) => (online(x) - online(a))).slice(0, 4).map(p => avatar(p.id)));
-    $("#quemAtalhoTxt").textContent = gente.length + (gente.length === 1 ? " pessoa hoje" : " pessoas hoje") + (on ? " · " + on + " online" : "") + (ab ? " · " + ab + " aberto" + (ab === 1 ? "" : "s") + " pra conhecer gente" : "") + "";
+    $("#quemAtalhoTxt").textContent = gente.length + (gente.length === 1 ? " pessoa hoje" : " pessoas hoje") + (on ? " · " + on + " online" : "") + (ab ? " · " + ab + " de sinal verde" : "") + "";
   }
   $("#quemAtalho").onclick = () => abrirQuem();
   let filtroQuem = false, quemIdx = 0, quemAss = "";
@@ -3343,7 +3380,7 @@
     if (telaAtual() !== "tQuem") return;
     const lista = listaQuem();
     // só redesenha se mudou algo (senão o toque some no meio e o carrossel volta pro começo)
-    const ass = JSON.stringify([filtroQuem, lista.map(p => [p.id, online(p), abertoAgora(p), p.fotoV ? ms(p.fotoV) : 0, S.interesses.has(p.id), S.matches.has(p.id), interesseEmMim(p.id)]), S.drinksMandados.map(x => x.id + x.status), cardapio ? cardapio.length : -1, cardapioAtivo, fotosPerfil.size]);
+    const ass = JSON.stringify([filtroQuem, lista.map(p => [p.id, online(p), sinalDe(p), p.fotoV ? ms(p.fotoV) : 0, S.interesses.has(p.id), S.matches.has(p.id), interesseEmMim(p.id)]), S.drinksMandados.map(x => x.id + x.status), cardapio ? cardapio.length : -1, cardapioAtivo, fotosPerfil.size]);
     if (ass === quemAss) return; quemAss = ass;
     const box = $("#quemScroll"), out = [];
     const todos = hojeNoTrela(), nAb = todos.filter(abertoAgora).length, nOn = todos.filter(online).length;
@@ -3351,17 +3388,17 @@
     out.push(topo);
     const f = el("div", "filtro-g");
     const b1 = el("button", filtroQuem ? "" : "on", "Todos · " + todos.length); b1.type = "button"; b1.onclick = () => { filtroQuem = false; quemIdx = 0; renderQuem(); };
-    const b2 = el("button", filtroQuem ? "on" : "", "Abertos pra conhecer gente · " + nAb); b2.type = "button"; b2.onclick = () => { filtroQuem = true; quemIdx = 0; renderQuem(); };
+    const b2 = el("button", filtroQuem ? "on" : "", "Sinal verde · " + nAb); b2.type = "button"; b2.onclick = () => { filtroQuem = true; quemIdx = 0; renderQuem(); };
     f.append(b1, b2); out.push(f);
     if (!lista.length) {
-      out.push(el("div", "vazio-s", filtroQuem ? "Ninguém tá aberto ainda. Liga o teu no botão dourado lá em cima, do lado do sino!" : "Ainda não chegou ninguém hoje. Chama a galera!"));
+      out.push(el("div", "vazio-s", filtroQuem ? "Ninguém tá de sinal verde ainda. Acende o teu na sinaleira lá em cima, do lado do sino!" : "Ainda não chegou ninguém hoje. Chama a galera!"));
       box.replaceChildren(...out); return;
     }
     quemIdx = Math.min(quemIdx, lista.length - 1);
     const trilho = el("div", "quem-trilho");
     lista.forEach(p => {
       const c = el("article", "quem-card" + (abertoAgora(p) ? " aberto" : "")); c.dataset.id = p.id;
-      const ft = el("button", "quem-foto"); ft.type = "button"; ft.setAttribute("aria-label", "Ver o perfil de " + p.nome); ft.append(avatar(p.id, "g")); if (abertoAgora(p)) ft.append(el("span", "tag-aberto", "Aberto pra conhecer gente")); ft.onclick = () => abrirPerfil(p.id);
+      const ft = el("button", "quem-foto"); ft.type = "button"; ft.setAttribute("aria-label", "Ver o perfil de " + p.nome); ft.append(avatar(p.id, "g")); if (sinalDe(p)) ft.append(tagSinal(p)); ft.onclick = () => abrirPerfil(p.id);
       const nm = el("div", "quem-nome"); nm.append(el("b", "", p.nome), el("span", online(p) ? "on" : "", online(p) ? "Online agora" : (visto(p.ultimoAcesso) || "Esteve aqui hoje")));
       c.append(ft, nm);
       c.append(blocoSocial(p));
