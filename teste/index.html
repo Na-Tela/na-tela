@@ -724,6 +724,33 @@
   .roleta-card{background:var(--panel)}
   .abas{border-radius:12px}
   .abas button{border-radius:9px;text-transform:none;letter-spacing:0;font-size:14px}
+  /* ===== Aberto pra conhecer gente: card na home + anel dourado no avatar ===== */
+  .av.aberto{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ouro)}
+  .quem-atalho .pilha .av.aberto,.aberto-pilha .av.aberto{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ouro)}
+  .quem-foto .av.aberto,.vence .ft-v .av.aberto{box-shadow:none}
+  .gv-topo .eu .av.aberto{box-shadow:0 0 0 2px var(--panel2),0 0 0 4px var(--ouro)}
+  .aberto-home{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px 14px;width:100%;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 16px;margin-bottom:4px;color:var(--ink)}
+  .aberto-home.on{border-color:var(--ouro);background:#1f1a14}
+  .aberto-pilha{display:flex;flex:none;padding:4px}
+  .aberto-pilha .av{width:34px;height:34px;font-size:14px}
+  .aberto-pilha .av + .av{margin-left:-6px}
+  .aberto-selo{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:2px dashed var(--ouro);color:var(--ouro)}
+  .aberto-home.on .aberto-selo{border-style:solid;background:var(--ouro);color:#2a1c00}
+  .aberto-home b{display:block;font:400 20px/1.05 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+  .aberto-home.on b{color:var(--ouro)}
+  .aberto-home p{margin:4px 0 0;font-size:13px;line-height:1.35;color:var(--muted)}
+  .aberto-home p strong{color:var(--ink);font-weight:700}
+  .aberto-bts{grid-column:1/-1;display:flex;gap:8px}
+  .aberto-bts button{flex:1;min-height:44px;border-radius:12px;font:700 15px/1 var(--f-body);cursor:pointer;border:1px solid var(--ouro);background:var(--ouro);color:#2a1c00}
+  .aberto-bts button.sec{flex:none;padding:0 16px;background:none;border-color:var(--line);color:var(--muted)}
+  .aberto-bts button.sec.cheio{flex:1}
+  .aberto-bts button.cont{background:none;color:var(--ouro)}
+  .gv-aberto{margin:0 0 2px;padding:13px 12px;border:0;border-radius:12px;background:none;gap:14px}
+  .gv-aberto:hover{background:rgba(255,255,255,.06)}
+  .gv-aberto.on{background:rgba(255,201,77,.1)}
+  .gv-aberto > svg{flex:none;color:var(--ouro)}
+  .gv-aberto b{font:600 15px/1.2 var(--f-body)}
+  .gv-aberto.on b{color:var(--ouro)}
 </style>
 </head>
 <body>
@@ -788,6 +815,7 @@
     </button>
     <div class="rolagem" id="homeScroll">
       <button type="button" class="quem-atalho" id="quemAtalho" hidden><span class="pilha" id="quemPilha"></span><div><b>Quem tá no Trela</b><span id="quemAtalhoTxt"></span></div><i aria-hidden="true">›</i></button>
+      <section class="aberto-home" id="abertoHome" hidden aria-live="polite"><span class="aberto-pilha" id="abertoPilha"></span><div><b id="abertoTit"></b><p id="abertoTxt"></p></div><div class="aberto-bts" id="abertoBts"></div></section>
       <form id="sendForm" novalidate style="display:flex;flex-direction:column;gap:12px">
         <h2>Manda pro <em>telão</em></h2>
         <div class="abas" role="tablist">
@@ -937,7 +965,7 @@
       <div><b id="gvNome"></b><button type="button" class="gv-link" id="gvPerfil">Ver e editar perfil</button></div>
       <button class="ico" id="gvFechar" type="button" aria-label="Fechar menu">×</button>
     </div>
-    <label class="gv-aberto" id="gvAbertoBox"><span><b>Aberto pra conhecer gente</b><small>O selo aparece no teu perfil e no Quem tá no Trela até às 6h</small></span><input type="checkbox" class="sw" id="gvAberto" aria-label="Aberto pra conhecer gente"></label>
+    <label class="gv-aberto" id="gvAbertoBox"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg><span><b>Aberto pra conhecer gente</b><small id="gvAbertoTxt">Desligado</small></span><input type="checkbox" class="sw" id="gvAberto" aria-label="Aberto pra conhecer gente"></label>
     <button type="button" class="gv-item" data-ir="eventos"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.2 5.5.8-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.5-.8z"/></svg><span>Eventos da noite</span><em class="gv-n" id="gvEventos" hidden></em></button>
     <button type="button" class="gv-item" data-ir="quem"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c2.6.2 4.6 1.8 5.1 4.8"/></svg><span>Quem tá no Trela</span></button>
     <button type="button" class="gv-item" data-ir="cardapio" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6M9 10.5h4"/></svg><span>Cardápio</span></button>
@@ -2299,7 +2327,7 @@
   $("#gvPerfil").onclick = () => { fecharMenu(); abrirMeuPerfil(); };
   async function marcarAberto(on) {
     EU.aberto = on ? FS.Timestamp.now() : null; desenharAberto(); redesenhar();
-    try { await db.doc("usuarios/" + EU.uid).set({ nome: EU.nome, cor: EU.cor, ultimoAcesso: agoraServidor(), aberto: on ? agoraServidor() : null }, { merge: true }); toast(EU.uid, on ? "Pronto! O selo \"Aberto pra conhecer gente\" tá no teu perfil até o fim da noite." : "Selo desligado."); }
+    try { await db.doc("usuarios/" + EU.uid).set({ nome: EU.nome, cor: EU.cor, ultimoAcesso: agoraServidor(), aberto: on ? agoraServidor() : null }, { merge: true }); toast(EU.uid, on ? "Pronto! A galera vê teu selo dourado até às 6h." : "Desligado. Teu selo dourado saiu."); }
     catch (err) { EU.aberto = on ? null : FS.Timestamp.now(); desenharAberto(); redesenhar(); erroToast(err && err.code === "permission-denied" ? "Não deu pra salvar: as regras do banco precisam ser publicadas." : "Não deu pra salvar agora. Tenta de novo."); }
   }
   $("#gvAberto").onchange = e => marcarAberto(e.target.checked);
@@ -2309,11 +2337,48 @@
     if (!EU || !$("#veu").hidden || abertoAgora(EU) || guardado.ler("trela-aberto-perguntado", "") === chaveNoite()) return seguir();
     guardado.salvar("trela-aberto-perguntado", chaveNoite());
     folha([el("span", "tag-aberto", "Aberto pra conhecer gente"), el("h4", "", "Hoje tu tá aberto pra conhecer gente?"),
-      el("p", "", "Quem diz sim ganha esse selo no perfil e no Quem tá no Trela, só até o fim da noite. Dá pra mudar no menu quando quiser."),
+      el("p", "", "Quem diz sim ganha esse selo dourado no perfil e um anel dourado na foto, só até às 6h. Dá pra mudar no início do app quando quiser."),
       bt("Sim, tô aberto", "sim", () => { fecharFolha(); marcarAberto(true); seguir(); }),
       bt("Hoje não", "", () => { fecharFolha(); seguir(); })]);
   }
-  function desenharAberto() { const on = abertoAgora(EU); $("#gvAberto").checked = on; $("#gvAbertoBox").classList.toggle("on", on); desenharPush(); }
+  const SELO_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>';
+  function desenharAberto() {
+    const on = abertoAgora(EU); $("#gvAberto").checked = on; $("#gvAbertoBox").classList.toggle("on", on);
+    $("#gvAbertoTxt").textContent = on ? "Ligado até às 6h" : "Desligado";
+    desenharAbertoHome(); desenharPush();
+  }
+  // Card na home: quem tá aberto agora + o botão pra ligar/desligar o teu (antes ficava escondido no menu)
+  function desenharAbertoHome() {
+    const box = $("#abertoHome"); if (!box || !EU) return;
+    const on = abertoAgora(EU), outros = hojeNoTrela().filter(abertoAgora).sort((a, b) => online(b) - online(a)), n = outros.length;
+    const chave = [on, outros.map(p => p.id + p.nome + (p.fotoV ? ms(p.fotoV) : "")).join(), fotosPerfil.size].join("|");
+    if (box.dataset.k === chave && !box.hidden) return; box.dataset.k = chave;
+    box.hidden = false; box.classList.toggle("on", on);
+    const pilha = $("#abertoPilha");
+    if (n) pilha.replaceChildren(...outros.slice(0, 3).map(p => avatar(p.id)));
+    else { const s = el("span", "aberto-selo"); s.innerHTML = SELO_IC; pilha.replaceChildren(s); }
+    const pn = p => String(p.nome || "Alguém").split(" ")[0], nomes = n === 1 ? pn(outros[0]) : n === 2 ? pn(outros[0]) + " e " + pn(outros[1]) : n ? pn(outros[0]) + " e mais " + (n - 1) : "";
+    const txt = $("#abertoTxt"); txt.replaceChildren();
+    if (on) {
+      $("#abertoTit").textContent = "Tu tá aberto hoje";
+      if (n) txt.append(el("strong", "", nomes), n === 1 ? " também tá. " : " também tão. "); else txt.append("Tu é o primeiro hoje. ");
+      txt.append("A galera vê teu selo dourado até às 6h.");
+    } else {
+      $("#abertoTit").textContent = "Aberto pra conhecer gente?";
+      if (n) txt.append(el("strong", "", nomes), n === 1 ? " tá aberto agora. " : " tão abertos agora. ");
+      txt.append("Liga e teu perfil ganha um selo dourado até às 6h.");
+    }
+    const bts = [];
+    if (on) {
+      if (n) bts.push(bt2("Ver quem tá aberto", "cont", () => { filtroQuem = true; abrirQuem(); }));
+      bts.push(bt2("Desligar", n ? "sec" : "sec cheio", () => marcarAberto(false)));
+    } else {
+      bts.push(bt2("Tô aberto", "", () => marcarAberto(true)));
+      if (n) bts.push(bt2("Ver quem", "sec", () => { filtroQuem = true; abrirQuem(); }));
+    }
+    $("#abertoBts").replaceChildren(...bts);
+  }
+  function bt2(txt, cls, f) { const b = el("button", cls, txt); b.type = "button"; b.onclick = f; return b; }
   $("#gvSair").onclick = () => { fecharMenu(); sairDaConta(); };
   document.querySelectorAll(".gv-item[data-ir]").forEach(b => b.onclick = () => {
     const d = b.dataset.ir; fecharMenu();
@@ -3186,7 +3251,7 @@
         f.append(b1, b2); out.push(f);
       }
       const lista = agora.filter(p => !filtroAbertos || abertoAgora(p)).sort((a, b) => abertoAgora(b) - abertoAgora(a));
-      if (filtroAbertos && !lista.length) out.push(el("div", "vazio-s", "Ninguém marcou que tá aberto ainda. Liga o teu no menu ≡!"));
+      if (filtroAbertos && !lista.length) out.push(el("div", "vazio-s", "Ninguém tá aberto ainda. Liga o teu no card \"Aberto pra conhecer gente?\" do início!"));
       lista.forEach(p => out.push(linhaPessoa(p.id, (abertoAgora(p) ? "Aberto pra conhecer gente · " : "") + (ehAmigo(p.id) ? "Teu amigo · " + (online(p) ? "online agora" : visto(p.ultimoAcesso).toLowerCase()) : online(p) ? "Online agora" : visto(p.ultimoAcesso)), abertoAgora(p) ? "aberto-t" : online(p) ? "on" : "", botaoRelacao(p.id, true), false, () => abrirPerfil(p.id))));
       out.push(el("p", "nota", "Aparece aqui só quem está com o app do Trela aberto agora."));
     }
@@ -3336,7 +3401,7 @@
     const b2 = el("button", filtroQuem ? "on" : "", "Abertos pra conhecer gente · " + nAb); b2.type = "button"; b2.onclick = () => { filtroQuem = true; quemIdx = 0; renderQuem(); };
     f.append(b1, b2); out.push(f);
     if (!lista.length) {
-      out.push(el("div", "vazio-s", filtroQuem ? "Ninguém marcou que tá aberto ainda. Liga o teu no menu ≡!" : "Ainda não chegou ninguém hoje. Chama a galera!"));
+      out.push(el("div", "vazio-s", filtroQuem ? "Ninguém tá aberto ainda. Liga o teu no card \"Aberto pra conhecer gente?\" do início!" : "Ainda não chegou ninguém hoje. Chama a galera!"));
       box.replaceChildren(...out); return;
     }
     quemIdx = Math.min(quemIdx, lista.length - 1);
