@@ -1140,7 +1140,7 @@
     return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.5" fill="#09060d"/>' + fatias +
       '<circle cx="50" cy="50" r="9" fill="#09060d" stroke="#f6efe6" stroke-width="2"/></svg>';
   }
-  let roletaChave = null, giroIdx = 0;
+  let roletaChave = null;
   function vigiarRoleta() {
     const c = A.roleta;
     if (!c || !c.ativo) { roletaChave = null; return; }
@@ -1155,7 +1155,7 @@
     festaRodando = true; durAtual = 9999; inicio = Date.now();
     const tv = $("tv"), f = document.createElement("div");
     f.className = "festa giro"; f.id = "festa";
-    const n = 12, alvo = giroIdx++ % n;
+    const n = 12, alvo = r.slot % n;   // o celular para na mesma fatia
     // gira 6 voltas e para com uma fatia embaixo do ponteiro
     const graus = 360 * 6 + (360 - (alvo + 0.5) * (360 / n));
     f.innerHTML = '<div class="raios"></div><div class="giro-box"><small>Roleta de regras</small><div class="roda-wrap"><span class="ponteiro"></span>' +

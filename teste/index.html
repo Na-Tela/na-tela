@@ -422,8 +422,26 @@
   .vence .pr-v{background:#ffc94d;color:#2a1c00;border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px}
   .vence .eu-v{font:400 64px/1 var(--f-logo);color:var(--neon);text-shadow:0 0 18px rgba(255,63,164,.6)}
   .vence .bt{width:100%;margin-top:10px}
-  .vence .conf{position:absolute;top:-20px;width:8px;height:14px;animation:caiV linear forwards;pointer-events:none}
+  .vence .conf,.giro-app .conf{position:absolute;top:-20px;width:8px;height:14px;animation:caiV linear forwards;pointer-events:none}
   @keyframes caiV{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--rot))}}
+
+  /* Roleta de regras girando no celular, junto com o telão */
+  .giro-app{position:fixed;top:0;left:0;right:0;bottom:0;z-index:44;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(70% 50% at 50% 40%,rgba(61,220,151,.22),transparent 70%),rgba(6,4,10,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow:hidden;animation:aparece .3s ease-out}
+  .giro-app .card-g{position:relative;width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+  .giro-app small{font:600 14px/1 var(--f-body);color:var(--ok)}
+  .giro-app .roda-wrap{position:relative;width:min(68vw,250px);aspect-ratio:1;margin-top:14px;transition:width .7s ease}
+  .giro-app .roda{width:100%;height:100%;will-change:transform}
+  .giro-app .roda svg{width:100%;height:100%;display:block}
+  .giro-app .ponteiro{position:absolute;left:50%;top:-12px;z-index:1;width:0;height:0;margin-left:-12px;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid var(--ink);filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+  .giro-app .tit-g{margin:6px 0 0;font:400 26px/1.05 var(--f-display);text-transform:uppercase;color:var(--ink)}
+  .giro-app .nova-g{display:none;font:600 15px/1 var(--f-body);color:var(--ok)}
+  .giro-app .bt{width:100%;margin-top:6px;visibility:hidden}
+  .giro-app.revela .roda-wrap{width:96px}
+  .giro-app.revela .nova-g{display:block;animation:aparece .4s ease-out both}
+  .giro-app.revela .tit-g{font-size:34px;text-wrap:balance;overflow-wrap:anywhere;animation:sobeG .6s ease-out both}
+  .giro-app.revela .bt{visibility:visible}
+  @keyframes sobeG{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.giro-app,.giro-app .roda-wrap,.giro-app.revela .tit-g{animation:none;transition:none}}
 
   /* Login */
   #tLogin{justify-content:flex-start;padding:28px 24px;gap:14px;overflow-y:auto;background:radial-gradient(70% 45% at 50% 18%,rgba(255,63,164,.22),transparent 70%),radial-gradient(60% 40% at 50% 100%,rgba(169,92,242,.25),transparent 70%),var(--bg)}
@@ -2098,24 +2116,77 @@
     document.querySelectorAll(".cont-relogio").forEach(x => x.textContent = faltam(d));
   }, 1000);
 
-  // Avisa quando a roleta troca de regra (e atualiza a faixa e a tela)
+  // Quando a roleta troca de regra (a cada N min, ao ligar ou no "Girar agora" do balcão),
+  // ela gira aqui no celular junto com o telão e revela a regra nova no mesmo momento.
+  // A troca acontece em r.inicio, que é igual pra todo mundo (vem do relógio), então dá pra sincronizar
+  // mesmo que este celular perceba a troca um pouco depois.
+  const GIRO_REVELA = 5800;     // o telão percebe a troca em até 1 s e revela 5,3 s depois
+  const GIRO_JANELA = 15000;    // chegou depois disso? só avisa, sem girar
   let roletaChave = null;
   function vigiarRoleta() {
     const c = S.acoes && S.acoes.roleta;
     if (!EU || !c || !c.ativo) { roletaChave = null; return; }
     const r = regraDaRoleta(c); if (!r) return;
     const chave = (ms(c.base) || 0) + ":" + (c.semente || 0) + ":" + r.slot;
-    if (roletaChave && chave !== roletaChave) {
-      // espera o telão terminar de girar (uns 5 s) pra revelar junto
-      setTimeout(() => {
-        const t = $("#toast"), ic = el("span", "av p"); t.style.borderColor = ""; ic.innerHTML = EVENTOS.roleta.ic.replace('width="22" height="22"', 'width="16" height="16"'); ic.style.setProperty("--c", EVENTOS.roleta.cor); ic.style.color = "#140c1b";
-        t.replaceChildren(ic, el("span", "", "Nova regra: " + r.texto)); t.hidden = false;
-        t.onclick = () => { t.hidden = true; abrirEvento("roleta"); };
-        clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 7000);
-        redesenhar();
-      }, 5000);
+    const desde = Date.now() - r.inicio;
+    if (roletaChave ? chave !== roletaChave : (c.base && ms(c.base) && Date.now() - ms(c.base) < GIRO_JANELA)) {
+      if (!document.hidden && desde < GIRO_JANELA) girarRoletaApp(r, c);
+      else avisarRegra(r, Math.max(0, GIRO_REVELA - desde));
     }
     roletaChave = chave;
+  }
+  function avisarRegra(r, espera) {
+    setTimeout(() => {
+      const t = $("#toast"), ic = el("span", "av p"); t.style.borderColor = ""; ic.innerHTML = EVENTOS.roleta.ic.replace('width="22" height="22"', 'width="16" height="16"'); ic.style.setProperty("--c", EVENTOS.roleta.cor); ic.style.color = "#140c1b";
+      t.replaceChildren(ic, el("span", "", "Nova regra: " + r.texto)); t.hidden = false;
+      t.onclick = () => { t.hidden = true; abrirEvento("roleta"); };
+      clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 7000);
+      redesenhar();
+    }, espera);
+  }
+  const CORES_RODA = ["#3ddc97", "#ff3fa4", "#a95cf2", "#ffc94d", "#7cc6fe", "#ff5a1f"];
+  function rodaSvg(n) {
+    let fatias = "";
+    for (let i = 0; i < n; i++) {
+      const a0 = (i / n) * Math.PI * 2 - Math.PI / 2, a1 = ((i + 1) / n) * Math.PI * 2 - Math.PI / 2;
+      const x0 = 50 + 48 * Math.cos(a0), y0 = 50 + 48 * Math.sin(a0), x1 = 50 + 48 * Math.cos(a1), y1 = 50 + 48 * Math.sin(a1);
+      fatias += '<path d="M50 50 L' + x0.toFixed(2) + " " + y0.toFixed(2) + " A48 48 0 0 1 " + x1.toFixed(2) + " " + y1.toFixed(2) + ' Z" fill="' + CORES_RODA[i % CORES_RODA.length] + '" stroke="#09060d" stroke-width=".8"/>';
+    }
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.5" fill="#09060d"/>' + fatias +
+      '<circle cx="50" cy="50" r="9" fill="#09060d" stroke="#f6efe6" stroke-width="2"/></svg>';
+  }
+  function girarRoletaApp(r, c) {
+    const velho = document.querySelector(".giro-app"); if (velho) velho.remove();
+    const calmo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const n = 12, alvo = r.slot % n;                       // o telão para na mesma fatia
+    const graus = 360 * 6 + (360 - (alvo + 0.5) * (360 / n));
+    const falta = Math.max(calmo ? 0 : 1200, r.inicio + GIRO_REVELA - Date.now());   // revela junto com o telão
+    const v = el("div", "giro-app"); v.setAttribute("role", "dialog"); v.setAttribute("aria-label", "Roleta de regras");
+    const card = el("div", "card-g"), wrap = el("div", "roda-wrap"), roda = el("div", "roda");
+    roda.innerHTML = rodaSvg(n); wrap.append(el("span", "ponteiro"), roda);
+    const tit = el("h2", "tit-g", "Girando…"), nova = el("span", "nova-g", "Nova regra, vale até a próxima girada");
+    card.append(el("small", "", "Roleta de regras"), wrap, nova, tit, bt("Bora!", "sim", () => v.remove()));
+    v.append(card); document.body.append(v);
+    if (!calmo) {
+      roda.style.transition = "transform " + (falta / 1000).toFixed(2) + "s cubic-bezier(.12,.75,.12,1)";
+      setTimeout(() => { roda.style.transform = "rotate(" + graus + "deg)"; }, 40);
+    } else roda.style.transform = "rotate(" + graus + "deg)";
+    setTimeout(() => {
+      if (!v.parentNode) { redesenhar(); return; }
+      v.classList.add("revela"); tit.textContent = r.texto; vibrar([40, 60, 40]);
+      if (!calmo) {
+        const cores = ["#3ddc97", "#ff3fa4", "#a95cf2", "#ffc94d", "#7cc6fe", "#f6efe6"];
+        for (let i = 0; i < 50; i++) {
+          const k = el("i", "conf"); k.style.left = Math.random() * 100 + "%"; k.style.background = cores[i % cores.length];
+          k.style.setProperty("--dx", (Math.random() * 120 - 60).toFixed(0) + "px"); k.style.setProperty("--rot", (Math.random() * 900 - 450).toFixed(0) + "deg");
+          k.style.animationDuration = (2.5 + Math.random() * 2.5).toFixed(2) + "s"; k.style.animationDelay = (Math.random() * .5).toFixed(2) + "s";
+          if (i % 3 === 0) { k.style.borderRadius = "50%"; k.style.height = "8px"; }
+          v.append(k);
+        }
+      }
+      redesenhar();
+      setTimeout(() => { if (v.parentNode) v.remove(); }, 12000);   // fecha sozinho
+    }, falta);
   }
 
   // ---- Faixa "Ao vivo" (uma linha que alterna entre os eventos ligados) ----
