@@ -474,6 +474,7 @@
       </div>
     </section>
 
+    <div class="card" id="medida" hidden></div>
     <div class="cols">
       <div class="o-fila" id="secFila"><h3>Pra decidir <span id="nFila"></span></h3><div class="lista" id="fila"></div>
         <details class="barradas" id="secBarradas" hidden><summary><b id="nBarradas"></b> · o filtro barrou e pausou as fotos dessas pessoas até as 6h</summary><div class="lista" id="barradas"></div></details>
@@ -672,6 +673,29 @@
     a.append(botao("Apagar e desbloquear " + r.nome, "", async () => { await doc.ref.delete(); db.doc("fotos/" + r.fotoId).delete().catch(() => {}); }));
     c.append(meta, a);
     return c;
+  }
+
+  // Medição do filtro (abre com balcao?medir=200): roda nas últimas fotos que já passaram no telão
+  // e mostra quantas ele teria segurado. Essas fotos foram aceitas pela casa, então é falso positivo.
+  async function medirFiltro() {
+    const q = parseInt(new URLSearchParams(location.search).get("medir"), 10);
+    if (!q) return;
+    const box = $("medida"); box.hidden = false; box.replaceChildren(el("p", "", "Testando o filtro em até " + q + " fotos. Leva uns segundos…"));
+    try {
+      const t = await auth.currentUser.getIdToken();
+      const r = await fetch("/api/moderar", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ modo: "medir", quantas: q }) });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.erro || "erro");
+      const pct = x => (Math.round(x * 10) / 10).toString().replace(".", ",") + "%";
+      box.replaceChildren(
+        el("p", "", j.total + " fotos testadas. Iriam pro balcão: " + j.fila + " (" + pct(j.pctFila) + "). Seriam barradas: " + j.barrada + " (" + pct(j.pctBarrada) + "). Erros do filtro: " + j.erros + "."),
+        el("p", "", j.seguradas.length ? "Fotos que o filtro segurou (toca pra ver):" : "O filtro não segurou nenhuma."));
+      j.seguradas.forEach(x => {
+        const img = el("img"); img.alt = "Foto segurada"; carregarFoto(x.fotoId).then(d => d && (img.src = d));
+        const cob = el("button", "foto-coberta"); cob.type = "button"; cob.append(img, el("span", "", x.motivo)); cob.onclick = () => cob.classList.toggle("aberta");
+        box.append(cob);
+      });
+    } catch (e) { box.replaceChildren(el("p", "", "Não deu pra medir: " + e.message)); }
   }
 
   let denDocs = [];
@@ -1130,6 +1154,7 @@
 
     // =================== AÇÕES ESPECIAIS ===================
     iniciarAcoes();
+    medirFiltro();
 
     // Só a noite atual (desde as 6h)
     parar.push(ouvirNoite(desde => db.collection("telao").where("criado", ">=", desde).orderBy("criado", "desc").limit(40).onSnapshot(s => {
