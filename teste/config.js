@@ -1,7 +1,17 @@
-// Configuração do projeto Firebase do Trela
-// (Console do Firebase → Configurações do projeto → Seus apps → Web)
-// Pode ficar público: quem protege os dados são as regras do firestore.rules.
-window.FIREBASE_CONFIG = {
+// Qual banco o /teste usa. Pode ficar público: quem protege os dados são as regras do firestore.rules.
+//
+// 1. Aberto em http:// (servidor local, ver testes/LEIA.md): emulador do Firebase, projeto falso demo-trela.
+//    Nada sai do computador e nada toca o banco real.
+// 2. Com o FIREBASE_CONFIG_TESTE preenchido: o projeto Firebase só do /teste.
+// 3. Sem ele: cai no banco Oficial (como era antes). Nesse caso o servidor desliga as notificações
+//    vindas do /teste, pra nenhum cliente real receber push de teste.
+
+// Projeto Firebase do /teste (Console do Firebase → Configurações do projeto → Seus apps → Web).
+window.FIREBASE_CONFIG_TESTE = null;
+// Chave pública de push do projeto de teste (Cloud Messaging → Certificados push da Web). Vazia = sem notificação.
+window.VAPID_KEY_TESTE = "";
+
+const FIREBASE_CONFIG_OFICIAL = {
   apiKey: "AIzaSyAvj6HhY-J-KHCh_pqleea2TXdOAV6mWwU",
   authDomain: "trela-telao.firebaseapp.com",
   projectId: "trela-telao",
@@ -10,6 +20,22 @@ window.FIREBASE_CONFIG = {
   appId: "1:636208420289:web:096741a3af7af8ad108b40",
   measurementId: "G-NHLFG7GTED"
 };
+const VAPID_KEY_OFICIAL = "BIh3VPifqcbnrCarsqcnMbQNF740GnGt0n9v2nQFcFt6lNlCjnSeHptk03AYBxpunoAqWhvD8RIJPyfkgQeTq0U";
+
+if (self.location.protocol === "http:") {
+  window.BANCO = "emulador";
+  window.USAR_EMULADOR = true;
+  window.FIREBASE_CONFIG = { apiKey: "demo-chave", authDomain: self.location.hostname, projectId: "demo-trela", appId: "demo-app" };
+  window.VAPID_KEY = "";
+} else if (window.FIREBASE_CONFIG_TESTE) {
+  window.BANCO = "teste";
+  window.FIREBASE_CONFIG = window.FIREBASE_CONFIG_TESTE;
+  window.VAPID_KEY = window.VAPID_KEY_TESTE;
+} else {
+  window.BANCO = "oficial";
+  window.FIREBASE_CONFIG = FIREBASE_CONFIG_OFICIAL;
+  window.VAPID_KEY = VAPID_KEY_OFICIAL;
+}
 
 // Marca "feito por Na Tela" no rodapé das telas (app, balcão, menu da equipe e telão).
 // Cada contato vira um botão. No telão aparece só o primeiro (sem link).
@@ -19,7 +45,3 @@ window.CONTATO_LENNON = [];
 
 // Quanto tempo cada recado fica no telão (em segundos)
 window.TEMPO_POR_RECADO = 8;
-
-// Notificações no celular: chave pública do Firebase (Configurações do projeto → Cloud Messaging →
-// Certificados push da Web). Vazia = a opção de notificação não aparece no app.
-window.VAPID_KEY = "BIh3VPifqcbnrCarsqcnMbQNF740GnGt0n9v2nQFcFt6lNlCjnSeHptk03AYBxpunoAqWhvD8RIJPyfkgQeTq0U";

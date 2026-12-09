@@ -1,7 +1,7 @@
 // Dicas do app por notificação: uma a cada 1h30, sempre uma diferente, só pra quem abriu o app na noite.
 // Não tem agendador: o telão (e o app aberto) chamam POST /api/dicas a cada 10 min e aqui a gente decide
 // se já está na hora. Uma transação em config/dicasPush garante que ninguém manda duas vezes.
-const admin = require("firebase-admin");
+const { autenticar, pushLiberado, oficial } = require("./_firebase.js");
 
 // Mesmo texto das dicas do telão (comum.js). "notificacoes" fica de fora: quem recebe já ativou.
 const DICAS = [
@@ -28,10 +28,7 @@ function inicioDaNoiteMs(ms) {
 // Só manda das 18h às 4h (horário do bar)
 function horaDeMandar(ms) { const h = agoraBrasil(ms).getUTCHours(); return h >= 18 || h < 4; }
 
-function iniciarAdmin() {
-  if (!admin.apps.length) admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)) });
-  return admin;
-}
+function iniciarAdmin() { return oficial(); }   // cron e status: sempre o Oficial
 
 // Decide (numa transação) se é hora e qual dica vai. Devolve a dica ou null.
 async function reservarDica(db, agora, temCardapio) {
@@ -127,14 +124,14 @@ module.exports = async (req, res) => {
     } catch (e) { return res.status(200).json({ servidor: "ok", chavePrivadaNoVercel: true, erro: "não deu pra ler o banco" }); }
   }
   if (req.method !== "POST") return res.status(405).json({ erro: "use POST" });
-  if (!process.env.FIREBASE_SERVICE_ACCOUNT) return res.status(503).json({ erro: "falta a chave FIREBASE_SERVICE_ACCOUNT no Vercel" });
   let adm;
-  try { adm = iniciarAdmin(); } catch (e) { return res.status(500).json({ erro: "chave FIREBASE_SERVICE_ACCOUNT inválida" }); }
-  try { await adm.auth().verifyIdToken(String(req.headers.authorization || "").replace(/^Bearer\s+/i, "")); }
-  catch (e) { return res.status(401).json({ erro: "não autenticado" }); }
+  try { ({ adm } = await autenticar(req)); }
+  catch (e) { return res.status(e.status || 500).json({ erro: e.status ? e.message : "falhou" }); }
   let pedido = req.body || {};
   if (typeof pedido === "string") { try { pedido = JSON.parse(pedido); } catch (e) { pedido = {}; } }
   const base = BASES.includes(pedido.base) ? pedido.base : "/";
+  // /teste usando o banco Oficial: nem dica nem lembrete da agenda (iriam pra clientes reais)
+  if (!pushLiberado(adm, base)) return res.status(200).json({ ok: true, mandou: false, pushDesligado: "o /teste está usando o banco Oficial; notificação desligada" });
   try {
     const db = adm.firestore(), agora = Date.now();
     const agenda = await mandarAgenda(adm, db, base, agora).catch(e => { console.error("[agenda]", e); return []; });

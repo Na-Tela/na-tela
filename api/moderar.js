@@ -9,15 +9,8 @@
 //
 // Precisa da FIREBASE_SERVICE_ACCOUNT no Vercel (a mesma do /api/avisar) e da Cloud Vision API
 // ativada no projeto trela-telao do Google Cloud. Opcional: VISION_API_KEY, se preferir usar uma chave.
-const admin = require("firebase-admin");
-
-function iniciarAdmin() {
-  if (!admin.apps.length) {
-    const conta = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
-    admin.initializeApp({ credential: admin.credential.cert(conta) });
-  }
-  return admin;
-}
+// No /teste o banco é o do projeto de teste, mas o Vision usa a chave do Oficial (só classifica a imagem).
+const { autenticar } = require("./_firebase.js");
 
 // ---------- Regra de decisão (ajustar aqui depois de medir) ----------
 // Níveis do SafeSearch: 1 muito improvável, 2 improvável, 3 possível, 4 provável, 5 muito provável
@@ -40,7 +33,7 @@ async function classificarVision(adm, base64) {
   const headers = { "Content-Type": "application/json" };
   let alvo = url;
   if (process.env.VISION_API_KEY) alvo += "?key=" + encodeURIComponent(process.env.VISION_API_KEY);
-  else headers.Authorization = "Bearer " + (await adm.app().options.credential.getAccessToken()).access_token;
+  else headers.Authorization = "Bearer " + (await (adm.credencialVision ? adm.credencialVision() : adm.app().options.credential).getAccessToken()).access_token;
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000);
   try {
     const r = await fetch(alvo, {
@@ -174,15 +167,12 @@ async function medir(adm, db, uid, pedido, classificar) {
 module.exports = async (req, res) => {
   if (req.method === "GET") return res.status(200).json({ servidor: "ok", chavePrivadaNoVercel: !!process.env.FIREBASE_SERVICE_ACCOUNT, chaveVision: !!process.env.VISION_API_KEY });
   if (req.method !== "POST") return res.status(405).json({ erro: "use POST" });
-  if (!process.env.FIREBASE_SERVICE_ACCOUNT) return res.status(503).json({ erro: "falta a chave FIREBASE_SERVICE_ACCOUNT no Vercel" });
   let adm, uid;
-  try { adm = iniciarAdmin(); } catch (e) { return res.status(500).json({ erro: "chave FIREBASE_SERVICE_ACCOUNT inválida" }); }
   try {
-    const token = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
-    const dec = await adm.auth().verifyIdToken(token);
-    if (dec.firebase && dec.firebase.sign_in_provider === "anonymous") return res.status(403).json({ erro: "conta da TV não posta" });
-    uid = dec.uid;
-  } catch (e) { return res.status(401).json({ erro: "não autenticado" }); }
+    const r = await autenticar(req);
+    if (r.dec.firebase && r.dec.firebase.sign_in_provider === "anonymous") return res.status(403).json({ erro: "conta da TV não posta" });
+    adm = r.adm; uid = r.dec.uid;
+  } catch (e) { return res.status(e.status || 500).json({ erro: e.status ? e.message : "falhou" }); }
   let pedido = req.body || {};
   if (typeof pedido === "string") { try { pedido = JSON.parse(pedido); } catch (e) { pedido = {}; } }
   try {

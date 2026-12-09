@@ -3,16 +3,9 @@
 // Aqui a gente NÃO confia no que o app mandou: confere no banco quem fez o quê,
 // decide pra quem vai e escreve o texto. Cada aviso só sai uma vez (coleção "enviados").
 //
-// Precisa da variável FIREBASE_SERVICE_ACCOUNT no Vercel (o JSON da conta de serviço do Firebase).
-const admin = require("firebase-admin");
-
-function iniciarAdmin() {
-  if (!admin.apps.length) {
-    const conta = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
-    admin.initializeApp({ credential: admin.credential.cert(conta) });
-  }
-  return admin;
-}
+// Precisa da variável FIREBASE_SERVICE_ACCOUNT no Vercel (o JSON da conta de serviço do Firebase do Oficial)
+// e da FIREBASE_SERVICE_ACCOUNT_TESTE (a do projeto do /teste). Quem escolhe é o api/_firebase.js.
+const { autenticar, pushLiberado } = require("./_firebase.js");
 
 const corta = (t, n) => { t = String(t || ""); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
 const BASES = ["/", "/teste/"];
@@ -197,18 +190,16 @@ async function avisoGeral(adm, db, uid, pedido, base) {
 
 module.exports = async (req, res) => {
   // Abrir no navegador mostra se está tudo pronto (não mostra nada secreto)
-  if (req.method === "GET") return res.status(200).json({ servidor: "ok", chavePrivadaNoVercel: !!process.env.FIREBASE_SERVICE_ACCOUNT });
+  if (req.method === "GET") return res.status(200).json({ servidor: "ok", chavePrivadaNoVercel: !!process.env.FIREBASE_SERVICE_ACCOUNT, chaveDoTeste: !!process.env.FIREBASE_SERVICE_ACCOUNT_TESTE });
   if (req.method !== "POST") return res.status(405).json({ erro: "use POST" });
-  if (!process.env.FIREBASE_SERVICE_ACCOUNT) return res.status(503).json({ erro: "falta a chave FIREBASE_SERVICE_ACCOUNT no Vercel" });
   let adm, uid;
-  try { adm = iniciarAdmin(); } catch (e) { return res.status(500).json({ erro: "chave FIREBASE_SERVICE_ACCOUNT inválida" }); }
-  try {
-    const token = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
-    uid = (await adm.auth().verifyIdToken(token)).uid;
-  } catch (e) { return res.status(401).json({ erro: "não autenticado" }); }
+  try { const r = await autenticar(req); adm = r.adm; uid = r.dec.uid; }
+  catch (e) { return res.status(e.status || 500).json({ erro: e.status ? e.message : "falhou" }); }
   let pedido = req.body || {};
   if (typeof pedido === "string") { try { pedido = JSON.parse(pedido); } catch (e) { pedido = {}; } }
   const base = BASES.includes(pedido.base) ? pedido.base : "/";
+  // /teste usando o banco Oficial: não manda nada pra ninguém (nem push, nem sino)
+  if (!pushLiberado(adm, base)) return res.status(200).json({ ok: true, avisos: 0, enviados: 0, pushDesligado: "o /teste está usando o banco Oficial; notificação desligada" });
   try {
     const db = adm.firestore();
     const susp = await db.doc("suspensos/" + uid).get();
@@ -223,6 +214,7 @@ module.exports = async (req, res) => {
     return res.status(500).json({ erro: "falhou" });
   }
 };
+module.exports.avisoGeral = avisoGeral;
 module.exports.montarAvisos = montarAvisos;
 module.exports.enviar = enviar;
 module.exports.NO_SINO = NO_SINO;

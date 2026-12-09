@@ -5,6 +5,11 @@ const appTrela = window.SESSAO_EQUIPE
   ? firebase.initializeApp(window.FIREBASE_CONFIG, "equipe")
   : firebase.initializeApp(window.FIREBASE_CONFIG);
 const db = appTrela.firestore();
+// Servidor local (http://): liga no emulador do Firebase, no mesmo computador que serve as páginas
+if (window.USAR_EMULADOR) {
+  db.useEmulator(location.hostname, 8080);
+  if (appTrela.auth) appTrela.auth().useEmulator("http://" + location.hostname + ":9099", { disableWarnings: true });
+}
 const agoraServidor = () => firebase.firestore.FieldValue.serverTimestamp();
 
 const CORES = { neon: "var(--neon)", lilas: "var(--lilas)", laranja: "var(--laranja)", amarelo: "#ffc94d", verde: "#3ddc97", turquesa: "#2fe0d0", azul: "#5aa9ff", vermelho: "#ff4d5e" };

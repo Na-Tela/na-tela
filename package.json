@@ -1,9 +1,15 @@
 {
   "name": "trela-telao",
   "private": true,
-  "description": "Telão, app da galera e balcão do Trela. Site estático + uma função (/api/avisar) pras notificações no celular.",
-  "engines": { "node": ">=18" },
+  "description": "Telão, app da galera e balcão do Trela. Site estático + funções em api/ (notificações, dicas, moderação de fotos).",
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
     "firebase-admin": "^12.6.0"
+  },
+  "scripts": {
+    "emulador": "npx -y firebase-tools@15 emulators:exec --only firestore,auth --project demo-trela \"node testes/servidor.js\"",
+    "testar": "npx -y firebase-tools@15 emulators:exec --only firestore,auth --project demo-trela \"node --test testes/*.test.js\""
   }
 }
