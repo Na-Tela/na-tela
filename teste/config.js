@@ -7,7 +7,15 @@
 //    vindas do /teste, pra nenhum cliente real receber push de teste.
 
 // Projeto Firebase do /teste (Console do Firebase → Configurações do projeto → Seus apps → Web).
-window.FIREBASE_CONFIG_TESTE = null;
+window.FIREBASE_CONFIG_TESTE = {
+  apiKey: "AIzaSyBFddcO5aS_eGKJheYEyK_ukekQ-aTp868",
+  authDomain: "na-tela-teste.firebaseapp.com",
+  projectId: "na-tela-teste",
+  storageBucket: "na-tela-teste.firebasestorage.app",
+  messagingSenderId: "121091933692",
+  appId: "1:121091933692:web:069ce3b6ff199c22ae1e79",
+  measurementId: "G-ENX140ZW1Q"
+};
 // Chave pública de push do projeto de teste (Cloud Messaging → Certificados push da Web). Vazia = sem notificação.
 window.VAPID_KEY_TESTE = "";
 
