@@ -1,4 +1,4 @@
-// Recebe as notificações no celular mesmo com o Trela fechado (Firebase Cloud Messaging).
+// Recebe as notificações no celular mesmo com o Na Tela fechado (Firebase Cloud Messaging).
 // Fica na mesma pasta do app: /sw.js no oficial, /teste/sw.js no teste.
 self.window = self;   // o config.js escreve em window.*
 importScripts(
@@ -12,7 +12,7 @@ const messaging = firebase.messaging();
 // Com o app fechado ou em segundo plano: mostra a notificação
 messaging.onBackgroundMessage(p => {
   const d = (p && p.data) || {};
-  return self.registration.showNotification(d.titulo || "Trela", {
+  return self.registration.showNotification(d.titulo || "Na Tela", {
     body: d.texto || "",
     icon: "icone-192.png",
     badge: "icone-192.png",
@@ -22,7 +22,7 @@ messaging.onBackgroundMessage(p => {
   });
 });
 
-// Tocar na notificação abre (ou traz pra frente) o Trela
+// Tocar na notificação abre (ou traz pra frente) o Na Tela
 self.addEventListener("notificationclick", e => {
   e.notification.close();
   const alvo = new URL((e.notification.data && e.notification.data.url) || "./", self.location.origin).href;

@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Balcão · Trela</title>
+<title>Balcão · Na Tela</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="estilo.css?v=202612091927">
+<link rel="stylesheet" href="estilo.css?v=202612091937">
 <style>
   body{padding:20px 16px 40px}
   .wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
@@ -21,7 +21,7 @@
   .bloco{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
   .bloco h2{font-family:var(--f-display);font-weight:400;font-size:24px;text-transform:uppercase;margin:0;letter-spacing:0}
   .bloco p{margin:0;font-size:13px;color:var(--muted)}
-  .bloco.trela{border-color:var(--laranja)}
+  .bloco.recado-bar{border-color:var(--laranja)}
   .linha{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .check{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;margin:0;text-transform:none;letter-spacing:0;font-family:var(--f-body);color:var(--ink)}
   .check input{width:18px;height:18px;accent-color:var(--laranja)}
@@ -206,7 +206,7 @@
   .card{border-radius:14px}
   /* ===== Abertura do Na Tela =====
      1) os cantos formam um quadrado com o ponto no meio  2) o quadro se abre e aparece "na tela"
-     3) "na tela" vira assinatura embaixo e o neon do bar acende dentro do quadro  4) os cantos correm até as bordas e o app aparece */
+     3) a marca fica um instante no centro  4) os cantos correm até as bordas e o app aparece */
   .abertura{position:fixed;inset:0;z-index:999;overflow:hidden;background:radial-gradient(70% 45% at 50% 18%,rgba(255,63,164,.18),transparent 70%),radial-gradient(60% 40% at 50% 100%,rgba(169,92,242,.22),transparent 70%),var(--bg);display:flex;align-items:center;justify-content:center;animation:abSai .55s ease-in 3.45s forwards;cursor:pointer;
     --w:min(78vw,320px);--h:calc(var(--w) * .37);--alto:calc(var(--w) * .62)}
   .ab-marca{position:relative;flex:none;width:var(--w);height:var(--h);display:flex;align-items:center;justify-content:center;
@@ -217,26 +217,21 @@
   .ab-c.bl{left:0;bottom:0;border-left-width:calc(var(--w) * .0276);border-bottom-width:calc(var(--w) * .0276)}
   .ab-c.br{right:0;bottom:0;border-right-width:calc(var(--w) * .0276);border-bottom-width:calc(var(--w) * .0276)}
   .ab-txt{display:flex;align-items:center;font:800 calc(var(--w) * .225)/1 "Inter Tight","Archivo",sans-serif;letter-spacing:-.06em;word-spacing:.14em;color:#F6F3EC;transform:translateY(-.03em);
-    animation:abGap .6s cubic-bezier(.7,0,.2,1) .9s both,abAssina .5s cubic-bezier(.6,0,.2,1) 1.85s forwards,abSome .3s ease-in 3.3s forwards}
+    animation:abGap .6s cubic-bezier(.7,0,.2,1) .9s both,abSome .3s ease-in 3.3s forwards}
   .ab-dot{flex:none;width:calc(var(--w) * .0575);height:calc(var(--w) * .0575);border-radius:50%;background:#E63B2E;transform:translateY(.07em);animation:abPonto .45s cubic-bezier(.2,1.6,.4,1) .15s both,abGrava .4s ease-in-out .55s 2 alternate}
   .ab-nome{display:block;white-space:nowrap;overflow:hidden;max-width:2.95em;animation:abNome .6s cubic-bezier(.7,0,.2,1) .9s both}
-  /* neon do bar acendendo dentro do quadro */
-  .ab-logo{position:absolute;left:50%;top:50%;width:calc(var(--w) * .72);height:auto;opacity:0;transform:translate(-50%,-56%);filter:drop-shadow(0 0 calc(var(--w) * .02) rgba(255,63,164,.9)) drop-shadow(0 0 calc(var(--w) * .07) rgba(169,92,242,.6));
-    animation:abNeon 1s linear 2.2s forwards,abSome .3s ease-in 3.3s forwards}
   @keyframes abEntra{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
   @keyframes abAbre{from{width:var(--h)}to{width:var(--w)}}
   @keyframes abAlto{from{height:var(--h)}to{height:var(--alto)}}
   @keyframes abZoom{from{width:var(--w);height:var(--alto)}to{width:calc(100vw - 28px);height:calc(100vh - 28px)}}
   @keyframes abGap{from{gap:0}to{gap:.17em}}
   @keyframes abNome{from{max-width:0;opacity:0}to{max-width:2.95em;opacity:1}}
-  @keyframes abAssina{from{transform:translateY(-.03em)}to{transform:translateY(calc(var(--w) * .45)) scale(.4)}}
   @keyframes abSome{to{opacity:0}}
   @keyframes abPonto{from{transform:translateY(.07em) scale(0)}to{transform:translateY(.07em) scale(1)}}
   @keyframes abGrava{from{box-shadow:0 0 0 0 rgba(230,59,46,0)}to{box-shadow:0 0 0 calc(var(--w) * .03) rgba(230,59,46,.3)}}
-  @keyframes abNeon{0%{opacity:0}8%{opacity:.85}11%{opacity:.1}19%{opacity:.95}22%{opacity:.25}30%{opacity:1}52%{opacity:1}55%{opacity:.55}58%{opacity:1}100%{opacity:1}}
   @keyframes abSai{to{opacity:0;visibility:hidden}}
   .abertura.sai{animation:abSai .3s ease-in forwards}
-  @media (prefers-reduced-motion:reduce){.ab-marca,.ab-txt,.ab-dot,.ab-nome,.ab-logo{animation:none!important}.ab-logo{display:none}.abertura{animation:abSai .4s ease-in 1.2s forwards}}
+  @media (prefers-reduced-motion:reduce){.ab-marca,.ab-txt,.ab-dot,.ab-nome{animation:none!important}.abertura{animation:abSai .4s ease-in 1.2s forwards}}
 
   /* Menos cara de IA (só /teste): cards sem faixa colorida na lateral e
      "nada aqui" como texto simples, sem caixa tracejada. */
@@ -247,10 +242,9 @@
 </style>
 </head>
 <body>
-<!-- Abertura do Na Tela com o neon do bar (uma vez por sessão; toque pula) -->
+<!-- Abertura do Na Tela (uma vez por sessão; toque pula) -->
 <div class="abertura" id="abertura" aria-hidden="true">
   <div class="ab-marca"><i class="ab-c tl"></i><i class="ab-c tr"></i><i class="ab-c bl"></i><i class="ab-c br"></i>
-    <img class="ab-logo" src="logo.svg?v=3" alt="">
     <span class="ab-txt"><span class="ab-dot"></span><span class="ab-nome">na tela</span></span>
   </div>
 </div>
@@ -267,7 +261,7 @@
 </script>
 <div class="wrap">
   <header>
-    <div class="logo"><img src="logo.svg?v=3" alt="trela"><small>Balcão · recados do telão</small></div>
+    <div class="logo"><img src="logo.svg?v=4" alt="Na Tela"><small>Balcão · recados do telão</small></div>
     <div style="display:flex;gap:8px"><a class="ghost" href="bar" style="text-decoration:none">‹ Menu</a><button class="ghost" id="sair" hidden>Sair</button></div>
   </header>
 
@@ -286,8 +280,8 @@
       <a href="#secTelao">No telão</a>
     </nav>
     <div class="topo">
-      <form class="bloco trela o-recado" id="formBar" novalidate>
-        <h2>Recado do Trela</h2>
+      <form class="bloco recado-bar o-recado" id="formBar" novalidate>
+        <h2>Recado do bar</h2>
         <p>Entra na frente de todos os recados da galera.</p>
         <div><label for="textoBar">Recado</label><input id="textoBar" maxlength="120" placeholder="Rodada dupla de chopp até às 22h!"></div>
         <div class="linha">
@@ -304,7 +298,7 @@
 
     <section class="bloco casa o-casa" id="blocoCasa">
       <h2>Foto da casa</h2>
-      <p>Tira a foto da galera e manda direto pro telão, com o selo "Foto do Trela" e um efeito de flash. Pede antes pra quem vai aparecer: quem estiver na foto pode pedir pra tirar pelo app.</p>
+      <p>Tira a foto da galera e manda direto pro telão, com o selo "Foto da casa" e um efeito de flash. Pede antes pra quem vai aparecer: quem estiver na foto pode pedir pra tirar pelo app.</p>
       <input id="casaCam" type="file" accept="image/*" capture="environment" hidden>
       <input id="casaGal" type="file" accept="image/*" hidden>
       <div class="casa-bts" id="casaBts">
@@ -517,14 +511,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="config.js?v=202612091927"></script>
+<script src="config.js?v=202612091937"></script>
 <script>window.SESSAO_EQUIPE = true;</script>
-<script src="marca.js?v=202612091927"></script>
-<script src="comum.js?v=202612091927"></script>
-<script src="equipe.js?v=202612091927"></script>
+<script src="marca.js?v=202612091937"></script>
+<script src="comum.js?v=202612091937"></script>
+<script src="equipe.js?v=202612091937"></script>
 <script>
   const $ = id => document.getElementById(id);
-  const auth = appTrela.auth();
+  const auth = appNaTela.auth();
   const FS = firebase.firestore;
   let parar = [];
 
@@ -538,14 +532,14 @@
     $("painel").hidden = true; $("sair").hidden = true;
   });
 
-  const NOME_TIPO = { recado: "Recado", foto: "Foto", comentario: "Comentário", bar: "Recado do Trela" };
+  const NOME_TIPO = { recado: "Recado", foto: "Foto", comentario: "Comentário", bar: "Recado do bar" };
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   function botao(texto, classe, acao) { const b = el("button", classe, texto); b.type = "button"; b.onclick = acao; return b; }
 
   $("formBar").addEventListener("submit", async e => {
     e.preventDefault();
     const texto = $("textoBar").value.trim(); if (!texto) return;
-    await db.collection("telao").add({ tipo: "bar", nome: "Trela", texto, cor: "laranja", repetir: $("repetir").checked, criado: agoraServidor(), reacoes: REACOES_ZERO });
+    await db.collection("telao").add({ tipo: "bar", nome: "Na Tela", texto, cor: "laranja", repetir: $("repetir").checked, criado: agoraServidor(), reacoes: REACOES_ZERO });
     $("textoBar").value = ""; $("repetir").checked = false;
   });
 
@@ -575,7 +569,7 @@
     $("casaMandar").disabled = true; casaMsg("Mandando…");
     try {
       const fotoId = (await db.collection("fotos").add({ data: casaDados, criado: agoraServidor() })).id;
-      await db.collection("telao").add({ tipo: "foto", casa: true, nome: "Trela", texto, cor: "neon", fotoId, criado: agoraServidor(), reacoes: { fogo: 0, riso: 0, amor: 0 } });
+      await db.collection("telao").add({ tipo: "foto", casa: true, nome: "Na Tela", texto, cor: "neon", fotoId, criado: agoraServidor(), reacoes: { fogo: 0, riso: 0, amor: 0 } });
       casaLimpar();
       casaMsg("Foto mandada! Ela entra no telão em seguida, com o flash.");
     } catch (e) { casaMsg(e && e.code === "permission-denied" ? "Sem permissão pra mandar. Confere se esta conta é da equipe." : "Não deu pra mandar agora. Tenta de novo.", true); }
@@ -705,12 +699,12 @@
   }
   function cartaoDenuncia(doc) {
     const d = doc.data();
-    // Pedido de quem aparece numa Foto do Trela pra tirar do telão
+    // Pedido de quem aparece numa Foto da casa pra tirar do telão
     if (String(d.contra || "").indexOf("foto:") === 0) {
       const postId = d.contra.slice(5), post = (postsNoite || []).find(x => x.id === postId);
       const c = el("div", "card alerta"); c.style.setProperty("--c", "var(--neon)");
-      c.append(el("div", "alvo", "Foto do Trela · " + d.deNome + " aparece na foto e pediu pra tirar"));
-      if (post && post.fotoId) { const img = el("img"); img.alt = "Foto do Trela"; carregarFoto(post.fotoId).then(x => x && (img.src = x)); c.append(img); }
+      c.append(el("div", "alvo", "Foto da casa · " + d.deNome + " aparece na foto e pediu pra tirar"));
+      if (post && post.fotoId) { const img = el("img"); img.alt = "Foto da casa"; carregarFoto(post.fotoId).then(x => x && (img.src = x)); c.append(img); }
       else c.append(el("p", "pedido-foto", "A foto já saiu do telão."));
       const meta = el("div", "meta"); meta.append(el("span", "tipo", "Pedido pra tirar foto"), el("span", "", horaDe(d.criado))); c.append(meta);
       const a = el("div", "acoes");
@@ -892,7 +886,7 @@
 
   const novoId = () => Date.now().toString(36);
   function msg(id, texto, erro) { $(id).textContent = texto; $(id).style.color = erro ? "var(--laranja)" : ""; }
-  // Vencedor: vira uma celebração no telão e um cartão no app (não usa a mensagem do Trela)
+  // Vencedor: vira uma celebração no telão e um cartão no app (não usa a mensagem do bar)
   const limpaNome = n => String(n || "").replace(/\s*\(exemplo\)$/, "");
   async function celebrar(dados, msgId) {
     const anuncio = Object.assign({}, dados, { id: novoId(), criado: agoraServidor() });
@@ -906,7 +900,7 @@
   }
   async function anunciar(texto, msgId) {
     try {
-      await db.collection("telao").add({ tipo: "bar", nome: "Trela", texto: texto.slice(0, 120), cor: "laranja", repetir: false, criado: agoraServidor(), reacoes: REACOES_ZERO });
+      await db.collection("telao").add({ tipo: "bar", nome: "Na Tela", texto: texto.slice(0, 120), cor: "laranja", repetir: false, criado: agoraServidor(), reacoes: REACOES_ZERO });
       msg(msgId, "Mandado pro telão às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + ". Entra na frente dos recados.");
     } catch (e) { msg(msgId, "Não deu pra mandar. Tenta de novo.", true); }
   }

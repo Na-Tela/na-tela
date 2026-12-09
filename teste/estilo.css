@@ -23,7 +23,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 /* toque: sem a espera do toque duplo (zoom) nos botões e links */
 a,button,summary,label,input,select,textarea,[role="button"]{touch-action:manipulation}
 .logo{font-family:var(--f-logo);color:var(--neon);line-height:.9;text-shadow:0 0 6px var(--neon),0 0 22px rgba(255,63,164,.55)}
-.logo img{display:block;height:1.3em;width:auto;max-width:100%}
+.logo img{display:block;height:.95em;width:auto;max-width:100%}
 #tLogin .logo img,.cortina .logo img,.carregando .logo img{margin:0 auto}
 label{font-family:var(--f-body);font-weight:600;font-size:13px;letter-spacing:.01em;text-transform:none;color:var(--muted);display:block;margin-bottom:6px}
 input,textarea{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:16px/1.4 var(--f-body);border-radius:12px;padding:12px}

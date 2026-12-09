@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Telão · Trela</title>
+<title>Telão · Na Tela</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="estilo.css?v=202612091927">
+<link rel="stylesheet" href="estilo.css?v=202612091937">
 <style>
   html,body{height:100%;overflow:hidden;background:#09060d;margin:0}
   /* --u = 1% da largura do telão (16:9). O JS ajusta; este é só o valor inicial. */
@@ -394,7 +394,7 @@
   <div class="corfundo" id="corFundo" aria-hidden="true"></div>
   <div class="flash" id="flash" aria-hidden="true"></div>
   <div class="topo">
-    <div class="logo"><img src="logo.svg?v=3" alt="trela"></div>
+    <div class="logo"><img src="logo.svg?v=4" alt="Na Tela"></div>
     <div class="noite"><span class="no-ar"><i aria-hidden="true"></i>No ar<span aria-hidden="true">·</span><time id="relogio"></time></span><b id="noite">Bem-vindos</b>
     </div>
   </div>
@@ -420,7 +420,7 @@
 
 <div class="cortina" id="cortina">
   <div>
-    <div class="logo" style="font-size:72px"><img src="logo.svg?v=3" alt="trela"></div>
+    <div class="logo" style="font-size:72px"><img src="logo.svg?v=4" alt="Na Tela"></div>
     <div id="porta" style="display:flex;justify-content:center"></div>
     <button class="btn" id="ligar" hidden>Ligar o telão</button>
     <p class="auto" id="auto" hidden></p>
@@ -433,18 +433,18 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="config.js?v=202612091927"></script>
+<script src="config.js?v=202612091937"></script>
 <script>window.SESSAO_EQUIPE = true;</script>
-<script src="marca.js?v=202612091927"></script>
-<script src="comum.js?v=202612091927"></script>
-<script src="equipe.js?v=202612091927"></script>
+<script src="marca.js?v=202612091937"></script>
+<script src="comum.js?v=202612091937"></script>
+<script src="equipe.js?v=202612091937"></script>
 <script>
   // Escrito sem recursos novos de JavaScript pra rodar em navegador de Smart TV
   const $ = id => document.getElementById(id);
-  const auth = appTrela.auth();
+  const auth = appNaTela.auth();
   const DUR = window.TEMPO_POR_RECADO || 8;
-  const BAR_A_CADA = 4;  // um recado do Trela "repetir" a cada 4 recados da galera
-  const MAX_GALERA = 10; // só os 10 recados/fotos mais recentes da galera giram no telão (os do Trela não contam)
+  const BAR_A_CADA = 4;  // um recado do bar "repetir" a cada 4 recados da galera
+  const MAX_GALERA = 10; // só os 10 recados/fotos mais recentes da galera giram no telão (os do bar não contam)
   const mil = ts => (ts && ts.toMillis) ? ts.toMillis() : 0;
   const limpar = el => { while (el.firstChild) el.removeChild(el.firstChild); return el; };
   const junta = (a, b) => Object.assign({}, a, b);
@@ -503,7 +503,7 @@
 
   // ---------- Fila do telão ----------
   const itens = new Map();          // id -> dados
-  let prioridade = [], novos = [];  // recados do Trela entram em "prioridade", da galera em "novos"
+  let prioridade = [], novos = [];  // recados do bar entram em "prioridade", da galera em "novos"
   let atual = null, inicio = Date.now(), desdeBar = 0, barIdx = 0, rotIdx = 0, pararComs = null;
   let durAtual = DUR, desdeEv = 0, evIdx = 0;
   const EV_A_CADA = 3;          // uma tela de evento a cada 3 recados da galera
@@ -609,7 +609,7 @@
       publicarEstado();
       return;
     }
-    // Tela de evento: entra na roda (nunca na frente de recado novo ou do Trela)
+    // Tela de evento: entra na roda (nunca na frente de recado novo ou do bar)
     const evs = eventosAtivos();
     if (!eNovo && evs.length && (desdeEv >= EV_A_CADA || !temRoda())) {
       desdeEv = 0;
@@ -662,8 +662,8 @@
     palco.innerHTML = '<div class="foto" hidden><img alt=""></div><div class="corpo">' +
       '<span class="selo" hidden></span><p class="texto"></p><div class="de"></div><div class="reacs"></div><div class="coms"></div></div>';
     const selo = palco.querySelector(".selo");
-    if (bar) { selo.hidden = false; selo.textContent = "Recado do Trela"; }
-    else if (casa) { selo.hidden = false; selo.textContent = eNovo ? "Clique da equipe" : "Foto do Trela"; }
+    if (bar) { selo.hidden = false; selo.textContent = "Recado do bar"; }
+    else if (casa) { selo.hidden = false; selo.textContent = eNovo ? "Clique da equipe" : "Foto da casa"; }
     else if (r.acao && EVENTOS[r.acao]) {
       selo.hidden = false; selo.classList.add("selo-ev"); selo.style.setProperty("--c2", EVENTOS[r.acao].cor);
       const c = A[r.acao] || {};
@@ -675,7 +675,7 @@
     t.classList.toggle("longo", (r.texto || "").length > 60);
     t.classList.toggle("foto-leg", !!r.fotoId);
     const de = palco.querySelector(".de");
-    if (casa) de.textContent = "Foto da casa · Equipe do Trela";
+    if (casa) de.textContent = "Foto da casa · Equipe do bar";
     else if (!bar) {
       const av = document.createElement("span"); av.className = "av"; av.textContent = (r.nome || "?").charAt(0).toUpperCase();
       if (r.autor) {
@@ -686,7 +686,7 @@
     }
     if (casa) {
       const cb = document.createElement("span"); cb.className = "carimbo";
-      cb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto do Trela';
+      cb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto da casa';
       palco.querySelector(".foto").appendChild(cb);
       if (eNovo) efeitoFotoCasa(palco);
     }
@@ -926,7 +926,7 @@
     fundoCor(null); palco.className = "palco entra evento dica";
     palco.style.setProperty("--c", d.cor);
     const ic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d.ic + "</svg>";
-    palco.innerHTML = '<div class="ev-tv"><div class="ev-cab"><span class="ev-ic">' + ic + '</span><div><small>Dica do app do Trela</small><h2' + (d.titulo.length > 30 ? ' class="longo"' : "") + ">" + escHtml(d.titulo) + "</h2></div></div>" +
+    palco.innerHTML = '<div class="ev-tv"><div class="ev-cab"><span class="ev-ic">' + ic + '</span><div><small>Dica do app do Na Tela</small><h2' + (d.titulo.length > 30 ? ' class="longo"' : "") + ">" + escHtml(d.titulo) + "</h2></div></div>" +
       '<div class="ev-corpo"><p class="ev-grande dica-txt">' + escHtml(d.texto) + '</p></div><p class="ev-cta">Ainda não tem o app? Aponta a câmera pro <b>QR code</b> aqui do lado</p></div>';
   }
   function atualizarEventoNaTela() {

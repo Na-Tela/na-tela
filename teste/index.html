@@ -14,21 +14,21 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Trela">
-<title>Trela</title>
-<meta name="description" content="Manda teu recado e tua foto pro telão do Trela, vê quem tá no bar, joga Encara ou Bebe e conversa com a galera.">
+<meta name="apple-mobile-web-app-title" content="Na Tela">
+<title>Na Tela</title>
+<meta name="description" content="Manda teu recado e tua foto pro telão, vê quem tá no bar, joga Encara ou Bebe e conversa com a galera.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Trela">
-<meta property="og:title" content="Trela">
-<meta property="og:description" content="Manda teu recado e tua foto pro telão do Trela, vê quem tá no bar, joga Encara ou Bebe e conversa com a galera.">
-<meta property="og:image" content="https://trela-telao.vercel.app/icone-512.png">
+<meta property="og:site_name" content="Na Tela">
+<meta property="og:title" content="Na Tela">
+<meta property="og:description" content="Manda teu recado e tua foto pro telão, vê quem tá no bar, joga Encara ou Bebe e conversa com a galera.">
+<meta property="og:image" content="https://trela-telao.vercel.app/teste/icone-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&amp;display=swap">
-<link rel="stylesheet" href="estilo.css?v=202612091927">
+<link rel="stylesheet" href="estilo.css?v=202612091937">
 <style>
   /* ===== Abertura do Na Tela =====
      1) os cantos formam um quadrado com o ponto no meio  2) o quadro se abre e aparece "na tela"
-     3) "na tela" vira assinatura embaixo e o neon do bar acende dentro do quadro  4) os cantos correm até as bordas e o app aparece */
+     3) a marca fica um instante no centro  4) os cantos correm até as bordas e o app aparece */
   .abertura{position:fixed;inset:0;z-index:999;overflow:hidden;background:radial-gradient(70% 45% at 50% 18%,rgba(255,63,164,.18),transparent 70%),radial-gradient(60% 40% at 50% 100%,rgba(169,92,242,.22),transparent 70%),var(--bg);display:flex;align-items:center;justify-content:center;animation:abSai .55s ease-in 3.45s forwards;cursor:pointer;
     --w:min(78vw,320px);--h:calc(var(--w) * .37);--alto:calc(var(--w) * .62)}
   .ab-marca{position:relative;flex:none;width:var(--w);height:var(--h);display:flex;align-items:center;justify-content:center;
@@ -39,26 +39,21 @@
   .ab-c.bl{left:0;bottom:0;border-left-width:calc(var(--w) * .0276);border-bottom-width:calc(var(--w) * .0276)}
   .ab-c.br{right:0;bottom:0;border-right-width:calc(var(--w) * .0276);border-bottom-width:calc(var(--w) * .0276)}
   .ab-txt{display:flex;align-items:center;font:800 calc(var(--w) * .225)/1 "Inter Tight","Archivo",sans-serif;letter-spacing:-.06em;word-spacing:.14em;color:#F6F3EC;transform:translateY(-.03em);
-    animation:abGap .6s cubic-bezier(.7,0,.2,1) .9s both,abAssina .5s cubic-bezier(.6,0,.2,1) 1.85s forwards,abSome .3s ease-in 3.3s forwards}
+    animation:abGap .6s cubic-bezier(.7,0,.2,1) .9s both,abSome .3s ease-in 3.3s forwards}
   .ab-dot{flex:none;width:calc(var(--w) * .0575);height:calc(var(--w) * .0575);border-radius:50%;background:#E63B2E;transform:translateY(.07em);animation:abPonto .45s cubic-bezier(.2,1.6,.4,1) .15s both,abGrava .4s ease-in-out .55s 2 alternate}
   .ab-nome{display:block;white-space:nowrap;overflow:hidden;max-width:2.95em;animation:abNome .6s cubic-bezier(.7,0,.2,1) .9s both}
-  /* neon do bar acendendo dentro do quadro */
-  .ab-logo{position:absolute;left:50%;top:50%;width:calc(var(--w) * .72);height:auto;opacity:0;transform:translate(-50%,-56%);filter:drop-shadow(0 0 calc(var(--w) * .02) rgba(255,63,164,.9)) drop-shadow(0 0 calc(var(--w) * .07) rgba(169,92,242,.6));
-    animation:abNeon 1s linear 2.2s forwards,abSome .3s ease-in 3.3s forwards}
   @keyframes abEntra{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
   @keyframes abAbre{from{width:var(--h)}to{width:var(--w)}}
   @keyframes abAlto{from{height:var(--h)}to{height:var(--alto)}}
   @keyframes abZoom{from{width:var(--w);height:var(--alto)}to{width:calc(100vw - 28px);height:calc(100vh - 28px)}}
   @keyframes abGap{from{gap:0}to{gap:.17em}}
   @keyframes abNome{from{max-width:0;opacity:0}to{max-width:2.95em;opacity:1}}
-  @keyframes abAssina{from{transform:translateY(-.03em)}to{transform:translateY(calc(var(--w) * .45)) scale(.4)}}
   @keyframes abSome{to{opacity:0}}
   @keyframes abPonto{from{transform:translateY(.07em) scale(0)}to{transform:translateY(.07em) scale(1)}}
   @keyframes abGrava{from{box-shadow:0 0 0 0 rgba(230,59,46,0)}to{box-shadow:0 0 0 calc(var(--w) * .03) rgba(230,59,46,.3)}}
-  @keyframes abNeon{0%{opacity:0}8%{opacity:.85}11%{opacity:.1}19%{opacity:.95}22%{opacity:.25}30%{opacity:1}52%{opacity:1}55%{opacity:.55}58%{opacity:1}100%{opacity:1}}
   @keyframes abSai{to{opacity:0;visibility:hidden}}
   .abertura.sai{animation:abSai .3s ease-in forwards}
-  @media (prefers-reduced-motion:reduce){.ab-marca,.ab-txt,.ab-dot,.ab-nome,.ab-logo{animation:none!important}.ab-logo{display:none}.abertura{animation:abSai .4s ease-in 1.2s forwards}}
+  @media (prefers-reduced-motion:reduce){.ab-marca,.ab-txt,.ab-dot,.ab-nome{animation:none!important}.abertura{animation:abSai .4s ease-in 1.2s forwards}}
 
   html,body{height:100%;overflow:hidden}
   :root{--panel2:#201929;--ouro:#ffc94d}
@@ -649,7 +644,7 @@
   .aovivo{background:rgba(255,255,255,.035);font-size:13px}
   .aovivo .av-ic{width:26px;height:26px}
   .aovivo .av-rot{font-size:9.5px}
-  /* "quem tá no Trela": mais baixo, avatares sem tampar a letra do vizinho, texto em 2 linhas no máximo */
+  /* "quem tá no bar": mais baixo, avatares sem tampar a letra do vizinho, texto em 2 linhas no máximo */
   .quem-atalho{padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(255,63,164,.16),rgba(169,92,242,.16));box-shadow:inset 0 0 0 1px rgba(255,63,164,.32)}
   .quem-atalho .pilha .av{width:32px;height:32px;font-size:13px}
   .quem-atalho .pilha .av + .av{margin-left:-7px}
@@ -763,10 +758,9 @@
 </style>
 </head>
 <body>
-<!-- Abertura do Na Tela com o neon do bar (uma vez por sessão; toque pula) -->
+<!-- Abertura do Na Tela (uma vez por sessão; toque pula) -->
 <div class="abertura" id="abertura" aria-hidden="true">
   <div class="ab-marca"><i class="ab-c tl"></i><i class="ab-c tr"></i><i class="ab-c bl"></i><i class="ab-c br"></i>
-    <img class="ab-logo" src="logo.svg?v=3" alt="">
     <span class="ab-txt"><span class="ab-dot"></span><span class="ab-nome">na tela</span></span>
   </div>
 </div>
@@ -783,12 +777,12 @@
 </script>
 <div class="app" id="app">
 
-  <div class="tela carregando" id="tCarregando"><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div class="logo" style="font-size:72px"><img src="logo.svg?v=3" alt="trela"></div><p id="carregandoTxt" style="margin:0;color:var(--muted);font-size:14px"></p></div></div>
+  <div class="tela carregando" id="tCarregando"><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div class="logo" style="font-size:72px"><img src="logo.svg?v=4" alt="Na Tela"></div><p id="carregandoTxt" style="margin:0;color:var(--muted);font-size:14px"></p></div></div>
 
   <!-- Login -->
   <div class="tela" id="tLogin" hidden>
-    <div class="logo"><img src="logo.svg?v=3" alt="trela"></div>
-    <p class="tag">Entra na <em>noite</em> do Trela</p>
+    <div class="logo"><img src="logo.svg?v=4" alt="Na Tela"></div>
+    <p class="tag">Entra na <em>noite</em> do bar</p>
     <button class="entrar google" id="btnGoogle" type="button"><span class="g" aria-hidden="true">G</span> Continuar com Google</button>
     <div class="ou">ou</div>
     <form id="formEmail" novalidate>
@@ -809,7 +803,7 @@
   <!-- Home -->
   <div class="tela" id="tHome" hidden>
     <div class="appbar">
-      <div class="logo"><img src="logo.svg?v=3" alt="trela"></div>
+      <div class="logo"><img src="logo.svg?v=4" alt="Na Tela"></div>
       <button class="ico bt-sinal" id="btnAberto" type="button" aria-label="Sinaleira: apagada" title="Sinaleira"><span class="luzes" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <button class="ico" id="btnSino" type="button" aria-label="Notificações"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span class="badge" id="badgeSino" hidden></span></button>
       <button class="ico" id="btnGalera" type="button" aria-label="Amigos e conversas"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg><span class="badge" id="badge" hidden></span></button>
@@ -824,7 +818,7 @@
       <i class="av-seta" aria-hidden="true">›</i>
     </button>
     <div class="rolagem" id="homeScroll">
-      <button type="button" class="quem-atalho" id="quemAtalho" hidden><span class="pilha" id="quemPilha"></span><div><b>Quem tá no Trela</b><span id="quemAtalhoTxt"></span></div><i aria-hidden="true">›</i></button>
+      <button type="button" class="quem-atalho" id="quemAtalho" hidden><span class="pilha" id="quemPilha"></span><div><b>Quem tá no bar</b><span id="quemAtalhoTxt"></span></div><i aria-hidden="true">›</i></button>
       <form id="sendForm" novalidate style="display:flex;flex-direction:column;gap:12px">
         <h2>Manda pro <em>telão</em></h2>
         <div class="abas" role="tablist">
@@ -842,7 +836,7 @@
         </div>
         <div>
           <label for="texto" id="rotTexto">Recado</label>
-          <textarea id="texto" maxlength="120" placeholder="Parabéns, Ju! 27 aninhos no Trela!"></textarea>
+          <textarea id="texto" maxlength="120" placeholder="Parabéns, Ju! 27 aninhos hoje!"></textarea>
           <div class="chars" id="chars">0/120</div>
         </div>
         <button type="button" class="cor-bt" id="corBt" aria-haspopup="dialog"><i></i><span><b id="corNome">Rosa neon</b><small>A cor do recado pinta o fundo do telão</small></span><em>Alterar cor</em></button>
@@ -852,7 +846,7 @@
       </form>
       <div class="instalar" id="instalar" hidden>
         <img src="icone-192.png" alt="" width="44" height="44">
-        <div><b>Coloca o Trela na tela inicial</b><span id="instalarTxt"></span></div>
+        <div><b>Coloca o Na Tela na tela inicial</b><span id="instalarTxt"></span></div>
         <button type="button" class="mini sim" id="instalarBtn" hidden>Instalar</button>
         <button type="button" class="fechar-i" id="instalarFechar" aria-label="Fechar">×</button>
       </div>
@@ -905,9 +899,9 @@
     </div>
   </div>
 
-  <!-- Quem tá no Trela: quem abriu o app nesta noite, um por vez, com "Tenho interesse" e drink direto -->
+  <!-- Quem tá no bar: quem abriu o app nesta noite, um por vez, com "Tenho interesse" e drink direto -->
   <div class="tela sub" id="tQuem" hidden>
-    <div class="appbar"><button class="ico voltar" type="button" data-voltar aria-label="Voltar">‹</button><h3>Quem tá no Trela</h3></div>
+    <div class="appbar"><button class="ico voltar" type="button" data-voltar aria-label="Voltar">‹</button><h3>Quem tá no bar</h3></div>
     <div class="rolagem" id="quemScroll"></div>
   </div>
 
@@ -920,7 +914,7 @@
 
   <!-- Agenda da semana -->
   <div class="tela sub" id="tAgenda" hidden>
-    <div class="appbar"><button class="ico voltar" type="button" data-voltar aria-label="Voltar">‹</button><h3>Agenda do Trela</h3></div>
+    <div class="appbar"><button class="ico voltar" type="button" data-voltar aria-label="Voltar">‹</button><h3>Agenda do bar</h3></div>
     <div class="rolagem" id="agendaScroll"></div>
   </div>
 
@@ -937,7 +931,7 @@
     <div class="appbar"><button class="ico voltar" type="button" data-voltar aria-label="Voltar">‹</button><h3>Galera</h3></div>
     <div style="padding:12px 16px 0"><div class="abas" role="tablist" id="abasGalera">
       <button type="button" role="tab" data-aba="amigos" aria-selected="true">Amigos<span class="n" id="nAmigos"></span></button>
-      <button type="button" role="tab" data-aba="agora" aria-selected="false">No Trela agora<span class="n" id="nAgora"></span></button>
+      <button type="button" role="tab" data-aba="agora" aria-selected="false">No bar agora<span class="n" id="nAgora"></span></button>
     </div></div>
     <div class="rolagem" id="galeraScroll"></div>
   </div>
@@ -975,12 +969,12 @@
       <button class="ico" id="gvFechar" type="button" aria-label="Fechar menu">×</button>
     </div>
     <button type="button" class="gv-item" data-ir="eventos"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.2 5.5.8-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.5-.8z"/></svg><span>Eventos da noite</span><em class="gv-n" id="gvEventos" hidden></em></button>
-    <button type="button" class="gv-item" data-ir="quem"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c2.6.2 4.6 1.8 5.1 4.8"/></svg><span>Quem tá no Trela</span></button>
+    <button type="button" class="gv-item" data-ir="quem"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c2.6.2 4.6 1.8 5.1 4.8"/></svg><span>Quem tá no bar</span></button>
     <button type="button" class="gv-item" data-ir="cardapio" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6M9 10.5h4"/></svg><span>Cardápio</span></button>
-    <button type="button" class="gv-item" data-ir="agenda" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda do Trela</span><em class="gv-n" id="gvAgendaN" hidden></em></button>
+    <button type="button" class="gv-item" data-ir="agenda" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda do bar</span><em class="gv-n" id="gvAgendaN" hidden></em></button>
     <a class="gv-item gv-jogo" id="gvJogo" href="encara.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="11" height="15" rx="2" transform="rotate(-10 8.5 13.5)"/><rect x="10" y="3" width="11" height="15" rx="2"/><path d="M15.5 8.2c-1-1.2-2.8-.3-2.3 1.1.4 1 2.3 2.4 2.3 2.4s1.9-1.4 2.3-2.4c.5-1.4-1.3-2.3-2.3-1.1z"/></svg><span>Encara ou Bebe</span><em class="gv-n" id="gvJogoN" hidden></em><em class="gv-tag">jogo</em></a>
     <button type="button" class="gv-item gv-sair" id="gvSair"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg><span>Sair da conta</span></button>
-    <p class="gv-rodape">Trela · versão de teste</p>
+    <p class="gv-rodape">Na Tela · versão de teste</p>
   </nav>
 
   <div class="veu" id="veu" hidden><div class="folha" id="folha"></div></div>
@@ -991,14 +985,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
-<script src="config.js?v=202612091927"></script>
-<script src="marca.js?v=202612091927"></script>
-<script src="comum.js?v=202612091927"></script>
+<script src="config.js?v=202612091937"></script>
+<script src="marca.js?v=202612091937"></script>
+<script src="comum.js?v=202612091937"></script>
 <script>
   const $ = s => document.querySelector(s);
   const NOME_REACAO = { fogo: "Fogo", riso: "Risada", amor: "Amor" };
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-  const auth = appTrela.auth();
+  const auth = appNaTela.auth();
   const FS = firebase.firestore;
   const semEspaco = n => n.replace(/\s+/g, "");
 
@@ -1047,7 +1041,7 @@
   const instalado = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
   const pushConfigurado = () => !!(window.VAPID_KEY && firebase.messaging);
   const pushPossivel = () => pushConfigurado() && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
-  let pushToken = guardado.ler("trela-push-token", null);
+  let pushToken = guardado.ler("natela-push-token", null);
   const pushLigado = () => !!pushToken && "Notification" in window && Notification.permission === "granted";
   function avisarCelular(dados) {
     try {
@@ -1059,7 +1053,7 @@
       })).catch(() => {});
     } catch (e) {}
   }
-  const mensagemPush = () => appTrela.messaging ? appTrela.messaging() : firebase.messaging();
+  const mensagemPush = () => appNaTela.messaging ? appNaTela.messaging() : firebase.messaging();
   const ESCOPO_APP = BASE_APP === "/" ? "/" : BASE_APP.replace(/\/$/, "");
   // espera o sw.js ficar ativo (no máximo 15 s, pra não ficar travado)
   function esperarAtivo(reg) {
@@ -1078,7 +1072,7 @@
     if (!tok) throw new Error("sem token");
     if (tok !== pushToken && pushToken) db.doc("tokens/" + EU.uid + "/aparelhos/" + pushToken).delete().catch(() => {});
     await db.doc("tokens/" + EU.uid + "/aparelhos/" + tok).set({ criado: agoraServidor(), aparelho: navigator.userAgent.slice(0, 150) });
-    pushToken = tok; guardado.salvar("trela-push-token", tok);
+    pushToken = tok; guardado.salvar("natela-push-token", tok);
   }
   async function ativarPush() {
     if (ehIOS) return false;   // iPhone: fica só no sino
@@ -1086,13 +1080,13 @@
     if (notifBloqueada()) { comoLiberar(); return false; }
     const perm = await Notification.requestPermission();
     if (perm !== "granted") { desenharPush(); if (perm === "denied") comoLiberar(); else erroToast("Notificações não ativadas."); return false; }
-    try { await pegarToken(); toast(EU.uid, "Pronto! Tu vai ser avisado no celular mesmo com o Trela fechado."); return true; }
-    catch (e) { console.warn("[Trela] push", e); erroToast(e && e.code === "permission-denied" ? "Não deu pra salvar: as regras do banco precisam ser publicadas." : "Não deu pra ativar agora. Tenta de novo. (" + String((e && (e.code || e.message)) || "erro").slice(0, 60) + ")"); return false; }
+    try { await pegarToken(); toast(EU.uid, "Pronto! Tu vai ser avisado no celular mesmo com o Na Tela fechado."); return true; }
+    catch (e) { console.warn("[Na Tela] push", e); erroToast(e && e.code === "permission-denied" ? "Não deu pra salvar: as regras do banco precisam ser publicadas." : "Não deu pra ativar agora. Tenta de novo. (" + String((e && (e.code || e.message)) || "erro").slice(0, 60) + ")"); return false; }
   }
   // Sair da conta: tira este celular das notificações dela (senão os avisos da conta
   // continuam chegando aqui mesmo depois de sair, e quem entrar depois no mesmo celular vê)
   async function esquecerAparelho(uid) {
-    const tok = pushToken; pushToken = null; guardado.salvar("trela-push-token", null);
+    const tok = pushToken; pushToken = null; guardado.salvar("natela-push-token", null);
     if (tok && uid) await db.doc("tokens/" + uid + "/aparelhos/" + tok).delete().catch(() => {});
   }
   async function sairDaConta() {
@@ -1112,7 +1106,7 @@
   function comoLiberar() {
     const passos = el("ol", "passos-ios");
     (instalado()
-      ? ["Segura o dedo no ícone do Trela na tela do celular.", "Toca em <b>Informações do app</b> (ou no ⓘ).", "Vai em <b>Notificações</b> e liga.", "Volta pro Trela: a faixa some quando estiver ligado."]
+      ? ["Segura o dedo no ícone do Na Tela na tela do celular.", "Toca em <b>Informações do app</b> (ou no ⓘ).", "Vai em <b>Notificações</b> e liga.", "Volta pro Na Tela: a faixa some quando estiver ligado."]
       : ["Toca no <b>cadeado</b> (ou nos três pontinhos) ao lado do endereço do site.", "Vai em <b>Permissões</b> ou <b>Configurações do site</b>.", "Em <b>Notificações</b>, escolhe <b>Permitir</b>.", "Recarrega a página e toca de novo em <b>Ativar notificações</b>."]
     ).forEach(t => { const li = el("li"); li.innerHTML = t; passos.append(li); });
     folha([el("h4", "", "As notificações estão bloqueadas"), el("p", "", "Alguém tocou em \"Bloquear\" quando o celular perguntou, e agora o site não pode perguntar de novo. Dá pra liberar assim:"), passos, bt("Entendi", "sim", fecharFolha)]);
@@ -1143,7 +1137,7 @@
     const lista = el("ul", "push-lista");
     ["Tua vez no karaokê", "Convite de drink, e a resposta do teu", "Quem tem interesse em ti, e quando dá match", "Mensagens e pedidos de amizade", "Curtidas e quando te marcam", "Convite pro Encara ou Bebe"].forEach(t => lista.append(el("li", "", t)));
     const nao = () => { fecharFolha(); seguir(); };
-    const itens = [ic, el("h4", "", "Fica sabendo na hora, mesmo com o Trela fechado"), el("p", "", "Com as notificações ligadas, o celular te avisa de:"), lista,
+    const itens = [ic, el("h4", "", "Fica sabendo na hora, mesmo com o Na Tela fechado"), el("p", "", "Com as notificações ligadas, o celular te avisa de:"), lista,
       el("p", "push-nota", "E de vez em quando uma dica do que dá pra fazer no app. Dá pra desligar quando quiser nas configurações do celular.")];
     if (bloq) itens.push(el("p", "push-ios", "As notificações estão bloqueadas neste celular. Toca em \"Ativar notificações\" que a gente mostra como liberar."));
     itens.push(bt("Ativar notificações", "sim", async () => { if (bloq) { comoLiberar(); return; } fecharFolha(); await ativarPush(); desenharPush(); seguir(); }));
@@ -1289,8 +1283,8 @@
     if (pilha[pilha.length - 1] === id) return;
     pilha.push(id);
     try {
-      if (pilha.length === 1) history.replaceState({ trela: 1, n: 1 }, "");
-      else history.pushState({ trela: 1, n: pilha.length }, "");
+      if (pilha.length === 1) history.replaceState({ natela: 1, n: 1 }, "");
+      else history.pushState({ natela: 1, n: pilha.length }, "");
     } catch (e) {}
   }
   function telaAtual() { return pilha[pilha.length - 1]; }
@@ -1306,23 +1300,23 @@
   function voltar() {
     if (pilha.length <= 1) return;
     const estado = history.state;
-    if (estado && estado.trela && estado.n === pilha.length) history.back();
+    if (estado && estado.natela && estado.n === pilha.length) history.back();
     else voltarTela();
   }
   window.addEventListener("popstate", e => {
     if (!$("#vf").hidden) { fecharFotos(true); return; }   // voltar do celular fecha a foto grande
-    if (menuAberto()) { fecharMenu(); try { history.pushState({ trela: 1, n: pilha.length }, ""); } catch (err) {} return; }
+    if (menuAberto()) { fecharMenu(); try { history.pushState({ natela: 1, n: pilha.length }, ""); } catch (err) {} return; }
     // Com uma janelinha aberta (perfil, menu, confirmação), o voltar só fecha ela
     if (!$("#veu").hidden && !folhaObrigatoria) {
       fecharFolha();
-      try { history.pushState({ trela: 1, n: pilha.length }, ""); } catch (err) {}
+      try { history.pushState({ natela: 1, n: pilha.length }, ""); } catch (err) {}
       return;
     }
     if (!$("#veu").hidden && folhaObrigatoria) {
-      try { history.pushState({ trela: 1, n: pilha.length }, ""); } catch (err) {}
+      try { history.pushState({ natela: 1, n: pilha.length }, ""); } catch (err) {}
       return;
     }
-    const n = e.state && e.state.trela ? e.state.n : 1;
+    const n = e.state && e.state.natela ? e.state.n : 1;
     while (pilha.length > Math.max(1, n)) voltarTela();
   });
   document.querySelectorAll("[data-voltar]").forEach(b => b.onclick = voltar);
@@ -1467,7 +1461,7 @@
       const ref = db.doc("usuarios/" + u.uid);
       const [susp, s] = await Promise.all([db.doc("suspensos/" + u.uid).get(), ref.get()]);
       if (susp.exists) {
-        folha([el("h4", "", "Conta suspensa"), el("p", "", "A equipe do Trela suspendeu tua conta. Fala com alguém no balcão."), bt("Ok", "sim", () => { fecharFolha(); auth.signOut(); })], true);
+        folha([el("h4", "", "Conta suspensa"), el("p", "", "A equipe do bar suspendeu tua conta. Fala com alguém no balcão."), bt("Ok", "sim", () => { fecharFolha(); auth.signOut(); })], true);
         return;
       }
       let nome, cor = corDe(u.uid);
@@ -1505,7 +1499,7 @@
   window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); pedidoInstalar = e; mostrarInstalar(); });
   function mostrarInstalar() {
     const jaInstalado = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-    if (jaInstalado || guardado.ler("trela-instalar-fechado", false) || !EU) return;
+    if (jaInstalado || guardado.ler("natela-instalar-fechado", false) || !EU) return;
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
     $("#instalarTxt").textContent = pedidoInstalar ? "Abre que nem app, direto do ícone."
       : ios ? (/CriOS/.test(navigator.userAgent) ? "No Chrome: toca em Compartilhar (□↑), do lado do endereço, e depois em “Adicionar à Tela de Início”." : "No Safari: toca em Compartilhar (□↑) e depois em “Adicionar à Tela de Início”.")
@@ -1520,7 +1514,7 @@
     pedidoInstalar = null;
     if (r && r.outcome === "accepted") $("#instalar").hidden = true; else $("#instalarBtn").hidden = true;
   };
-  $("#instalarFechar").onclick = () => { $("#instalar").hidden = true; guardado.salvar("trela-instalar-fechado", true); };
+  $("#instalarFechar").onclick = () => { $("#instalar").hidden = true; guardado.salvar("natela-instalar-fechado", true); };
 
   function iniciarApp() {
     setTimeout(mostrarInstalar, 1500);
@@ -1575,7 +1569,7 @@
       // aviso da equipe, resposta da reserva e lembrete da agenda: mostra na hora pra quem está com o app aberto
       if (!primeiroAviso) snap.docChanges().filter(c => c.type === "added" && !c.doc.data().lida && c.doc.data().tipo === "sistema" && ["geral", "reserva", "agenda"].includes(c.doc.data().sub)).forEach(c => { const a = c.doc.data();
         vibrar([80, 40, 80]);
-        if (a.sub === "geral") folha([el("h4", "", "Aviso do Trela"), el("p", "aviso-geral", a.texto), bt("Entendi", "sim", () => { c.doc.ref.update({ lida: true }).catch(() => {}); fecharFolha(); })]);
+        if (a.sub === "geral") folha([el("h4", "", "Aviso do bar"), el("p", "aviso-geral", a.texto), bt("Entendi", "sim", () => { c.doc.ref.update({ lida: true }).catch(() => {}); fecharFolha(); })]);
         else toastSistema(a, () => { c.doc.ref.update({ lida: true }).catch(() => {}); abrirAvisoSistema(a); }); });
       if (!primeiroAviso) snap.docChanges().filter(c => c.type === "added" && !c.doc.data().lida && c.doc.data().tipo !== "sistema").forEach(c => { const a = c.doc.data();
         if (a.tipo === "curtida") return toast(a.de, a.deNome + " curtiu tua foto", () => { c.doc.ref.update({ lida: true }); abrirPerfil(a.de); });
@@ -1632,7 +1626,7 @@
         vibrar([200, 100, 200])
       }
       minhaVezAntes = minha; S.karaokeErro = ""; redesenhar();
-    }, e => { console.warn("[Trela] fila do karaokê", e && e.code); S.karaokeErro = e && e.code === "permission-denied" ? "regras" : "rede"; redesenhar(); })));
+    }, e => { console.warn("[Na Tela] fila do karaokê", e && e.code); S.karaokeErro = e && e.code === "permission-denied" ? "regras" : "rede"; redesenhar(); })));
 
     // Cardápio ligado/desligado pela equipe em /cardapio: desligado, some do menu e o drink não aparece
     parar.push(db.doc("config/cardapio").onSnapshot(s => {
@@ -1668,14 +1662,14 @@
       q.docs.forEach(d => { const x = d.data(); if (ms(x.criado) >= noite || !x.criado) S.interesses.add(x.para); else d.ref.delete().catch(() => {}); });   // de noites passadas: some
       redesenhar();
     }, () => {}));
-    const matchesVistos = new Set(guardado.ler("trela-matches-vistos", []));
+    const matchesVistos = new Set(guardado.ler("natela-matches-vistos", []));
     parar.push(db.collection("matches").where("membros", "array-contains", uid).onSnapshot(q => {
       const noite = inicioDaNoite().getTime();
       S.matches = new Set(q.docs.filter(d => ms(d.data().criado) >= noite || !d.data().criado).map(d => d.data().membros.find(x => x !== uid)));
       q.docs.forEach(d => {
         const m = d.data(), chave = d.id + ":" + ms(m.criado);
         if (!m.criado || ms(m.criado) < noite || matchesVistos.has(chave)) return;
-        matchesVistos.add(chave); guardado.salvar("trela-matches-vistos", [...matchesVistos].slice(-60));
+        matchesVistos.add(chave); guardado.salvar("natela-matches-vistos", [...matchesVistos].slice(-60));
         mostrarMatch(m.membros.find(x => x !== uid));
       });
       redesenhar();
@@ -1713,7 +1707,7 @@
       renderBadge();
     }, () => {}));
 
-    // Quem está no Trela agora (refaz a consulta a cada 15 min)
+    // Quem está no bar agora (refaz a consulta a cada 15 min)
     let pararNoBar = null;
     const ouvirNoBar = () => {
       if (pararNoBar) pararNoBar();
@@ -1744,10 +1738,10 @@
   // Ao entrar sem foto: janela pedindo a foto ("Ignorar por enquanto" esconde até a noite seguinte)
   function pedirFotoPerfil() {
     if (!EU || EU.fotoV || !$("#veu").hidden) return;
-    if (guardado.ler("trela-foto-ignorada", "") === chaveNoite()) return;
+    if (guardado.ler("natela-foto-ignorada", "") === chaveNoite()) return;
     const arq = el("input"); arq.type = "file"; arq.accept = "image/*"; arq.hidden = true;
     const arqCam = el("input"); arqCam.type = "file"; arqCam.accept = "image/*"; arqCam.setAttribute("capture", "user"); arqCam.hidden = true;
-    const aviso = el("p", "", "Assim a galera te reconhece no Trela: no Quem tá no Trela, quando tu marca interesse e no convite de drink.");
+    const aviso = el("p", "", "Assim a galera te reconhece no bar: no Quem tá no bar, quando tu marca interesse e no convite de drink.");
     const usar = async f => {
       if (!f) return;
       aviso.textContent = "Enviando a foto…"; aviso.style.color = "";
@@ -1762,7 +1756,7 @@
     folha([foto, arq, arqCam, el("h4", "", "Insere tua foto de perfil"), aviso,
       bt("Inserir foto", "sim", () => arq.click()),
       bt("Tirar selfie", "", async () => { const f = await abrirCamera(true, arqCam); if (f) usar(f); }),
-      Object.assign(bt("Ignorar por enquanto", "", () => { guardado.salvar("trela-foto-ignorada", chaveNoite()); fecharFolha(); }), { style: "border:0;color:var(--muted);text-decoration:underline;padding:6px" })], true);
+      Object.assign(bt("Ignorar por enquanto", "", () => { guardado.salvar("natela-foto-ignorada", chaveNoite()); fecharFolha(); }), { style: "border:0;color:var(--muted);text-decoration:underline;padding:6px" })], true);
   }
   function editarMeuPerfil() {
     const inp = el("input"); inp.maxLength = 20; inp.value = EU.nome; inp.setAttribute("aria-label", "Teu nome");
@@ -1857,12 +1851,12 @@
       apagarTudo(db.collection("tokens").doc(uid).collection("aparelhos")),
       db.doc("avatares/" + uid).delete().catch(() => {})
     ]);
-    pushToken = null; guardado.salvar("trela-push-token", null);
+    pushToken = null; guardado.salvar("natela-push-token", null);
     await db.doc("usuarios/" + uid).delete().catch(() => {});
     await u.delete();
-    guardado.salvar("trela-reagi", {});
+    guardado.salvar("natela-reagi", {});
     fecharFolha();
-    erroLogin("Tua conta foi excluída. Valeu por ter usado o Trela!", true);
+    erroLogin("Tua conta foi excluída. Valeu por ter usado o Na Tela!", true);
   }
 
   // ================= ENVIAR RECADO / FOTO =================
@@ -1873,7 +1867,7 @@
     $("#campoFoto").hidden = tipo !== "foto";
     $("#rotTexto").textContent = tipo === "foto" ? "Legenda (opcional)" : "Recado";
     $("#texto").maxLength = tipo === "foto" ? 80 : 120;
-    $("#texto").placeholder = tipo === "foto" ? "A mesa mais animada do Trela" : "Parabéns, Ju! 27 aninhos no Trela!";
+    $("#texto").placeholder = tipo === "foto" ? "A mesa mais animada do bar" : "Parabéns, Ju! 27 aninhos hoje!";
     $("#regras").textContent = tipo === "foto" ? "A foto passa por um filtro automático e entra em segundos. Nudez não aparece e pausa as tuas fotos na noite." : "Xingamento, link ou telefone passam pela equipe antes.";
     contar();
   });
@@ -1891,18 +1885,18 @@
     const rot = el("span", "", "Cor no telão · "); rot.append(el("b", "", "")); linha.append(rot);
     Object.keys(CORES).forEach(k => {
       const b = el("button"); b.type = "button"; b.dataset.cor = k; b.setAttribute("role", "radio"); b.setAttribute("aria-label", CORES_NOME[k]); b.style.setProperty("--k", CORES[k]);
-      b.onclick = () => { cor = k; guardado.salvar("trela-cor", k); desenharCor(); };
+      b.onclick = () => { cor = k; guardado.salvar("natela-cor", k); desenharCor(); };
       linha.append(b);
     });
     $("#corBt").hidden = true; $("#corBt").after(linha);
   })();
-  cor = CORES[guardado.ler("trela-cor", "")] ? guardado.ler("trela-cor", "") : "neon"; desenharCor();
+  cor = CORES[guardado.ler("natela-cor", "")] ? guardado.ler("natela-cor", "") : "neon"; desenharCor();
   $("#corBt").onclick = () => {
     const grade = el("div", "cor-grade");
     Object.keys(CORES).forEach(k => {
       const b = el("button", "cor-op"); b.type = "button"; b.style.setProperty("--c", CORES[k]); b.setAttribute("aria-pressed", String(k === cor));
       b.append(el("i"), el("span", "", CORES_NOME[k]));
-      b.onclick = () => { cor = k; guardado.salvar("trela-cor", k); desenharCor(); fecharFolha(); };
+      b.onclick = () => { cor = k; guardado.salvar("natela-cor", k); desenharCor(); fecharFolha(); };
       grade.append(b);
     });
     folha([el("h4", "", "Cor do recado"), el("p", "", "O texto sai nessa cor e o fundo do telão muda junto enquanto o teu recado estiver lá."), grade]);
@@ -2011,16 +2005,16 @@
     });
     folha([el("h4", "", "Apagar esse post?"), el("p", "", r.tipo === "foto" ? "A foto sai do telão, do Rolou hoje e do teu perfil. Não dá pra desfazer." : "O recado sai do telão, do Rolou hoje e do teu perfil. Não dá pra desfazer."), sim, bt("Cancelar", "", fecharFolha)]);
   }
-  const reagi = guardado.ler("trela-reagi", {});
+  const reagi = guardado.ler("natela-reagi", {});
   function postCard(r) {
     const card = el("article", "item" + (r.tipo === "bar" ? " bar" : "") + (r.casa ? " casa" : ""));
     card.style.setProperty("--c", CORES[r.cor] || "var(--neon)");
-    if (r.tipo === "bar") card.append(el("span", "selo", "Recado do Trela"));
+    if (r.tipo === "bar") card.append(el("span", "selo", "Recado do bar"));
     else if (r.casa) {
       // Foto da casa: a equipe tirou e mandou pro telão
       const t = el("div", "casa-topo"), ic = el("span", "ic");
       ic.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>';
-      const tx = el("div"); tx.append(el("b", "", "Foto do Trela"), el("small", "", "Clique da equipe · " + horaDe(r.criado)));
+      const tx = el("div"); tx.append(el("b", "", "Foto da casa"), el("small", "", "Clique da equipe · " + horaDe(r.criado)));
       t.append(ic, tx); card.append(t);
     }
     else {
@@ -2032,7 +2026,7 @@
       card.append(q);
     }
     if (r.acao && EVENTOS[r.acao]) { const tag = el("span", "selo-acao", EVENTOS[r.acao].rotulo); tag.style.setProperty("--c", EVENTOS[r.acao].cor); card.append(tag); }
-    if (r.fotoId) card.append(imgFoto(r.fotoId, r.casa ? "Foto do Trela" : "Foto de " + r.nome));
+    if (r.fotoId) card.append(imgFoto(r.fotoId, r.casa ? "Foto da casa" : "Foto de " + r.nome));
     if (r.texto) card.append(el("p", "msg", r.texto));
     if (r.casa) {
       const pediu = !!pedidosFoto[r.id];
@@ -2063,15 +2057,15 @@
     }
     return card;
   }
-  // Quem aparece numa Foto do Trela pede pra tirar: vai pra equipe como denúncia (a equipe tira com um toque)
-  const pedidosFoto = guardado.ler("trela-pedidos-foto", {});
+  // Quem aparece numa Foto da casa pede pra tirar: vai pra equipe como denúncia (a equipe tira com um toque)
+  const pedidosFoto = guardado.ler("natela-pedidos-foto", {});
   function pedirTirarFoto(r) {
     folha([el("h4", "", "Tirar essa foto?"), el("p", "", "Se tu aparece nessa foto e não quer ela no telão, a equipe recebe o pedido e tira."),
       bt("Pedir pra tirar", "sim", async () => {
         fecharFolha();
         try {
-          await db.collection("denuncias").add({ de: EU.uid, deNome: EU.nome, contra: "foto:" + r.id, contraNome: "Foto do Trela", texto: "Apareço nessa foto e quero que ela saia do telão.", criado: agoraServidor() });
-          pedidosFoto[r.id] = 1; guardado.salvar("trela-pedidos-foto", pedidosFoto);
+          await db.collection("denuncias").add({ de: EU.uid, deNome: EU.nome, contra: "foto:" + r.id, contraNome: "Foto da casa", texto: "Apareço nessa foto e quero que ela saia do telão.", criado: agoraServidor() });
+          pedidosFoto[r.id] = 1; guardado.salvar("natela-pedidos-foto", pedidosFoto);
           toast(EU.uid, "Pedido enviado. A equipe tira a foto em seguida."); renderFeed();
         } catch (e) { erroToast("Não deu pra pedir agora. Tenta de novo."); }
       }), bt("Cancelar", "", fecharFolha)]);
@@ -2085,7 +2079,7 @@
   }
   function reagir(r, k, b) {
     if (reagi[r.id] && reagi[r.id][k]) return;
-    reagi[r.id] = { ...(reagi[r.id] || {}), [k]: true }; guardado.salvar("trela-reagi", reagi);
+    reagi[r.id] = { ...(reagi[r.id] || {}), [k]: true }; guardado.salvar("natela-reagi", reagi);
     b.setAttribute("aria-pressed", "true");
     db.doc("telao/" + r.id).update({ ["reacoes." + k]: FS.FieldValue.increment(1) }).catch(() => {});
     if (k === "amor" && r.fotoId && r.autor && r.autor !== EU.uid) {
@@ -2121,10 +2115,10 @@
   const ORDEM_EV = ["concurso", "desafio", "enquete", "bingo", "roleta", "contagem", "karaoke", "ranking"];
   const chaveNoite = () => { const d = inicioDaNoite(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   const chaveEvento = (k, c) => k + ":" + (ms(c.desde) || 0) + (k === "enquete" ? ":" + (c.id || "") : "");
-  let eventosVistos = guardado.ler("trela-eventos-vistos", {});
+  let eventosVistos = guardado.ler("natela-eventos-vistos", {});
   const eventosAtivos = () => ORDEM_EV.filter(k => S.acoes[k] && S.acoes[k].ativo).map(k => ({ k, c: S.acoes[k], m: EVENTOS[k] }));
   const eventoNovo = e => !eventosVistos[chaveEvento(e.k, e.c)];
-  function marcarEventoVisto(e) { eventosVistos[chaveEvento(e.k, e.c)] = 1; guardado.salvar("trela-eventos-vistos", eventosVistos); }
+  function marcarEventoVisto(e) { eventosVistos[chaveEvento(e.k, e.c)] = 1; guardado.salvar("natela-eventos-vistos", eventosVistos); }
 
   function ate(c) { return c && c.ate && c.ate.toDate ? c.ate.toDate() : null; }
   function faltam(d) {
@@ -2283,7 +2277,7 @@
     }, () => {}));
     parar.push(db.collection("cardapio").onSnapshot(q => {
       cardapio = q.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
-      if (telaAtual() === "tCardapio") renderCardapio(); else if (telaAtual() === "tChat") renderChat(true); else redesenhar();   // perfil e Quem tá no Trela mostram o drink quando tem produto
+      if (telaAtual() === "tCardapio") renderCardapio(); else if (telaAtual() === "tChat") renderChat(true); else redesenhar();   // perfil e Quem tá no bar mostram o drink quando tem produto
     }, () => { cardapio = cardapio || []; if (telaAtual() === "tCardapio") renderCardapio(); }));
   }
   function abrirCardapio() { ir("tCardapio"); ouvirCardapio(); renderCardapio(); $("#cardapioScroll").scrollTop = 0; }
@@ -2433,7 +2427,7 @@
   }
   // Folha com as três cores (ao abrir o app e no botão do topo)
   function folhaSinal(depois) {
-    const atual = sinalDe(EU), n = hojeNoTrela().filter(p => sinalDe(p)).length;
+    const atual = sinalDe(EU), n = hojeNoBar().filter(p => sinalDe(p)).length;
     const fim = () => { fecharFolha(); if (depois) setTimeout(depois, 500); };
     const ops = Object.keys(SINAIS).map(k => {
       const b = el("button", "sinal-op s-" + k + (atual === k ? " atual" : "")); b.type = "button";
@@ -2443,15 +2437,15 @@
       return b;
     });
     folha([el("h4", "", atual ? "Mudou o clima?" : "Como tá tua sinaleira hoje?"),
-      el("p", "", "A cor aparece na tua foto pra galera do Trela até às 6h." + (n ? " " + n + (n === 1 ? " pessoa já acendeu a dela." : " pessoas já acenderam a delas.") : "")),
+      el("p", "", "A cor aparece na tua foto pra galera do bar até às 6h." + (n ? " " + n + (n === 1 ? " pessoa já acendeu a dela." : " pessoas já acenderam a delas.") : "")),
       el("div", "sinal-ops", ""), ...(atual ? [bt("Apagar minha sinaleira", "", () => { fim(); marcarSinal(null); })] : []), bt(atual ? "Deixa como tá" : "Agora não", "", fim)]);
     $("#folha .sinal-ops").append(...ops);
   }
   // Ao entrar: pergunta uma vez por noite (depois segue pro "depois")
   function perguntarAberto(depois) {
     const seguir = () => { if (depois) setTimeout(depois, 500); };
-    if (!EU || !$("#veu").hidden || sinalDe(EU) || guardado.ler("trela-aberto-perguntado", "") === chaveNoite()) return seguir();
-    guardado.salvar("trela-aberto-perguntado", chaveNoite());
+    if (!EU || !$("#veu").hidden || sinalDe(EU) || guardado.ler("natela-aberto-perguntado", "") === chaveNoite()) return seguir();
+    guardado.salvar("natela-aberto-perguntado", chaveNoite());
     folhaSinal(depois);
   }
   // Botão da sinaleira no topo (ao lado do sino): mostra a cor atual
@@ -2599,7 +2593,7 @@
         if (n >= 9 && !(minha && minha.fechou)) { vibrar([120, 60, 120, 60, 200]); toast(EU.uid, "BINGO! Tu fechou a cartela!"); }
         else toast(EU.uid, "Foto marcada! " + n + " de 9.");
       } catch (e) {
-        console.warn("[Trela] bingo", e && e.code);
+        console.warn("[Na Tela] bingo", e && e.code);
         erroToast(e && e.code === "permission-denied" ? "Não deu pra salvar: as regras novas do banco precisam ser publicadas." : "Não deu pra mandar a foto. Tenta de novo.");
       }
       bingoEnviando = -1; renderEvento();
@@ -2663,7 +2657,7 @@
         renderEvento();
       } catch (e) {
         envia.disabled = false; envia.textContent = rotulo;
-        console.warn("[Trela] erro ao mandar foto do evento", etapa, e && e.code, e && e.message);
+        console.warn("[Na Tela] erro ao mandar foto do evento", etapa, e && e.code, e && e.message);
         // Descobre o motivo de verdade antes de avisar
         let motivo = "Não deu pra mandar. Confere a internet e tenta de novo.";
         if (etapa === "foto") motivo = "Não deu pra enviar a foto. Tenta uma foto menor ou confere a internet.";
@@ -2723,13 +2717,13 @@
     if (r.demo) { toast(EU.uid, "Curtiu! (foto de exemplo do teste, não vale de verdade)"); return true; }
     try { await db.doc("curtidas/" + r.id + "_" + EU.uid).set({ post: r.id, de: EU.uid, para: r.autor, criado: agoraServidor() }); }
     catch (e) {
-      console.warn("[Trela] curtida recusada", e && e.code, e && e.message);
+      console.warn("[Na Tela] curtida recusada", e && e.code, e && e.message);
       S.curti.delete(r.id); assinaturaEvento = ""; redesenhar(); if (!$("#vf").hidden) renderFotos();   // força redesenhar o botão que já tinha virado "Curtiu"
       erroToast(e && e.code === "permission-denied" ? "Não deu pra curtir: o sistema recusou. Avisa a equipe que as regras do banco precisam ser publicadas." : "Não deu pra curtir agora. Confere a internet e tenta de novo.");
       return false;
     }
     if (!(reagi[r.id] && reagi[r.id].amor)) {
-      reagi[r.id] = { ...(reagi[r.id] || {}), amor: true }; guardado.salvar("trela-reagi", reagi);
+      reagi[r.id] = { ...(reagi[r.id] || {}), amor: true }; guardado.salvar("natela-reagi", reagi);
       db.doc("telao/" + r.id).update({ "reacoes.amor": FS.FieldValue.increment(1) }).catch(() => {});
     }
     db.collection("avisos").doc(r.autor).collection("itens").add({ tipo: "curtida", de: EU.uid, deNome: EU.nome, postId: r.id, texto: (r.texto || "").slice(0, 60), criado: agoraServidor(), lida: false })
@@ -2744,7 +2738,7 @@
     VF.ids = ids.slice(); VF.i = Math.max(0, ids.indexOf(id)); VF.acao = acao; VF.fotoMostrada = null;
     $("#vfTit").textContent = (EVENTOS[acao] && EVENTOS[acao].rotulo) || "Fotos";
     $("#vf").hidden = false;
-    try { history.pushState({ trela: 1, n: pilha.length, vf: 1 }, ""); } catch (e) {}
+    try { history.pushState({ natela: 1, n: pilha.length, vf: 1 }, ""); } catch (e) {}
     renderFotos();
   }
   function fecharFotos(doHistorico) {
@@ -2948,7 +2942,7 @@
         entra.disabled = true;
         try { await db.collection("karaoke").add({ autor: EU.uid, nome: EU.nome, musica: m, status: "fila", criado: agoraServidor() }); inp.value = ""; toast(EU.uid, "Tu tá na fila do karaokê!"); }
         catch (e) {
-          console.warn("[Trela] entrar na fila", e && e.code, e && e.message);
+          console.warn("[Na Tela] entrar na fila", e && e.code, e && e.message);
           erroToast(e && e.code === "permission-denied" ? "O banco recusou. Avisa a equipe: as regras novas do karaokê precisam ser publicadas." : "Não deu pra entrar na fila agora. Confere a internet.");
           entra.disabled = false;
         }
@@ -3028,7 +3022,7 @@
       const l = el("button", "aviso-l" + (a.lida ? "" : " nova")); l.type = "button";
       const t = el("span", "av-t");
       if (a.tipo === "sistema") {
-        t.append(el("b", "", a.titulo || "Trela"), el("span", "av-sub", a.texto || ""), el("small", "", horaDe(a.criado)));
+        t.append(el("b", "", a.titulo || "Na Tela"), el("span", "av-sub", a.texto || ""), el("small", "", horaDe(a.criado)));
         if (a.de) l.append(avatar(a.de), t);
         else { const ic = el("span", "av-ic"); ic.style.setProperty("--c", "var(--neon)"); ic.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC_SINO[a.sub] || IC_SINO.karaoke) + '</svg>'; l.append(ic, t); }
         l.onclick = () => { a.ref.update({ lida: true }).catch(() => {}); abrirAvisoSistema(a); };
@@ -3053,7 +3047,7 @@
     if (!an || !an.id) { primeiroAnuncio = false; return; }
     if (an.id === ultimoAnuncio) return;
     const recente = an.criado && an.criado.toMillis ? Date.now() - an.criado.toMillis() < 120000 : true;
-    const visto = guardado.ler("trela-anuncio-visto", "") === an.id;
+    const visto = guardado.ler("natela-anuncio-visto", "") === an.id;
     ultimoAnuncio = an.id;
     if ((primeiroAnuncio && !recente) || visto) { primeiroAnuncio = false; return; }
     primeiroAnuncio = false;
@@ -3061,7 +3055,7 @@
     setTimeout(() => mostrarVencedor(an), 4200);
   }
   function mostrarVencedor(an) {
-    guardado.salvar("trela-anuncio-visto", an.id);
+    guardado.salvar("natela-anuncio-visto", an.id);
     const velho = document.querySelector(".vence"); if (velho) velho.remove();
     const v = el("div", "vence"); v.setAttribute("role", "dialog"); v.setAttribute("aria-label", "Vencedor");
     const card = el("div", "card-v");
@@ -3129,7 +3123,7 @@
     if (!r) return box.replaceChildren(el("div", "vazio-s", "Carregando…"));
     const mini = el("div", "post-mini"); mini.style.setProperty("--c", CORES[r.cor] || "var(--neon)");
     if (r.fotoId) { const i = imgFoto(r.fotoId, ""); i.className = ""; mini.append(i); }
-    const t = el("div"); t.append(el("small", "", r.tipo === "bar" ? "Recado do Trela" : r.nome));
+    const t = el("div"); t.append(el("small", "", r.tipo === "bar" ? "Recado do bar" : r.nome));
     if (r.texto) t.append(el("p", "", r.texto)); mini.append(t);
     const lista = comentarios.filter(c => !S.bloqueados.has(c.autor)).map(c => {
       const linha = el("div", "com");
@@ -3140,7 +3134,7 @@
     box.replaceChildren(mini, ...(lista.length ? lista : [el("div", "vazio-s", "Ninguém comentou ainda. Começa tu!")]));
   }
 
-  // @marcação: sugere amigos primeiro, depois quem está no Trela
+  // @marcação: sugere amigos primeiro, depois quem está no bar
   const ci = $("#comsInput");
   const escolhidos = new Map(); // tag minúscula -> uid
   function candidatos() {
@@ -3254,7 +3248,7 @@
   function confirmarBloqueio(uid) {
     const nome = perfil(uid).nome;
     folha([el("h4", "", "Bloquear " + nome + "?"),
-      el("p", "", nome + " não vai conseguir te mandar pedido de amizade, interesse nem drink, e some do teu Rolou hoje e do Quem tá no Trela. " + nome + " não fica sabendo. Dá pra desbloquear depois no perfil."),
+      el("p", "", nome + " não vai conseguir te mandar pedido de amizade, interesse nem drink, e some do teu Rolou hoje e do Quem tá no bar. " + nome + " não fica sabendo. Dá pra desbloquear depois no perfil."),
       bt("Bloquear", "perigo", async () => {
         fecharFolha(); await bloquear(uid);
         toast(uid, nome + " foi bloqueado(a)."); if (telaAtual() === "tPerfil") renderPerfil(); redesenhar();
@@ -3271,10 +3265,10 @@
       try {
         await db.collection("denuncias").add({ de: EU.uid, deNome: EU.nome, contra: uid, contraNome: String(nome).slice(0, 40), texto: ("Pelo perfil: " + (motivo.value.trim() || "sem detalhes")).slice(0, 500), criado: agoraServidor() });
         if (cx.checked) await bloquear(uid);
-        folha([el("h4", "", "Denúncia enviada"), el("p", "", "A equipe do Trela recebeu" + (cx.checked ? " e " + nome + " foi bloqueado(a) pra ti." : ".") + " Se for urgente, fala com alguém no balcão."), bt("Ok", "sim", () => { fecharFolha(); if (telaAtual() === "tPerfil") renderPerfil(); })]);
+        folha([el("h4", "", "Denúncia enviada"), el("p", "", "A equipe do bar recebeu" + (cx.checked ? " e " + nome + " foi bloqueado(a) pra ti." : ".") + " Se for urgente, fala com alguém no balcão."), bt("Ok", "sim", () => { fecharFolha(); if (telaAtual() === "tPerfil") renderPerfil(); })]);
       } catch (e) { env.disabled = false; env.textContent = "Mandar denúncia"; erroToast("Não deu pra denunciar agora. Tenta de novo."); }
     });
-    folha([el("h4", "", "Denunciar " + nome + "?"), el("p", "", "Só a equipe do Trela vê. " + nome + " não fica sabendo quem denunciou."), motivo, blq, env, bt("Cancelar", "", fecharFolha)]);
+    folha([el("h4", "", "Denunciar " + nome + "?"), el("p", "", "Só a equipe do bar vê. " + nome + " não fica sabendo quem denunciou."), motivo, blq, env, bt("Cancelar", "", fecharFolha)]);
   }
 
   function linhaPessoa(uid, sub, subCls, extra, ponto, aoTocar) {
@@ -3303,7 +3297,7 @@
       }
       if (!amigos.length) {
         out.push(el("div", "secao", "Amigos"));
-        out.push(el("div", "vazio-s", "Nenhum amigo ainda. Vai em No Trela agora e adiciona a galera."));
+        out.push(el("div", "vazio-s", "Nenhum amigo ainda. Vai em No bar agora e adiciona a galera."));
       }
       // Conversas: só as que têm mensagem visível pra mim (apagar tira daqui)
       const comConversa = amigos.filter(p => ultimaVisivel(p.id))
@@ -3324,7 +3318,7 @@
       }
       if (amigos.length) out.push(el("p", "nota", "Toca no ⋯ pra apagar a conversa ou desfazer a amizade."));
     } else {
-      out.push(el("div", "secao", "Tão no Trela agora"));
+      out.push(el("div", "secao", "Tão no bar agora"));
       if (!agora.length) out.push(el("div", "vazio-s", "Ainda não chegou ninguém. Chama a galera!"));
       const nAbertos = agora.filter(abertoAgora).length;
       if (agora.length) {
@@ -3336,7 +3330,7 @@
       const lista = agora.filter(p => !filtroAbertos || abertoAgora(p)).sort((a, b) => abertoAgora(b) - abertoAgora(a));
       if (filtroAbertos && !lista.length) out.push(el("div", "vazio-s", "Ninguém tá de sinal verde ainda. Acende o teu na sinaleira lá em cima, do lado do sino!"));
       lista.forEach(p => out.push(linhaPessoa(p.id, (sinalDe(p) ? SINAIS[sinalDe(p)].nome + " · " : "") + (ehAmigo(p.id) ? "Teu amigo · " + (online(p) ? "online agora" : visto(p.ultimoAcesso).toLowerCase()) : online(p) ? "Online agora" : visto(p.ultimoAcesso)), abertoAgora(p) ? "aberto-t" : online(p) ? "on" : "", botaoRelacao(p.id, true), false, () => abrirPerfil(p.id))));
-      out.push(el("p", "nota", "Aparece aqui só quem está com o app do Trela aberto agora."));
+      out.push(el("p", "nota", "Aparece aqui só quem está com o app do Na Tela aberto agora."));
     }
     $("#galeraScroll").replaceChildren(...out);
   }
@@ -3419,7 +3413,7 @@
       return;
     }
     const topo = el("div", "perfil-topo");
-    topo.append(avatar(p.id, "g"), el("h4", "", p.nome), el("p", online(p) ? "on" : "", online(p) ? "Online agora" : noBar(p) ? "No Trela hoje · " + visto(p.ultimoAcesso).toLowerCase() : visto(p.ultimoAcesso)));
+    topo.append(avatar(p.id, "g"), el("h4", "", p.nome), el("p", online(p) ? "on" : "", online(p) ? "Online agora" : noBar(p) ? "No bar hoje · " + visto(p.ultimoAcesso).toLowerCase() : visto(p.ultimoAcesso)));
     const acoes = el("div", "acoes-p"), rel = relacao(p.id);
     if (rel === "recebido") acoes.append(bt("Aceitar amizade", "sim", () => aceitarAmizade(p.id)), bt("Recusar", "", () => desfazerAmizade(p.id)));
     else if (rel === "enviado") acoes.append(bt("Pedido enviado", "", () => {}), bt("Cancelar pedido", "", () => desfazerAmizade(p.id)));
@@ -3450,16 +3444,16 @@
     $("#perfilScroll").replaceChildren(...out);
   }
 
-  // ================= QUEM TÁ NO TRELA =================
+  // ================= QUEM TÁ NO BAR =================
   // Todo mundo que abriu o app nesta noite (mesmo que tenha fechado). Online e quem está aberto vêm primeiro.
-  const hojeNoTrela = () => { const noite = inicioDaNoite().getTime(); return S.noBar.filter(p => p.id !== EU.uid && !S.bloqueados.has(p.id) && ms(p.ultimoAcesso) >= noite); };
+  const hojeNoBar = () => { const noite = inicioDaNoite().getTime(); return S.noBar.filter(p => p.id !== EU.uid && !S.bloqueados.has(p.id) && ms(p.ultimoAcesso) >= noite); };
   function listaQuem() {
-    return hojeNoTrela().filter(p => !filtroQuem || abertoAgora(p))
+    return hojeNoBar().filter(p => !filtroQuem || abertoAgora(p))
       .sort((a, b) => (online(b) - online(a)) || (abertoAgora(b) - abertoAgora(a)) || (ms(b.ultimoAcesso) - ms(a.ultimoAcesso)));
   }
   function atalhoQuem() {
     const b = $("#quemAtalho"); if (!b) return;
-    const gente = hojeNoTrela(); b.hidden = !gente.length; if (!gente.length) return;
+    const gente = hojeNoBar(); b.hidden = !gente.length; if (!gente.length) return;
     const on = gente.filter(online).length, ab = gente.filter(abertoAgora).length;
     const chave = gente.map(p => p.id + (online(p) ? 1 : 0) + (sinalDe(p) || "") + (p.fotoV ? ms(p.fotoV) : "")).join() + fotosPerfil.size;
     if (b.dataset.k === chave) return; b.dataset.k = chave;
@@ -3476,7 +3470,7 @@
     const ass = JSON.stringify([filtroQuem, lista.map(p => [p.id, online(p), sinalDe(p), p.fotoV ? ms(p.fotoV) : 0, S.interesses.has(p.id), S.matches.has(p.id), interesseEmMim(p.id)]), S.drinksMandados.map(x => x.id + x.status), cardapio ? cardapio.length : -1, cardapioAtivo, fotosPerfil.size]);
     if (ass === quemAss) return; quemAss = ass;
     const box = $("#quemScroll"), out = [];
-    const todos = hojeNoTrela(), nAb = todos.filter(abertoAgora).length, nOn = todos.filter(online).length;
+    const todos = hojeNoBar(), nAb = todos.filter(abertoAgora).length, nOn = todos.filter(online).length;
     const topo = el("div", "quem-topo"); topo.append(el("p", "", todos.length + (todos.length === 1 ? " pessoa abriu" : " pessoas abriram") + " o app hoje" + (nOn ? " · " + nOn + " online" : "")));
     out.push(topo);
     const f = el("div", "filtro-g");
@@ -3559,7 +3553,7 @@
   async function criarMatch(outro) {
     const par = parDe(EU.uid, outro), membros = [EU.uid, outro].sort();
     try { await db.doc("matches/" + par).set({ membros, criado: agoraServidor() }); avisarCelular({ tipo: "match", id: par }); }
-    catch (e) { console.warn("[Trela] match", e && e.code); return; }
+    catch (e) { console.warn("[Na Tela] match", e && e.code); return; }
     // vira amizade pra poder conversar
     const a = S.amizades.get(outro);
     try {
@@ -3567,7 +3561,7 @@
       if (a && a.status === "pendente" && a.para === EU.uid) { await db.doc("amizades/" + par).update({ status: "aceita" }); return; }
       if (a) await db.doc("amizades/" + par).delete();
       await db.doc("amizades/" + par).set({ membros, de: EU.uid, para: outro, status: "aceita", criado: agoraServidor() });
-    } catch (e) { console.warn("[Trela] amizade do match", e && e.code); }
+    } catch (e) { console.warn("[Na Tela] amizade do match", e && e.code); }
   }
   async function desmarcarInteresse(p) {
     S.interesses.delete(p.id); redesenhar();
@@ -3784,7 +3778,7 @@
       await lote.commit();
       avisarCelular({ tipo: "mensagem", par, id: msgRef.id });
     } catch (e) {
-      console.warn("[Trela] foto no chat", e && e.code);
+      console.warn("[Na Tela] foto no chat", e && e.code);
       erroToast(e && e.code === "permission-denied" ? "Não deu pra mandar a foto: as regras novas do banco precisam ser publicadas." : "Não deu pra mandar a foto. Tenta de novo.");
     }
   }
@@ -3849,12 +3843,12 @@
       bt("Apagar conversa", "", () => apagarConversa(uid, nome)),
       bt("Desfazer amizade", "", () => confirmarDesfazer(uid, voltar)),
       bt("Bloquear", "perigo", async () => { fecharFolha(); await bloquear(uid); voltar(); }),
-      bt("Denunciar pra equipe do Trela", "perigo", async () => {
+      bt("Denunciar pra equipe do bar", "perigo", async () => {
         const ult = [...mensagens].reverse().find(m => m.de === uid);
         try {
           await db.collection("denuncias").add({ de: EU.uid, deNome: EU.nome, contra: uid, contraNome: nome, texto: ult ? ult.texto.slice(0, 500) : "", criado: agoraServidor() });
           await bloquear(uid);
-          folha([el("h4", "", "Denúncia enviada"), el("p", "", "A equipe do Trela recebeu e " + nome + " foi bloqueado(a) pra ti."), bt("Ok", "sim", () => { fecharFolha(); voltar(); })]);
+          folha([el("h4", "", "Denúncia enviada"), el("p", "", "A equipe do bar recebeu e " + nome + " foi bloqueado(a) pra ti."), bt("Ok", "sim", () => { fecharFolha(); voltar(); })]);
         } catch (err) { fecharFolha(); erroToast("Não deu pra denunciar agora. Tenta de novo."); }
       }),
       bt("Cancelar", "", fecharFolha)]);

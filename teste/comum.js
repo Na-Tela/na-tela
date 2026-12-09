@@ -1,14 +1,14 @@
 // Coisas compartilhadas entre as três páginas
 // O balcão e o telão usam uma sessão separada ("equipe"), pra o login da equipe
 // não trocar a conta do app da galera aberto em outra aba do mesmo navegador.
-const appTrela = window.SESSAO_EQUIPE
+const appNaTela = window.SESSAO_EQUIPE
   ? firebase.initializeApp(window.FIREBASE_CONFIG, "equipe")
   : firebase.initializeApp(window.FIREBASE_CONFIG);
-const db = appTrela.firestore();
+const db = appNaTela.firestore();
 // Servidor local (http://): liga no emulador do Firebase, no mesmo computador que serve as páginas
 if (window.USAR_EMULADOR) {
   db.useEmulator(location.hostname, 8080);
-  if (appTrela.auth) appTrela.auth().useEmulator("http://" + location.hostname + ":9099", { disableWarnings: true });
+  if (appNaTela.auth) appNaTela.auth().useEmulator("http://" + location.hostname + ":9099", { disableWarnings: true });
 }
 const agoraServidor = () => firebase.firestore.FieldValue.serverTimestamp();
 
@@ -113,11 +113,11 @@ function msAteVirada() {
 // ---------- Dicas do app (telão; o servidor das notificações tem a mesma lista em api/avisar.js) ----------
 // precisaCardapio: só aparece quando a equipe já cadastrou algum produto no cardápio.
 var DICAS_APP = [
-  { k: "crush", titulo: "Tá de olho em alguém?", texto: "Marca \"Tenho interesse\" em Quem tá no Trela, no app. A pessoa fica sabendo e, se marcar de volta, dá match.", ic: '<path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5h2c.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/>', cor: "#ff3fa4" },
+  { k: "crush", titulo: "Tá de olho em alguém?", texto: "Marca \"Tenho interesse\" em Quem tá no bar, no app. A pessoa fica sabendo e, se marcar de volta, dá match.", ic: '<path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5h2c.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/>', cor: "#ff3fa4" },
   { k: "drink", precisaCardapio: true, titulo: "Quer oferecer um drink pra alguém?", texto: "Manda o convite pelo app. Se a pessoa aceitar, tu pega no balcão.", ic: '<path d="M6 4h12l-1.5 15a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8z"/><path d="M6.5 9h11"/>', cor: "#ff7a2e" },
   { k: "anel", titulo: "Como tá tua sinaleira?", texto: "Toca nas três luzes do lado do sino: verde chega junto, amarelo depende, vermelho só curtindo.", ic: '<rect x="8" y="2.5" width="8" height="19" rx="3"/><circle cx="12" cy="7" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="17" r="1.6"/>', cor: "#3ddc97" },
   { k: "encara", titulo: "Encara ou Bebe", texto: "Chama teus amigos do app pra jogar, cada um no seu celular.", ic: '<rect x="3" y="6" width="11" height="15" rx="2" transform="rotate(-10 8.5 13.5)"/><rect x="10" y="3" width="11" height="15" rx="2"/>', cor: "#ff8fc2" },
-  { k: "cardapio", precisaCardapio: true, titulo: "O cardápio do Trela tá no app", texto: "Com os preços de 500 e 700 ml.", ic: '<path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6M9 10.5h4"/>', cor: "#a95cf2" },
+  { k: "cardapio", precisaCardapio: true, titulo: "O cardápio do bar tá no app", texto: "Com os preços de 500 e 700 ml.", ic: '<path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6M9 10.5h4"/>', cor: "#a95cf2" },
   { k: "notificacoes", titulo: "Fica sabendo na hora", texto: "Recebe aviso no celular de mensagem, drink e da tua vez no karaokê. O app pergunta quando tu entra.", ic: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>', cor: "#3ddc97" }
 ];
 function dicasDoApp(temCardapio) { return DICAS_APP.filter(function (d) { return !d.precisaCardapio || temCardapio; }); }
@@ -165,7 +165,7 @@ const PALETA = ["#ff3fa4", "#a95cf2", "#ff5a1f", "#3ddc97", "#ffd166", "#7cc6fe"
 function corDe(uid) { let h = 0; for (const c of uid) h = (h * 31 + c.charCodeAt(0)) >>> 0; return PALETA[h % PALETA.length]; }
 const parDe = (a, b) => a < b ? a + "_" + b : b + "_" + a;
 const ms = ts => (ts && ts.toMillis) ? ts.toMillis() : 0;
-const NO_BAR_MS = 3 * 60 * 60 * 1000;   // "No Trela agora" = abriu o app nas últimas 3 h
+const NO_BAR_MS = 3 * 60 * 60 * 1000;   // "No bar agora" = abriu o app nas últimas 3 h
 const ONLINE_MS = 5 * 60 * 1000;        // online = app aberto (o celular avisa a cada 2 min; sumiu há 5 min, sai da lista)
 function visto(ts) {
   const t = ms(ts); if (!t) return "";
@@ -232,7 +232,7 @@ function faltaTexto(fimMs) {
 var BINGO_PADRAO = [
   "Selfie com alguém de outra mesa",
   "Foto do brinde da tua mesa",
-  "Foto com alguém da equipe do Trela",
+  "Foto com alguém da equipe do bar",
   "Foto de um grupo de 5 ou mais",
   "Foto com alguém com a mesma cor de roupa",
   "Careta junto com um desconhecido",
@@ -299,14 +299,21 @@ function dataBonita(iso) {
 
 // localStorage que não quebra se o navegador bloquear
 const guardado = {
-  ler(k, padrao) { try { const v = localStorage.getItem(k); return v === null ? padrao : JSON.parse(v); } catch (e) { return padrao; } },
+  ler(k, padrao) {
+    try {
+      let v = localStorage.getItem(k);
+      // chaves antigas "trela-..." viram "natela-..." sem perder o que a pessoa já tinha salvo
+      if (v === null && k.indexOf("natela-") === 0) { const velha = "trela-" + k.slice(7); v = localStorage.getItem(velha); if (v !== null) { localStorage.setItem(k, v); localStorage.removeItem(velha); } }
+      return v === null ? padrao : JSON.parse(v);
+    } catch (e) { return padrao; }
+  },
   salvar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
 
 // ---------- SÓ NA VERSÃO DE TESTE: 3 fotos de exemplo no concurso ----------
 // Não vão pro banco. Aparecem no telão, no ranking do balcão e na tela do concurso no app.
 const FOTOS_DEMO = [
-  { id: "demo1", nome: "Bruxa (exemplo)", texto: "Bruxa do Trela", cores: ["#2b0a3d", "#a95cf2"], titulo: "BRUXA", curtidas: 6 },
+  { id: "demo1", nome: "Bruxa (exemplo)", texto: "Bruxa da noite", cores: ["#2b0a3d", "#a95cf2"], titulo: "BRUXA", curtidas: 6 },
   { id: "demo2", nome: "Vampiro (exemplo)", texto: "Conde Drácula", cores: ["#3a0410", "#ff3fa4"], titulo: "VAMPIRO", curtidas: 4 },
   { id: "demo3", nome: "Zumbi (exemplo)", texto: "Zumbi de chopp", cores: ["#0b2a1c", "#3ddc97"], titulo: "ZUMBI", curtidas: 3 }
 ];

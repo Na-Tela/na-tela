@@ -1,7 +1,7 @@
 {
-  "name": "Trela (teste)",
-  "short_name": "Trela teste",
-  "description": "Manda teu recado pro telão do Trela, reage, comenta e conversa com a galera.",
+  "name": "Na Tela (teste)",
+  "short_name": "Na Tela teste",
+  "description": "Manda teu recado pro telão do bar, reage, comenta e conversa com a galera.",
   "lang": "pt-BR",
   "id": "/teste",
   "start_url": "/teste",
