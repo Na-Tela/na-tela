@@ -1030,6 +1030,16 @@
   // ---------- Perfis (cache) ----------
   const perfis = new Map();
   // ================= NOTIFICAÇÕES NO CELULAR (Firebase Cloud Messaging) =================
+  // Foto pro telão: o servidor (/api/moderar) checa a imagem e devolve { resultado: telao | fila | barrada | bloqueado, id }
+  async function moderarFoto(pedido) {
+    try {
+      const t = await auth.currentUser.getIdToken();
+      const r = await fetch("/api/moderar", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify(pedido) });
+      const j = await r.json().catch(() => ({}));
+      return Object.assign({ status: r.status }, r.ok ? j : { erro: j.erro || "erro" });
+    } catch (e) { return { status: 0, erro: "rede" }; }
+  }
+
   // Depois de gravar algo que interessa a outra pessoa, o app pede pro servidor (/api/avisar) mandar a notificação.
   // O servidor confere no banco quem fez o quê e escreve o texto; o app só diz "aconteceu tal coisa, olha lá".
   const BASE_APP = new URL("./", document.baseURI).pathname;
@@ -1864,7 +1874,7 @@
     $("#rotTexto").textContent = tipo === "foto" ? "Legenda (opcional)" : "Recado";
     $("#texto").maxLength = tipo === "foto" ? 80 : 120;
     $("#texto").placeholder = tipo === "foto" ? "A mesa mais animada do Trela" : "Parabéns, Ju! 27 aninhos no Trela!";
-    $("#regras").textContent = tipo === "foto" ? "A foto vai direto pro telão. A equipe pode tirar a qualquer momento." : "Xingamento, link ou telefone passam pela equipe antes.";
+    $("#regras").textContent = tipo === "foto" ? "A foto passa por um filtro automático e entra em segundos. Nudez não aparece e pausa as tuas fotos na noite." : "Xingamento, link ou telefone passam pela equipe antes.";
     contar();
   });
   // Cor do recado: um botão só ("Alterar cor") abre a lista; a última escolhida fica guardada no celular
@@ -1921,11 +1931,18 @@
     $("#enviar").disabled = true; $("#enviar").textContent = tipo === "foto" ? "Mandando a foto…" : "Mandando…";
     try {
       const base = { tipo, autor: EU.uid, nome: EU.nome, texto, cor, criado: agoraServidor() };
-      // Foto vai direto pro telão; só a legenda passa pelo filtro
+      // Recado: só o texto passa pelo filtro. Foto: o servidor checa a imagem (nudez/violência) antes do telão.
       const motivo = motivoSuspeito(texto);
       if (tipo === "foto") base.fotoId = (await db.collection("fotos").add({ data: foto, criado: agoraServidor() })).id;
       let telaoId = null, filaId = null;
-      if (!motivo) {
+      if (tipo === "foto" && !motivo) {
+        const r = await moderarFoto({ fotoId: base.fotoId, texto, cor });
+        if (r.resultado === "telao") telaoId = r.id;
+        else if (r.resultado === "fila") filaId = r.id;
+        else if (r.resultado === "barrada" || r.resultado === "bloqueado") { fotoRecusada(); ultimoEnvio = Date.now(); limparFoto(); return; }
+        else if (r.status === 429) return status("Calma! Espera uns segundos pra mandar outra.", "erro");
+        else filaId = (await db.collection("fila").add({ ...base, motivo: "Filtro automático fora do ar" })).id;   // sem resposta: a equipe decide
+      } else if (!motivo) {
         try { telaoId = (await db.collection("telao").add({ ...base, reacoes: REACOES_ZERO })).id; }
         catch (err) { filaId = (await db.collection("fila").add({ ...base, motivo: "Barrado pelo servidor" })).id; }
       } else {
@@ -1934,12 +1951,18 @@
       }
       ultimoEnvio = Date.now();
       $("#texto").value = ""; contar();
-      if (tipo === "foto") { foto = null; $("#foto").value = ""; $("#fotoCam").value = ""; $("#fotoPrev").hidden = true; $("#fotoTxt").hidden = false; $("#fotoTxt").textContent = "Toca aqui ou usa os botões abaixo"; }
+      if (tipo === "foto") limparFoto();
       telaoId ? acompanhar(telaoId, tipo) : aguardarAprovacao(filaId, tipo);
     } catch (err) {
       status("Não deu pra enviar. Confere a internet e tenta de novo.", "erro");
     } finally { $("#enviar").disabled = false; $("#enviar").textContent = "Mandar pro telão"; }
   });
+
+  function limparFoto() { foto = null; $("#foto").value = ""; $("#fotoCam").value = ""; $("#fotoPrev").hidden = true; $("#fotoTxt").hidden = false; $("#fotoTxt").textContent = "Toca aqui ou usa os botões abaixo"; }
+  function fotoRecusada() {
+    pararRastreio();
+    status("<strong style=\"display:block;margin-bottom:4px\">Essa foto não vai pro telão.</strong>O filtro automático segurou a foto e, por hoje, o envio de fotos da tua conta está pausado. Recado continua liberado. Se foi engano, fala com a equipe no balcão.", "erro");
+  }
 
   // Retorno: posição na fila e tempo
   let pararAcomp = null, relogio = null;
@@ -2628,16 +2651,15 @@
       try {
         const fotoId = (await db.collection("fotos").add({ data: fotoEvento.data, criado: agoraServidor() })).id;
         etapa = "post";
-        const ref = db.collection("telao").doc();
-        const post = { tipo: "foto", autor: EU.uid, nome: EU.nome, texto, cor, criado: agoraServidor(), reacoes: REACOES_ZERO, fotoId, acao };
-        const lote = db.batch();
-        if (acao === "concurso") {
-          post.vaga = chaveNoite() + "_" + EU.uid;
-          lote.set(db.doc("concorrentes/" + post.vaga), { post: ref.id, noite: chaveNoite(), de: EU.uid, criado: agoraServidor() });
-        }
-        lote.set(ref, post);
-        await lote.commit();
-        fotoEvento = null; toast(EU.uid, acao === "concurso" ? "Tua foto está concorrendo!" : "Foto do desafio enviada!");
+        const r = await moderarFoto({ fotoId, texto, cor, acao });
+        if (r.status === 409) { S.jaConcorri = true; fotoEvento = null; renderEvento(); return erroToast("Tu já tem uma foto concorrendo nesta noite. Só vale uma por pessoa."); }
+        if (r.resultado === "barrada" || r.resultado === "bloqueado") { fotoEvento = null; renderEvento(); return erroToast("Essa foto não vai pro telão. Por hoje, o envio de fotos da tua conta está pausado. Se foi engano, fala com a equipe."); }
+        if (r.status === 429) { envia.disabled = false; envia.textContent = rotulo; return erroToast("Calma! Espera uns segundos pra mandar outra."); }
+        if (r.resultado !== "telao" && r.resultado !== "fila") throw Object.assign(new Error(r.erro || "servidor"), { code: "servidor" });
+        fotoEvento = null;
+        if (r.resultado === "fila") toast(EU.uid, "Recebido! A equipe dá uma olhada na foto antes de ela entrar.");
+        else toast(EU.uid, acao === "concurso" ? "Tua foto está concorrendo!" : "Foto do desafio enviada!");
+        if (acao === "concurso") S.jaConcorri = true;
         renderEvento();
       } catch (e) {
         envia.disabled = false; envia.textContent = rotulo;

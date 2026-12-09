@@ -47,6 +47,16 @@
   .card.alerta{border-left-color:var(--laranja)}
   .card p{margin:0;overflow-wrap:anywhere}
   .card img{max-width:100%;max-height:220px;border-radius:8px;align-self:flex-start}
+  .foto-coberta{position:relative;align-self:flex-start;border:0;padding:0;background:none;cursor:pointer;border-radius:8px;overflow:hidden}
+  .foto-coberta img{display:block;filter:blur(22px) brightness(.7);transform:scale(1.08)}
+  .foto-coberta span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:600 13px/1.2 var(--f-body);text-align:center;padding:8px}
+  .foto-coberta.aberta img{filter:none;transform:none}
+  .foto-coberta.aberta span{display:none}
+  .barradas{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+  .barradas summary{cursor:pointer;color:var(--muted);font-size:13px;list-style:none}
+  .barradas summary::-webkit-details-marker{display:none}
+  .barradas summary b{color:var(--ink);font-weight:600}
+  .barradas .lista{margin-top:10px}
   .card .alvo{font-size:12px;color:var(--muted);border-left:2px solid var(--line);padding-left:8px}
   .meta{font-family:var(--f-mono);font-size:11px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
   .meta .aviso{color:var(--laranja)}
@@ -465,7 +475,9 @@
     </section>
 
     <div class="cols">
-      <div class="o-fila" id="secFila"><h3>Pra decidir <span id="nFila"></span></h3><div class="lista" id="fila"></div></div>
+      <div class="o-fila" id="secFila"><h3>Pra decidir <span id="nFila"></span></h3><div class="lista" id="fila"></div>
+        <details class="barradas" id="secBarradas" hidden><summary><b id="nBarradas"></b> · o filtro barrou e pausou as fotos dessas pessoas até as 6h</summary><div class="lista" id="barradas"></div></details>
+      </div>
       <div class="o-den" id="secDen">
         <h3>Denúncias <span id="nDen"></span></h3><div class="lista" id="denuncias"></div>
         <h3 style="margin-top:20px">Contas suspensas</h3><div class="lista" id="suspensos"></div>
@@ -591,7 +603,12 @@
     const c = el("div", "card" + (r.motivo && !noTelao ? " alerta" : ""));
     c.style.setProperty("--c", CORES[r.cor] || "var(--neon)");
     if (r.tipo === "comentario") c.append(el("div", "alvo", "Em: " + (r.alvoTexto || "um post")));
-    if (r.fotoId) { const img = el("img"); img.alt = "Foto enviada"; carregarFoto(r.fotoId).then(d => d && (img.src = d)); c.append(img); }
+    if (r.fotoId) {
+      const img = el("img"); img.alt = "Foto enviada"; carregarFoto(r.fotoId).then(d => d && (img.src = d));
+      // Foto que o filtro segurou chega coberta (o tablet fica à vista no balcão): toca pra ver
+      if (r.filtro && !noTelao) { const cob = el("button", "foto-coberta"); cob.type = "button"; cob.append(img, el("span", "", "Toca pra ver")); cob.onclick = () => cob.classList.toggle("aberta"); c.append(cob); }
+      else c.append(img);
+    }
     if (r.texto) c.append(el("p", "", r.texto));
     const meta = el("div", "meta");
     meta.append(el("span", "tipo", NOME_TIPO[r.tipo] || "Recado"));
@@ -616,13 +633,43 @@
         } else {
           const novo = { tipo: r.tipo, autor: r.autor, nome: r.nome, texto: r.texto || "", cor: r.cor, criado: agoraServidor(), reacoes: REACOES_ZERO, deFila: doc.id };
           if (r.fotoId) novo.fotoId = r.fotoId;
-          batch.set(db.collection("telao").doc(), novo);
+          if (r.acao) novo.acao = r.acao;
+          if (r.vaga) novo.vaga = r.vaga;
+          // concurso: a vaga da pessoa já aponta pra esse id
+          batch.set(r.telaoId ? db.doc("telao/" + r.telaoId) : db.collection("telao").doc(), novo);
         }
         batch.delete(doc.ref);
         try { await batch.commit(); } catch (err) { ev.target.disabled = false; ev.target.textContent = "Não deu, tenta de novo"; }
       }));
-      a.append(botao("Descartar", "", async () => { await doc.ref.delete(); if (r.fotoId) db.doc("fotos/" + r.fotoId).delete().catch(() => {}); }));
+      a.append(botao("Descartar", "", async () => {
+        await doc.ref.delete();
+        if (r.fotoId) db.doc("fotos/" + r.fotoId).delete().catch(() => {});
+        if (r.vaga && !r.barrada) db.doc("concorrentes/" + r.vaga).delete().catch(() => {});
+      }));
     }
+    c.append(meta, a);
+    return c;
+  }
+
+  // Foto que o filtro barrou: não aparece e pausa as fotos da pessoa até as 6h.
+  // Sem ação da equipe, fica assim. Se foi engano, a equipe libera.
+  function cartaoBarrada(doc) {
+    const r = doc.data();
+    const c = el("div", "card"); c.style.setProperty("--c", "var(--line)");
+    const img = el("img"); img.alt = "Foto barrada"; carregarFoto(r.fotoId).then(d => d && (img.src = d));
+    const cob = el("button", "foto-coberta"); cob.type = "button"; cob.append(img, el("span", "", "Toca pra ver")); cob.onclick = () => cob.classList.toggle("aberta");
+    c.append(cob);
+    if (r.texto) c.append(el("p", "", r.texto));
+    const meta = el("div", "meta"); meta.append(el("span", "tipo", "Foto"), el("span", "", r.nome), el("span", "", horaDe(r.criado)), el("span", "", r.motivo.replace("Barrada pelo filtro: ", "")));
+    const a = el("div", "acoes");
+    a.append(botao("Foi engano, mostrar", "", async ev => {
+      ev.target.disabled = true;
+      const b = db.batch(), novo = { tipo: "foto", autor: r.autor, nome: r.nome, texto: r.texto || "", cor: r.cor, criado: agoraServidor(), reacoes: REACOES_ZERO, deFila: doc.id, fotoId: r.fotoId };
+      if (r.acao === "desafio") novo.acao = "desafio";
+      b.set(db.collection("telao").doc(), novo); b.delete(doc.ref);
+      try { await b.commit(); } catch (err) { ev.target.disabled = false; ev.target.textContent = "Não deu, tenta de novo"; }
+    }));
+    a.append(botao("Apagar e desbloquear " + r.nome, "", async () => { await doc.ref.delete(); db.doc("fotos/" + r.fotoId).delete().catch(() => {}); }));
     c.append(meta, a);
     return c;
   }
@@ -1066,8 +1113,12 @@
     parar.push(ouvirNoite(desde => {
       limparFilaAntiga(desde);
       return db.collection("fila").where("criado", ">=", desde).orderBy("criado").onSnapshot(s => {
-        $("nFila").textContent = s.size ? "· " + s.size : "";
-        lista($("fila"), s.docs.map(d => cartao(d, false)), "Nada pra decidir. Recados e legendas suspeitos aparecem aqui.");
+        const decidir = s.docs.filter(d => !d.data().barrada), barradas = s.docs.filter(d => d.data().barrada);
+        $("nFila").textContent = decidir.length ? "· " + decidir.length : "";
+        lista($("fila"), decidir.map(d => cartao(d, false)), "Nada pra decidir. Fotos que o filtro achou duvidosas e recados suspeitos aparecem aqui.");
+        $("secBarradas").hidden = !barradas.length;
+        $("nBarradas").textContent = barradas.length + (barradas.length === 1 ? " foto barrada" : " fotos barradas");
+        lista($("barradas"), barradas.map(cartaoBarrada), "");
       }, () => {});
     }));
     parar.push(db.collection("denuncias").orderBy("criado", "desc").limit(30).onSnapshot(s => {
