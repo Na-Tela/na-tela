@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d0a12">
-<title>Encara ou Bebe · Trela</title>
-<meta name="description" content="O jogo de roda do Trela: encara o desafio ou paga a dose. Joga num celular só ou chama os amigos, cada um no seu. Só pra maiores de 18.">
+<title>Encara ou Bebe · Na Tela</title>
+<meta name="description" content="O jogo de roda do Na Tela: encara o desafio ou paga a dose. Joga num celular só ou chama os amigos, cada um no seu. Só pra maiores de 18.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Trela">
-<meta property="og:title" content="Encara ou Bebe · Trela">
-<meta property="og:description" content="O jogo de roda do Trela: encara o desafio ou paga a dose. Joga num celular só ou chama os amigos, cada um no seu. Só pra maiores de 18.">
+<meta property="og:site_name" content="Na Tela">
+<meta property="og:title" content="Encara ou Bebe · Na Tela">
+<meta property="og:description" content="O jogo de roda do Na Tela: encara o desafio ou paga a dose. Joga num celular só ou chama os amigos, cada um no seu. Só pra maiores de 18.">
 <meta property="og:image" content="https://trela-telao.vercel.app/icone-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -22,14 +22,14 @@
 <style>
 /* Layout: uma coluna estreita de boteco à noite — a carta (cor de espuma) é o centro, com o copo americano medindo a dose. Visual único escuro, de propósito. */
 :root{
-  --garrafa:#0d0a12;      /* fundo: o mesmo do Trela */
+  --garrafa:#0d0a12;      /* fundo: o mesmo do Na Tela */
   --garrafa-2:#17121f;    /* superfícies */
   --garrafa-3:#241a31;    /* superfícies elevadas / hover */
   --linha:#2c2338;
   --espuma:#fff4d8;       /* carta */
   --tinta:#1d1a12;        /* texto da carta */
   --tinta-2:#6b6450;
-  --cerveja:#ff3fa4;      /* destaque: rosa neon do Trela */
+  --cerveja:#ff3fa4;      /* destaque: rosa neon do Na Tela */
   --cerveja-escura:#b3206f;
   --tomate:#e8452f;       /* bebi */
   --limao:#3fbf6e;        /* encarei */
@@ -47,7 +47,8 @@ body{margin:0;background:var(--garrafa);color:var(--texto);font-family:var(--f-b
   -webkit-tap-highlight-color:transparent;min-height:100%}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--cerveja);outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--cerveja);outline-offset:2px}
+a,button,summary,label,input,textarea{touch-action:manipulation}
 .bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
   background:radial-gradient(600px 380px at 50% -80px,rgba(169,92,242,.22),transparent 70%)}
 .bg i{position:absolute;bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid rgba(255,63,164,.25);
@@ -83,10 +84,11 @@ textarea.field{min-height:96px;resize:vertical;font-size:15px;line-height:1.4}
 .x:hover{background:var(--garrafa-3);color:var(--texto)}
 .empty{color:var(--nevoa);font-size:14px;margin:0;padding:10px 4px}
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.mode{position:relative;border:2px solid var(--linha);background:var(--garrafa);border-radius:14px;padding:12px 10px 12px;text-align:left;display:flex;flex-direction:column;gap:4px;min-width:0}
-.mode b{font-family:var(--f-display);font-weight:400;font-size:17px;line-height:1;padding-right:22px;overflow-wrap:anywhere}
-@media (max-width:420px){.mode{padding-top:30px}.mode b{padding-right:0}}
-@media (max-width:340px){.mode{padding-left:8px;padding-right:8px}.mode b{font-size:15px}}
+.mode{position:relative;border:2px solid var(--linha);background:var(--garrafa);border-radius:14px;padding:12px 10px 12px;text-align:left;display:flex;flex-direction:column;gap:4px;min-width:0;container-type:inline-size}
+/* nome do nível nunca parte no meio: a letra diminui pra caber na largura do cartão */
+.mode b{font-family:var(--f-display);font-weight:400;font-size:min(17px,calc((100cqi - 22px) / 4.9));line-height:1;padding-right:22px;overflow-wrap:break-word}
+@media (max-width:420px){.mode{padding-top:30px}.mode b{padding-right:0;font-size:min(17px,calc(100cqi / 4.9))}}
+@media (max-width:340px){.mode{padding-left:8px;padding-right:8px}}
 .mode span{font-size:12.5px;color:var(--nevoa);line-height:1.3}
 .mode .chk{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;border:2px solid var(--linha);display:grid;place-items:center;font-size:11px;color:var(--tinta)}
 .mode[aria-pressed="true"]{border-color:var(--cerveja);background:var(--garrafa-3)}
@@ -152,13 +154,16 @@ button.pill{color:var(--cerveja)}
 .lvl.aniversario,.lvl.universitario,.lvl.firma{color:#7a3fc4}
 .temas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .tema{position:relative;border:2px solid var(--linha);background:var(--garrafa);border-radius:14px;padding:11px 12px;text-align:left;display:flex;flex-direction:column;gap:3px;min-width:0;color:inherit;font:inherit;cursor:pointer}
-.tema b{font-family:var(--f-display);font-weight:400;font-size:16px;line-height:1.05;padding-right:22px;overflow-wrap:anywhere}
+.tema b{font-family:var(--f-display);font-weight:400;font-size:16px;line-height:1.05;padding-right:22px;overflow-wrap:break-word}
 .tema span{font-size:12.5px;color:var(--nevoa);line-height:1.3}
 .tema .chk{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;border:2px solid var(--linha)}
 .tema[aria-pressed="true"]{border-color:var(--cerveja);background:var(--garrafa-3)}
 .tema[aria-pressed="true"] .chk{background:var(--cerveja);border-color:var(--cerveja)}
 .tema[aria-pressed="true"] .chk::after{content:"✓";display:grid;place-items:center;font-size:11px;font-weight:800;height:100%}
 .tema.hot b{color:#ff8fc2}
+/* celular: um baralho por linha, pra o nome caber inteiro */
+@media (max-width:459px){.temas{grid-template-columns:1fr}}
+
 .tema:disabled{opacity:.6;cursor:default}
 .text{font-weight:800;font-size:clamp(22px,6.4vw,27px);line-height:1.22;letter-spacing:-.3px;text-wrap:balance;flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px}
 .text .lead{font-family:var(--f-display);font-weight:400;font-size:.78em;color:var(--tinta-2);letter-spacing:0}
@@ -234,6 +239,11 @@ button.pill{color:var(--cerveja)}
 .score th{color:var(--nevoa);font-weight:700;font-size:12px;text-align:right;padding:4px 6px}
 .score th:first-child{text-align:left}
 .score td{padding:7px 6px;border-top:1px solid var(--linha);text-align:right}
+.score td.sai{width:36px;padding:2px 0 2px 4px}
+.score td.sai .x{width:auto;min-width:32px;padding:0 6px;font-size:13px}
+.score td.sai .x.arma{background:var(--tomate,#e5482f);color:#fff;font-weight:800}
+.sai-dica{margin:6px 0 0;font-size:12.5px;color:var(--nevoa)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .score td:first-child{text-align:left;font-weight:700;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .danger{border:0;border-radius:12px;padding:12px;background:transparent;border:1px solid var(--tomate);color:#ff8f7d;font-weight:800}
 .confirm{display:flex;gap:8px}
@@ -279,7 +289,7 @@ span.st-ok{font-size:13px;font-weight:700;flex:none}
 .espera{grid-column:1/-1;margin:0;text-align:center;background:var(--garrafa-2);border:1px dashed var(--linha);border-radius:16px;padding:16px;color:var(--nevoa);font-weight:700}
 .roda-sheet{align-items:center;text-align:center;max-width:360px}
 .roda-box{position:relative;width:min(78vw,280px);aspect-ratio:1;margin:0 auto}
-.roda-gira{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 6px #241a31,0 0 40px rgba(255,63,164,.35)}
+.roda-gira{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 6px #241a31}
 .roda-eixo{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#0d0a12;border:4px solid var(--cerveja)}
 .roda-seta{position:absolute;left:50%;top:-14px;margin-left:-14px;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid var(--texto);filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));z-index:2}
 .roda-txt{font-family:var(--f-display);font-size:24px;line-height:1.1;margin:0;color:var(--texto)}
@@ -299,10 +309,10 @@ span.st-ok{font-size:13px;font-weight:700;flex:none}
 
   <!-- ================= CONFIGURAÇÃO ================= -->
   <section class="screen" id="scrSetup">
-    <a class="volta" href="./">&lsaquo; Voltar pro Trela</a>
+    <a class="volta" href="./">&lsaquo; Voltar pro Na Tela</a>
     <div class="brand">
       <div>
-        <h1 class="logo">Encara<em>ou</em>Bebe</h1>
+        <h1 class="logo">Encara<br><em>ou</em>Bebe</h1>
         <p class="tagline">O jogo da roda. Encare o desafio ou pague a dose.</p>
       </div>
       <button class="iconbtn" type="button" id="btnHowSetup" aria-label="Como jogar">?</button>
@@ -314,7 +324,8 @@ span.st-ok{font-size:13px;font-weight:700;flex:none}
       <button type="button" class="no" id="btnDiscard">Descartar</button>
     </div>
 
-    <div class="block mesa" id="mesaBox" hidden></div>
+    <!-- já vem com o conteúdo de quem não entrou, pra a página não pular quando o JS carrega -->
+    <div class="block mesa" id="mesaBox"><h2>Jogar com os amigos do app</h2><p class="hint">Entra no app do Na Tela pra convidar teus amigos. Cada um acompanha no próprio celular.</p><a class="ghost" href="./" style="text-align:center;text-decoration:none">Entrar no app</a></div>
 
     <div class="block">
       <h2 id="rodaTitulo">Quem está na roda <small id="pCount"></small></h2>
@@ -468,6 +479,7 @@ span.st-ok{font-size:13px;font-weight:700;flex:none}
     <div>
       <h4>Placar</h4>
       <table class="score" id="scoreTable"></table>
+      <p class="sai-dica" id="saiDica" hidden>Alguém foi embora? Toca no ✕ do lado do nome.</p>
     </div>
     <div id="rulesWrap">
       <h4>Regras valendo</h4>
@@ -1063,6 +1075,21 @@ function nextPlayer(){
   if(g.first==null) g.first=g.turn; else if(g.turn===g.first) g.round++;
   return S.players[g.turn];
 }
+// Alguém foi embora no meio da partida (jogo num celular só)
+function saiuDaRoda(id){
+  var g=S.game, i=-1;
+  S.players.forEach(function(p,k){ if(p.id===id) i=k; });
+  if(!g||i<0||S.players.length<=2) return;
+  var nome=S.players[i].name, n;
+  S.players.splice(i,1); n=S.players.length;
+  if(g.turn>=i) g.turn--;
+  if(g.turn<0) g.turn=n-1;
+  if(g.first!=null){ if(g.first>i) g.first--; else if(g.first===i) g.first=i%n; }
+  if(g.bag) g.bag=g.bag.filter(function(x){ return x!==id; });
+  var era=g.cur&&(g.cur.pid===id||g.cur.tid===id), daVez=g.cur&&g.cur.pid===id;
+  save(); toast(nome+" saiu da roda.");
+  if(era){ closeAll(); draw(daVez); } else { renderMenu(); renderGame(false); }
+}
 function pickTarget(exceptId){
   var others=S.players.filter(function(p){ return p.id!==exceptId; });
   var min=Math.min.apply(null,others.map(function(p){return p.targeted;}));
@@ -1310,10 +1337,12 @@ function openOv(id){ $(id).hidden=false; var f=$(id).querySelector("button,input
 function closeAll(){ ["ovMenu","ovHow","ovAmigos"].forEach(function(id){ $(id).hidden=true; }); resetEnd(); }
 function renderMenu(){
   var g=S.game; if(!g) return;
-  $("scoreTable").innerHTML='<tr><th>Jogador</th><th>Pontos</th><th>Doses</th><th>Pulos</th></tr>'+
+  var podeTirar=!ON && S.players.length>2;
+  $("scoreTable").innerHTML='<tr><th>Jogador</th><th>Pontos</th><th>Doses</th><th>Pulos</th>'+(podeTirar?'<th><span class="sr">Saiu</span></th>':'')+'</tr>'+
     S.players.slice().sort(function(a,b){return b.did-a.did;}).map(function(p){
-      return '<tr><td>'+esc(p.name)+'</td><td>'+p.did+'</td><td>'+p.drank+'</td><td>'+p.skips+'</td></tr>';
+      return '<tr><td>'+esc(p.name)+'</td><td>'+p.did+'</td><td>'+p.drank+'</td><td>'+p.skips+'</td>'+(podeTirar?'<td class="sai"><button type="button" class="x" data-sai="'+p.id+'" aria-label="'+esc(p.name)+' saiu da roda">✕</button></td>':'')+'</tr>';
     }).join("");
+  $("saiDica").hidden=!podeTirar;
   $("rulesWrap").hidden=!g.rules.length;
   $("rulesList").innerHTML=g.rules.map(function(r,i){ return '<li><span>'+esc(r.t)+'</span><button type="button" class="x" data-rule="'+i+'" aria-label="Encerrar regra">✕</button></li>'; }).join("");
   $("menuTitle").textContent="Pausa · rodada "+g.round;
@@ -1347,6 +1376,10 @@ document.addEventListener("click",function(e){
     if(ON&&k!=="som") salvarCfgMesa(); else save();
     renderSetup(); if(k==="som"&&+v) { audio(); sfx("did"); } return; }
   if((b=t.closest("[data-act]"))){ act(b.getAttribute("data-act"), b.getAttribute("data-w")); return; }
+  if((b=t.closest("[data-sai]"))){
+    // 1º toque pede confirmação, 2º tira da roda
+    if(!b.classList.contains("arma")){ Array.prototype.forEach.call(document.querySelectorAll("[data-sai].arma"),function(x){ x.classList.remove("arma"); x.textContent="✕"; }); b.classList.add("arma"); b.textContent="Tirar"; return; }
+    saiuDaRoda(b.getAttribute("data-sai")); return; }
   if((b=t.closest("[data-rule]"))){ if(ON){ tirarRegraOnline(+b.getAttribute("data-rule")); return; } S.game.rules.splice(+b.getAttribute("data-rule"),1); save(); renderMenu(); renderGame(false); return; }
   if(t.closest("#btnTimer")){ startTimer($("btnTimer")); return; }
   if(t.closest("#btnEnd")){ $("endArea").innerHTML='<p style="margin-bottom:8px">Encerrar agora e ver o resultado?</p><div class="confirm"><button class="ghost" type="button" id="btnEndNo">Continuar jogando</button><button class="danger" type="button" id="btnEndYes">Ver resultado</button></div>'; return; }
@@ -1387,7 +1420,7 @@ document.addEventListener("keydown",function(e){
 var ON=false, MID=null, M=null, EU=null, LOCAL=null, pararMesa=null, AMIGOS=[], CONVITES=[], perfisCache={};
 var vistoSpin=-1, jogoVisto=null, primeiraVez=true, ultimoPasso=null, fimVisto=null, aguardandoEntrada=null;
 var JANELA_CONVITE=4*3600*1000, ONLINE_MS_J=5*60*1000;
-function fb(){ try{ return typeof appTrela!=="undefined" && typeof db!=="undefined"; }catch(e){ return false; } }
+function fb(){ try{ return typeof appNaTela!=="undefined" && typeof db!=="undefined"; }catch(e){ return false; } }
 function FV(){ return firebase.firestore.FieldValue; }
 function souDono(){ return !!(ON && M && EU && M.dono===EU.uid); }
 function nomeEm(m,u){ var x=m&&m.nomes&&m.nomes[u]; return (x&&x.n)||"Alguém"; }
@@ -1417,7 +1450,7 @@ function gravar(fn){
 }
 function erroMesa(e){
   var c=e&&e.code;
-  toast(c==="permission-denied" ? "A mesa online ainda não foi liberada no banco do Trela." : c==="sumiu" ? "Essa mesa foi desfeita." : "Sem conexão. Tenta de novo.");
+  toast(c==="permission-denied" ? "A mesa online ainda não foi liberada no banco." : c==="sumiu" ? "Essa mesa foi desfeita." : "Sem conexão. Tenta de novo.");
 }
 
 /* ---------- entrar e sair do modo online ---------- */
@@ -1610,7 +1643,7 @@ function criarMesa(primeiro){
 }
 // avisa no celular do convidado (o servidor confere a mesa antes de mandar)
 function avisarCelular(dados){
-  try{ var u=appTrela.auth().currentUser; if(!u) return;
+  try{ var u=appNaTela.auth().currentUser; if(!u) return;
     u.getIdToken().then(function(t){ return fetch("/api/avisar",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},body:JSON.stringify(Object.assign({base:new URL("./",document.baseURI).pathname},dados))}); }).catch(function(){});
   }catch(e){}
 }
@@ -1621,7 +1654,7 @@ function convidar(u){
   db.doc("mesas/"+MID).update(up).then(function(){ avisarCelular({tipo:"mesa", id:MID, para:u}); toast("Convite enviado pra "+a.n+"."); }).catch(erroMesa);
 }
 function entrarNaMesa(id){
-  if(!EU){ toast("Entra no app do Trela pra jogar com os amigos."); return; }
+  if(!EU){ toast("Entra no app do Na Tela pra jogar com os amigos."); return; }
   if(!S.adult){ aguardandoEntrada=id; $("ovGate").hidden=false; return; }
   if(ON && MID===id) return;
   if(ON) sairModoOnline();
@@ -1641,7 +1674,7 @@ function entrarNaMesa(id){
   }).then(function(){ entrarModoOnline(id); }).catch(function(e){
     try{ history.replaceState(null,"",location.pathname); }catch(x){}
     var c=e&&e.code;
-    toast(c==="naoconvidado" ? "Esse convite não é pra ti." : c==="cheia" ? "A mesa já está cheia." : c==="sumiu" ? "Essa mesa foi desfeita." : c==="permission-denied" ? "A mesa online ainda não foi liberada no banco do Trela." : "Não deu pra entrar. Tenta de novo.");
+    toast(c==="naoconvidado" ? "Esse convite não é pra ti." : c==="cheia" ? "A mesa já está cheia." : c==="sumiu" ? "Essa mesa foi desfeita." : c==="permission-denied" ? "A mesa online ainda não foi liberada no banco." : "Não deu pra entrar. Tenta de novo.");
   });
 }
 function recusar(id){
@@ -1690,7 +1723,7 @@ $("btnConvEntrar").addEventListener("click",function(){ var id=conviteAberto; co
 $("btnConvNao").addEventListener("click",function(){ var id=conviteAberto; conviteAberto=null; $("ovConvite").hidden=true; if(id) recusar(id); });
 function onlineAgora(a){ return a.ult && Date.now()-ms(a.ult)<ONLINE_MS_J; }
 function abrirAmigos(){
-  if(!EU){ toast("Entra no app do Trela pra convidar teus amigos."); return; }
+  if(!EU){ toast("Entra no app do Na Tela pra convidar teus amigos."); return; }
   // atualiza quem está online
   AMIGOS.forEach(function(a){ delete perfisCache[a.id]; });
   Promise.all(AMIGOS.map(function(a){ return perfilDe(a.id); })).then(function(ps){ AMIGOS=ps; renderAmigos(); });
@@ -1698,7 +1731,7 @@ function abrirAmigos(){
 }
 function renderAmigos(){
   var box=$("amigosLista"); if(!box) return;
-  if(!AMIGOS.length){ box.innerHTML='<p class="empty">Tu ainda não tem amigos no app. Adiciona a galera pela tela de conversas do Trela e volta aqui.</p>'; return; }
+  if(!AMIGOS.length){ box.innerHTML='<p class="empty">Tu ainda não tem amigos no app. Adiciona a galera pela tela de conversas do app e volta aqui.</p>'; return; }
   var lista=AMIGOS.slice().sort(function(a,b){ return (onlineAgora(b)?1:0)-(onlineAgora(a)?1:0) || a.n.localeCompare(b.n); });
   box.innerHTML=lista.map(function(a){
     var naMesa=ON&&M&&(M.jogadores||[]).indexOf(a.id)>=0, conv=ON&&M&&(M.convidados||[]).indexOf(a.id)>=0, rec=conv&&(M.recusados||[]).indexOf(a.id)>=0;
@@ -1713,7 +1746,7 @@ function renderMesaBox(){
   if(!fb()){ box.hidden=true; return; }
   box.hidden=false;
   if(!EU){
-    box.innerHTML='<h2>Jogar com os amigos do app</h2><p class="hint">Entra no app do Trela pra convidar teus amigos. Cada um acompanha no próprio celular.</p><a class="ghost" href="./" style="text-align:center;text-decoration:none">Entrar no app</a>';
+    box.innerHTML='<h2>Jogar com os amigos do app</h2><p class="hint">Entra no app do Na Tela pra convidar teus amigos. Cada um acompanha no próprio celular.</p><a class="ghost" href="./" style="text-align:center;text-decoration:none">Entrar no app</a>';
     return;
   }
   if(ON && M){
@@ -1727,7 +1760,7 @@ function renderMesaBox(){
   CONVITES.forEach(function(m){
     h+='<div class="convite"><div><b>'+esc(m.donoNome||"Um amigo")+' te chamou</b><span>Cada um no seu celular, com roleta</span></div><button type="button" class="btn-conv" data-entrar="'+esc(m.id)+'">Entrar</button><button type="button" class="link" data-recusar="'+esc(m.id)+'">Agora não</button></div>';
   });
-  h+='<p class="hint">Convida teus amigos do Trela. O convite aparece na tela deles, cada um acompanha no próprio celular e uma roleta sorteia quem é o próximo.</p><button type="button" class="btn-conv grande" id="btnConvidar">Convidar amigos</button>';
+  h+='<p class="hint">Convida teus amigos do app. O convite aparece na tela deles, cada um acompanha no próprio celular e uma roleta sorteia quem é o próximo.</p><button type="button" class="btn-conv grande" id="btnConvidar">Convidar amigos</button>';
   box.innerHTML=h;
 }
 
@@ -1808,10 +1841,10 @@ function roleta(p, done){
   }, 3300);
 }
 
-/* ---------- liga o Firebase (só se o app do Trela carregou) ---------- */
+/* ---------- liga o Firebase (só se o app do Na Tela carregou) ---------- */
 function iniciarFirebase(){
   if(!fb()){ renderMesaBox(); return; }
-  var auth; try{ auth=appTrela.auth(); }catch(e){ renderMesaBox(); return; }
+  var auth; try{ auth=appNaTela.auth(); }catch(e){ renderMesaBox(); return; }
   auth.onAuthStateChanged(function(u){
     if(!u || u.isAnonymous){ EU=null; if(ON) sairModoOnline(); renderMesaBox(); return; }
     db.doc("usuarios/"+u.uid).get().then(function(s){
@@ -1847,8 +1880,8 @@ if(hot && hot.ready) hot.ready(boot); else boot(hot && hot.data || {});
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="config.js?v=202611222327"></script>
-<script src="marca.js?v=202611222327"></script>
-<script src="comum.js?v=202611222327"></script>
+<script src="config.js?v=202612120030"></script>
+<script src="marca.js?v=202612120030"></script>
+<script src="comum.js?v=202612120030"></script>
 </body>
 </html>

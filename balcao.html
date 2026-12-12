@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Balcão · Trela</title>
+<title>Balcão · Na Tela</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="estilo.css?v=202611222327">
+<link rel="stylesheet" href="estilo.css?v=202612120030">
 <style>
   body{padding:20px 16px 40px}
   .wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
   header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
   .logo{font-size:48px}
-  .logo small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-shadow:none;margin-top:6px}
+  .logo small{display:block;font-family:var(--f-body);font-weight:600;font-size:13px;letter-spacing:.01em;text-transform:none;color:var(--muted);text-shadow:none;margin-top:6px}
   .login{max-width:360px;display:flex;flex-direction:column;gap:12px}
   .erro{color:var(--laranja);font-size:14px;min-height:20px}
   .painel{display:flex;flex-direction:column;gap:24px}
@@ -20,7 +20,7 @@
   .bloco{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
   .bloco h2{font-family:var(--f-display);font-weight:400;font-size:24px;text-transform:uppercase;margin:0;letter-spacing:0}
   .bloco p{margin:0;font-size:13px;color:var(--muted)}
-  .bloco.trela{border-color:var(--laranja)}
+  .bloco.recado-bar{border-color:var(--laranja)}
   .linha{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .check{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;margin:0;text-transform:none;letter-spacing:0;font-family:var(--f-body);color:var(--ink)}
   .check input{width:18px;height:18px;accent-color:var(--laranja)}
@@ -30,7 +30,7 @@
   .casa{border-color:var(--neon);background:linear-gradient(180deg,rgba(255,63,164,.09),transparent 60%),var(--panel)}
   .casa h2{color:var(--neon)}
   .casa-bts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .casa-bts button,.casa-env button{border-radius:12px;padding:13px 10px;font:700 14px/1.1 var(--f-body);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px}
+  .casa-bts button,.casa-env button{border-radius:12px;padding:13px 10px;font:700 15px/1.1 var(--f-body);text-transform:none;letter-spacing:0;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px}
   .casa-bts .tirar,.casa-env .mandar{background:var(--neon);border-color:var(--neon);color:#1d0612}
   .casa-bts button:disabled,.casa-env button:disabled{opacity:.5;cursor:default}
   .casa-prev{display:flex;flex-direction:column;gap:10px}
@@ -40,18 +40,28 @@
   .card .pedido-foto{font-size:13px;color:var(--ink)}
   .cartela-cx .btn{font-size:16px;padding:11px}
   .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-  h3{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:400}
+  h3{font-family:var(--f-body);font-size:14px;letter-spacing:.01em;text-transform:none;color:var(--muted);margin:0 0 10px;font-weight:400}
   .lista{display:flex;flex-direction:column;gap:10px}
   .card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
   .card.alerta{border-left-color:var(--laranja)}
   .card p{margin:0;overflow-wrap:anywhere}
   .card img{max-width:100%;max-height:220px;border-radius:8px;align-self:flex-start}
+  .foto-coberta{position:relative;align-self:flex-start;border:0;padding:0;background:none;cursor:pointer;border-radius:8px;overflow:hidden}
+  .foto-coberta img{display:block;filter:blur(22px) brightness(.7);transform:scale(1.08)}
+  .foto-coberta span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:600 13px/1.2 var(--f-body);text-align:center;padding:8px}
+  .foto-coberta.aberta img{filter:none;transform:none}
+  .foto-coberta.aberta span{display:none}
+  .barradas{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+  .barradas summary{cursor:pointer;color:var(--muted);font-size:13px;list-style:none}
+  .barradas summary::-webkit-details-marker{display:none}
+  .barradas summary b{color:var(--ink);font-weight:600}
+  .barradas .lista{margin-top:10px}
   .card .alvo{font-size:12px;color:var(--muted);border-left:2px solid var(--line);padding-left:8px}
   .meta{font-family:var(--f-mono);font-size:11px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
   .meta .aviso{color:var(--laranja)}
   .meta .tipo{color:var(--ink)}
   .acoes{display:flex;gap:8px}
-  .acoes button{flex:1;border-radius:8px;padding:10px;font:700 12px/1.1 var(--f-body);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
+  .acoes button{flex:1;border-radius:8px;padding:10px;font:700 13px/1.1 var(--f-body);text-transform:none;letter-spacing:0;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
   .acoes .sim{background:var(--ok);border-color:var(--ok);color:#06210f}
   .acoes .perigo{border-color:var(--laranja);color:var(--laranja)}
   .drinks{border-color:#ff7a2e;background:linear-gradient(180deg,rgba(255,122,46,.08),transparent 60%),var(--panel)}
@@ -63,10 +73,19 @@
   .dk p{margin:2px 0 0;font-size:13px;color:var(--muted)}
   .dk p em{font-style:normal;color:var(--ink);font-weight:700}
   .dk .bts{display:flex;gap:6px}
-  .dk .bts button{border-radius:10px;padding:10px 12px;font:700 12px/1.1 var(--f-body);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
+  .dk .bts button{border-radius:10px;padding:10px 12px;font:700 13px/1.1 var(--f-body);text-transform:none;letter-spacing:0;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
   .dk .bts .ok{background:#ff7a2e;border-color:#ff7a2e;color:#1a0b05}
   @media (max-width:560px){.dk{grid-template-columns:minmax(0,1fr)}.dk .bts button{flex:1}}
   .vazio{color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:10px;padding:16px;text-align:center}
+  /* Atalhos pras partes do balcão (fica preso no topo ao rolar) */
+  .atalhos{position:-webkit-sticky;position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:10px 16px;background:rgba(12,8,16,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .atalhos::-webkit-scrollbar{display:none}
+  .atalhos a{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font:700 13px/1 var(--f-body);white-space:nowrap}
+  .atalhos a em{font-style:normal;font:700 11px/1 var(--f-mono);background:var(--laranja);color:#1a0b05;border-radius:999px;padding:3px 6px}
+  .atalhos a em:empty{display:none}
+  .atalhos a.pendente{border-color:var(--laranja)}
+  .atalhos a[data-n="acLigadas"] em{background:var(--neon);color:#1d0612}
+  #secFila,#secDen,#secTelao,#secAcoes,#formBar,#blocoCasa,#formAviso,#drinksBox{scroll-margin-top:64px}
 
   /* ---------- Ações especiais ---------- */
   .acoes-esp{display:flex;flex-direction:column;gap:14px}
@@ -75,7 +94,7 @@
   .ac-todos{--c:var(--neon);display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
   .ac-todos.ligada{border-color:var(--neon);box-shadow:0 0 0 1px var(--neon) inset}
   .ac-todos b{display:block;font:700 15px/1.2 var(--f-body)}
-  .ac-todos span#acLigadas{display:block;font:400 10px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+  .ac-todos span#acLigadas{display:block;font:600 12px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--muted);margin-top:5px}
   .ac-todos.ligada span#acLigadas{color:var(--neon)}
   @media (max-width:700px){.ac-todos{width:100%;justify-content:space-between}}
   .acoes-esp > header h2{font-family:var(--f-display);font-weight:400;font-size:28px;text-transform:uppercase;margin:0}
@@ -95,7 +114,7 @@
   .chave input:checked + span{background:var(--c,var(--neon))}
   .chave input:checked + span::after{transform:translateX(22px)}
   .chave input:focus-visible + span{outline:2px solid var(--lilas);outline-offset:2px}
-  .estado{font:400 10px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px;display:block}
+  .estado{font:600 12px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--muted);margin-top:6px;display:block}
   .acao.ligada .estado{color:var(--c,var(--neon))}
   .campos{display:flex;flex-direction:column;gap:10px}
   .campos .dupla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
@@ -104,10 +123,10 @@
   .campos textarea{min-height:64px;resize:vertical}
   select{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:15px/1.4 var(--f-body);border-radius:12px;padding:10px 12px}
   .acao-bts{display:flex;flex-wrap:wrap;gap:8px}
-  .acao-bts button,.acao-bts a{flex:1 1 auto;text-align:center;text-decoration:none;border-radius:10px;padding:11px 12px;font:700 12px/1.1 var(--f-body);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
+  .acao-bts button,.acao-bts a{flex:1 1 auto;text-align:center;text-decoration:none;border-radius:10px;padding:11px 12px;font:700 13px/1.1 var(--f-body);text-transform:none;letter-spacing:0;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
   .acao-bts .forte{background:var(--c,var(--neon));border-color:var(--c,var(--neon));color:#140c1b}
   .acao-bts button:disabled{opacity:.4;cursor:default}
-  .sub-t{font:400 10px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:4px 0 0}
+  .sub-t{font:600 12px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--muted);margin:4px 0 0}
   .ranking{display:flex;flex-direction:column;gap:8px}
   .rk{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px 8px 8px}
   .rk.top{border-color:var(--c,var(--neon));background:rgba(255,63,164,.07)}
@@ -118,8 +137,8 @@
   .rk .quem b{display:block;font-size:14px}
   .rk .quem span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rk .n{flex:none;text-align:right;font:400 22px/1 var(--f-display)}
-  .rk .n small{display:block;font:400 9px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:3px}
-  .rk .mini,.musica .mini{flex:none;border-radius:999px;padding:7px 10px;font:700 11px/1 var(--f-body);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
+  .rk .n small{display:block;font:600 11px var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--muted);margin-top:3px}
+  .rk .mini,.musica .mini{flex:none;border-radius:999px;padding:7px 10px;font:700 12px/1 var(--f-body);text-transform:none;letter-spacing:0;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
   .rk-bts{display:flex;gap:6px;flex:none}
   @media (max-width:700px){
     .rk{flex-wrap:wrap}
@@ -145,7 +164,7 @@
   .musica b{display:block;font-size:14px;overflow-wrap:anywhere}
   .musica span{font-size:12px;color:var(--muted)}
   .regra-agora{background:var(--bg);border:1px solid var(--c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
-  .regra-agora small{font:400 10px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+  .regra-agora small{font:600 12px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--c)}
   .regra-agora b{font-size:16px;line-height:1.3}
   .regra-agora span{font:400 11px var(--f-mono);color:var(--muted);letter-spacing:.06em}
   #rRegras{min-height:150px;font-size:14px;line-height:1.5}
@@ -164,15 +183,29 @@
   @media (max-width:700px){
     /* No celular: o que pede ação primeiro, formulários depois */
     .painel{gap:22px}
+    .atalhos{order:-1;margin:0 -14px;padding:10px 14px}
     .topo,.cols{display:contents}
     .o-drinks{order:0}.o-fila{order:1}.o-den{order:2}.o-acoes{order:3}.o-recado{order:4}.o-aviso{order:4}.o-casa{order:4}.o-noite{order:5}.o-telao{order:6}
     body{padding:16px 14px calc(32px + env(safe-area-inset-bottom))}
     .logo{font-size:40px}
     .acoes button{padding:13px 8px}
   }
+  /* ===== Visual novo do balcão =====
+     No computador o que pede decisão (Pra decidir, Denúncias, No telão) vinha lá no fim, depois das Ações especiais.
+     Agora fica logo embaixo dos atalhos, numa faixa de triagem, igual já era no celular. */
+  @media (min-width:701px){
+    .atalhos{order:-2}
+    .cols{order:-1;background:linear-gradient(180deg,rgba(169,92,242,.07),transparent 80%);border:1px solid var(--line);border-radius:18px;padding:16px}
+  }
+  .bloco,.acao,.ac-todos{border-radius:18px}
+  .bloco h2{letter-spacing:.01em}
+  h3{display:flex;align-items:center;gap:8px}
+  .o-fila h3::before,.o-den h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
+  .o-fila h3:has(span:not(:empty))::before,.o-den h3:has(span:not(:empty))::before{background:#E63B2E;box-shadow:none}
+  .card{border-radius:14px}
   /* ===== Abertura do Na Tela =====
      1) os cantos formam um quadrado com o ponto no meio  2) o quadro se abre e aparece "na tela"
-     3) "na tela" vira assinatura embaixo e o neon do bar acende dentro do quadro  4) os cantos correm até as bordas e o app aparece */
+     3) a marca fica um instante no centro  4) os cantos correm até as bordas e o app aparece */
   .abertura{position:fixed;inset:0;z-index:999;overflow:hidden;background:radial-gradient(70% 45% at 50% 18%,rgba(255,63,164,.18),transparent 70%),radial-gradient(60% 40% at 50% 100%,rgba(169,92,242,.22),transparent 70%),var(--bg);display:flex;align-items:center;justify-content:center;animation:abSai .55s ease-in 3.45s forwards;cursor:pointer;
     --w:min(78vw,320px);--h:calc(var(--w) * .37);--alto:calc(var(--w) * .62)}
   .ab-marca{position:relative;flex:none;width:var(--w);height:var(--h);display:flex;align-items:center;justify-content:center;
@@ -183,33 +216,34 @@
   .ab-c.bl{left:0;bottom:0;border-left-width:calc(var(--w) * .0276);border-bottom-width:calc(var(--w) * .0276)}
   .ab-c.br{right:0;bottom:0;border-right-width:calc(var(--w) * .0276);border-bottom-width:calc(var(--w) * .0276)}
   .ab-txt{display:flex;align-items:center;font:800 calc(var(--w) * .225)/1 "Inter Tight","Archivo",sans-serif;letter-spacing:-.06em;word-spacing:.14em;color:#F6F3EC;transform:translateY(-.03em);
-    animation:abGap .6s cubic-bezier(.7,0,.2,1) .9s both,abAssina .5s cubic-bezier(.6,0,.2,1) 1.85s forwards,abSome .3s ease-in 3.3s forwards}
+    animation:abGap .6s cubic-bezier(.7,0,.2,1) .9s both,abSome .3s ease-in 3.3s forwards}
   .ab-dot{flex:none;width:calc(var(--w) * .0575);height:calc(var(--w) * .0575);border-radius:50%;background:#E63B2E;transform:translateY(.07em);animation:abPonto .45s cubic-bezier(.2,1.6,.4,1) .15s both,abGrava .4s ease-in-out .55s 2 alternate}
   .ab-nome{display:block;white-space:nowrap;overflow:hidden;max-width:2.95em;animation:abNome .6s cubic-bezier(.7,0,.2,1) .9s both}
-  /* neon do bar acendendo dentro do quadro */
-  .ab-logo{position:absolute;left:50%;top:50%;width:calc(var(--w) * .72);height:auto;opacity:0;transform:translate(-50%,-56%);filter:drop-shadow(0 0 calc(var(--w) * .02) rgba(255,63,164,.9)) drop-shadow(0 0 calc(var(--w) * .07) rgba(169,92,242,.6));
-    animation:abNeon 1s linear 2.2s forwards,abSome .3s ease-in 3.3s forwards}
   @keyframes abEntra{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
   @keyframes abAbre{from{width:var(--h)}to{width:var(--w)}}
   @keyframes abAlto{from{height:var(--h)}to{height:var(--alto)}}
   @keyframes abZoom{from{width:var(--w);height:var(--alto)}to{width:calc(100vw - 28px);height:calc(100vh - 28px)}}
   @keyframes abGap{from{gap:0}to{gap:.17em}}
   @keyframes abNome{from{max-width:0;opacity:0}to{max-width:2.95em;opacity:1}}
-  @keyframes abAssina{from{transform:translateY(-.03em)}to{transform:translateY(calc(var(--w) * .45)) scale(.4)}}
   @keyframes abSome{to{opacity:0}}
   @keyframes abPonto{from{transform:translateY(.07em) scale(0)}to{transform:translateY(.07em) scale(1)}}
   @keyframes abGrava{from{box-shadow:0 0 0 0 rgba(230,59,46,0)}to{box-shadow:0 0 0 calc(var(--w) * .03) rgba(230,59,46,.3)}}
-  @keyframes abNeon{0%{opacity:0}8%{opacity:.85}11%{opacity:.1}19%{opacity:.95}22%{opacity:.25}30%{opacity:1}52%{opacity:1}55%{opacity:.55}58%{opacity:1}100%{opacity:1}}
   @keyframes abSai{to{opacity:0;visibility:hidden}}
   .abertura.sai{animation:abSai .3s ease-in forwards}
-  @media (prefers-reduced-motion:reduce){.ab-marca,.ab-txt,.ab-dot,.ab-nome,.ab-logo{animation:none!important}.ab-logo{display:none}.abertura{animation:abSai .4s ease-in 1.2s forwards}}
+  @media (prefers-reduced-motion:reduce){.ab-marca,.ab-txt,.ab-dot,.ab-nome{animation:none!important}.abertura{animation:abSai .4s ease-in 1.2s forwards}}
+
+  /* Menos cara de IA: cards sem faixa colorida na lateral e
+     "nada aqui" como texto simples, sem caixa tracejada. */
+  .card,.dk{border-left-width:1px;border-left-color:var(--line)}
+  .card.alerta{border-color:rgba(255,90,31,.6)}
+  .vazio,.vazio-p{border:0;padding:6px 0;text-align:left}
+  h3{font-weight:600}
 </style>
 </head>
 <body>
-<!-- Abertura do Na Tela com o neon do bar (uma vez por sessão; toque pula) -->
+<!-- Abertura do Na Tela (uma vez por sessão; toque pula) -->
 <div class="abertura" id="abertura" aria-hidden="true">
   <div class="ab-marca"><i class="ab-c tl"></i><i class="ab-c tr"></i><i class="ab-c bl"></i><i class="ab-c br"></i>
-    <img class="ab-logo" src="logo.svg?v=3" alt="">
     <span class="ab-txt"><span class="ab-dot"></span><span class="ab-nome">na tela</span></span>
   </div>
 </div>
@@ -226,16 +260,27 @@
 </script>
 <div class="wrap">
   <header>
-    <div class="logo"><img src="logo.svg?v=3" alt="trela"><small>Balcão · recados do telão</small></div>
+    <div class="logo"><img src="logo.svg?v=4" alt="Na Tela"><small>Balcão · recados do telão</small></div>
     <div style="display:flex;gap:8px"><a class="ghost" href="bar" style="text-decoration:none">‹ Menu</a><button class="ghost" id="sair" hidden>Sair</button></div>
   </header>
 
   <div id="porta"></div>
 
   <div class="painel" id="painel" hidden>
+    <!-- Atalhos: a página é comprida (no celular passa de 6.000 px). Os números mostram o que está esperando a equipe. -->
+    <nav class="atalhos" id="atalhos" aria-label="Ir para">
+      <a href="#secFila" data-n="nFila">Pra decidir<em></em></a>
+      <a href="#secDen" data-n="nDen">Denúncias<em></em></a>
+      <a href="#drinksBox" data-n="drinksN" data-se="drinksBox" hidden>Drinks<em></em></a>
+      <a href="#secAcoes" data-n="acLigadas">Ações<em></em></a>
+      <a href="#formBar">Recado</a>
+      <a href="#blocoCasa">Foto da casa</a>
+      <a href="#formAviso">Aviso</a>
+      <a href="#secTelao">No telão</a>
+    </nav>
     <div class="topo">
-      <form class="bloco trela o-recado" id="formBar" novalidate>
-        <h2>Recado do Trela</h2>
+      <form class="bloco recado-bar o-recado" id="formBar" novalidate>
+        <h2>Recado do bar</h2>
         <p>Entra na frente de todos os recados da galera.</p>
         <div><label for="textoBar">Recado</label><input id="textoBar" maxlength="120" placeholder="Rodada dupla de chopp até às 22h!"></div>
         <div class="linha">
@@ -252,7 +297,7 @@
 
     <section class="bloco casa o-casa" id="blocoCasa">
       <h2>Foto da casa</h2>
-      <p>Tira a foto da galera e manda direto pro telão, com o selo "Foto do Trela" e um efeito de flash. Pede antes pra quem vai aparecer: quem estiver na foto pode pedir pra tirar pelo app.</p>
+      <p>Tira a foto da galera e manda direto pro telão, com o selo "Foto da casa" e um efeito de flash. Pede antes pra quem vai aparecer: quem estiver na foto pode pedir pra tirar pelo app.</p>
       <input id="casaCam" type="file" accept="image/*" capture="environment" hidden>
       <input id="casaGal" type="file" accept="image/*" hidden>
       <div class="casa-bts" id="casaBts">
@@ -289,7 +334,7 @@
       <p class="anunciado" id="drinksMsg" role="status"></p>
     </section>
 
-    <section class="acoes-esp o-acoes" aria-labelledby="tituloAcoes">
+    <section class="acoes-esp o-acoes" id="secAcoes" aria-labelledby="tituloAcoes">
       <header class="ac-cab">
         <div><h2 id="tituloAcoes">Ações especiais</h2><p>Liga só o que vai rolar na noite. Participações, votos e pedidos zeram às 6h, junto com a noite.</p></div>
         <div class="ac-todos">
@@ -422,29 +467,57 @@
       </div>
     </section>
 
+    <div class="card" id="medida" hidden></div>
     <div class="cols">
-      <div class="o-fila"><h3>Pra decidir <span id="nFila"></span></h3><div class="lista" id="fila"></div></div>
-      <div class="o-den">
+      <div class="o-fila" id="secFila"><h3>Pra decidir <span id="nFila"></span></h3><div class="lista" id="fila"></div>
+        <details class="barradas" id="secBarradas" hidden><summary><b id="nBarradas"></b> · o filtro barrou e pausou as fotos dessas pessoas até as 6h</summary><div class="lista" id="barradas"></div></details>
+      </div>
+      <div class="o-den" id="secDen">
         <h3>Denúncias <span id="nDen"></span></h3><div class="lista" id="denuncias"></div>
         <h3 style="margin-top:20px">Contas suspensas</h3><div class="lista" id="suspensos"></div>
       </div>
-      <div class="o-telao"><h3>No telão</h3><div class="lista" id="telao"></div></div>
+      <div class="o-telao" id="secTelao"><h3>No telão</h3><div class="lista" id="telao"></div></div>
     </div>
   </div>
   <footer class="lennon-pe" data-marca-lennon></footer>
 </div>
+<script>
+// Atalhos do balcão: copia os números de cada parte (fila, denúncias, drinks, ações ligadas) pro atalho
+(function () {
+  var nav = document.getElementById("atalhos"); if (!nav) return;
+  var links = nav.querySelectorAll("a");
+  function atualizar() {
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i], fonte = a.getAttribute("data-n"), se = a.getAttribute("data-se");
+      if (se) { var alvo = document.getElementById(se), esc = !alvo || alvo.hidden; if (a.hidden !== esc) a.hidden = esc; }
+      if (!fonte) continue;
+      var f = document.getElementById(fonte), m = f ? (f.textContent || "").match(/\d+/) : null;
+      var n = m ? +m[0] : 0, em = a.querySelector("em");
+      var txt = n ? String(n) : ""; if (em.textContent !== txt) em.textContent = txt;   // só mexe se mudou (senão o observador entra em laço)
+      if (fonte !== "acLigadas") a.classList.toggle("pendente", n > 0);
+    }
+  }
+  if (window.MutationObserver) new MutationObserver(atualizar).observe(document.getElementById("painel"), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
+  nav.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a") : null; if (!a) return;
+    var alvo = document.querySelector(a.getAttribute("href")); if (!alvo) return;
+    e.preventDefault(); alvo.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  atualizar();
+})();
+</script>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="config.js?v=202611222327"></script>
+<script src="config.js?v=202612120030"></script>
 <script>window.SESSAO_EQUIPE = true;</script>
-<script src="marca.js?v=202611222327"></script>
-<script src="comum.js?v=202611222327"></script>
-<script src="equipe.js?v=202611222327"></script>
+<script src="marca.js?v=202612120030"></script>
+<script src="comum.js?v=202612120030"></script>
+<script src="equipe.js?v=202612120030"></script>
 <script>
   const $ = id => document.getElementById(id);
-  const auth = appTrela.auth();
+  const auth = appNaTela.auth();
   const FS = firebase.firestore;
   let parar = [];
 
@@ -458,14 +531,14 @@
     $("painel").hidden = true; $("sair").hidden = true;
   });
 
-  const NOME_TIPO = { recado: "Recado", foto: "Foto", comentario: "Comentário", bar: "Recado do Trela" };
+  const NOME_TIPO = { recado: "Recado", foto: "Foto", comentario: "Comentário", bar: "Recado do bar" };
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   function botao(texto, classe, acao) { const b = el("button", classe, texto); b.type = "button"; b.onclick = acao; return b; }
 
   $("formBar").addEventListener("submit", async e => {
     e.preventDefault();
     const texto = $("textoBar").value.trim(); if (!texto) return;
-    await db.collection("telao").add({ tipo: "bar", nome: "Trela", texto, cor: "laranja", repetir: $("repetir").checked, criado: agoraServidor(), reacoes: REACOES_ZERO });
+    await db.collection("telao").add({ tipo: "bar", nome: "Na Tela", texto, cor: "laranja", repetir: $("repetir").checked, criado: agoraServidor(), reacoes: REACOES_ZERO });
     $("textoBar").value = ""; $("repetir").checked = false;
   });
 
@@ -495,7 +568,7 @@
     $("casaMandar").disabled = true; casaMsg("Mandando…");
     try {
       const fotoId = (await db.collection("fotos").add({ data: casaDados, criado: agoraServidor() })).id;
-      await db.collection("telao").add({ tipo: "foto", casa: true, nome: "Trela", texto, cor: "neon", fotoId, criado: agoraServidor(), reacoes: { fogo: 0, riso: 0, amor: 0 } });
+      await db.collection("telao").add({ tipo: "foto", casa: true, nome: "Na Tela", texto, cor: "neon", fotoId, criado: agoraServidor(), reacoes: { fogo: 0, riso: 0, amor: 0 } });
       casaLimpar();
       casaMsg("Foto mandada! Ela entra no telão em seguida, com o flash.");
     } catch (e) { casaMsg(e && e.code === "permission-denied" ? "Sem permissão pra mandar. Confere se esta conta é da equipe." : "Não deu pra mandar agora. Tenta de novo.", true); }
@@ -524,7 +597,12 @@
     const c = el("div", "card" + (r.motivo && !noTelao ? " alerta" : ""));
     c.style.setProperty("--c", CORES[r.cor] || "var(--neon)");
     if (r.tipo === "comentario") c.append(el("div", "alvo", "Em: " + (r.alvoTexto || "um post")));
-    if (r.fotoId) { const img = el("img"); img.alt = "Foto enviada"; carregarFoto(r.fotoId).then(d => d && (img.src = d)); c.append(img); }
+    if (r.fotoId) {
+      const img = el("img"); img.alt = "Foto enviada"; carregarFoto(r.fotoId).then(d => d && (img.src = d));
+      // Foto que o filtro segurou chega coberta (o tablet fica à vista no balcão): toca pra ver
+      if (r.filtro && !noTelao) { const cob = el("button", "foto-coberta"); cob.type = "button"; cob.append(img, el("span", "", "Toca pra ver")); cob.onclick = () => cob.classList.toggle("aberta"); c.append(cob); }
+      else c.append(img);
+    }
     if (r.texto) c.append(el("p", "", r.texto));
     const meta = el("div", "meta");
     meta.append(el("span", "tipo", NOME_TIPO[r.tipo] || "Recado"));
@@ -549,15 +627,68 @@
         } else {
           const novo = { tipo: r.tipo, autor: r.autor, nome: r.nome, texto: r.texto || "", cor: r.cor, criado: agoraServidor(), reacoes: REACOES_ZERO, deFila: doc.id };
           if (r.fotoId) novo.fotoId = r.fotoId;
-          batch.set(db.collection("telao").doc(), novo);
+          if (r.acao) novo.acao = r.acao;
+          if (r.vaga) novo.vaga = r.vaga;
+          // concurso: a vaga da pessoa já aponta pra esse id
+          batch.set(r.telaoId ? db.doc("telao/" + r.telaoId) : db.collection("telao").doc(), novo);
         }
         batch.delete(doc.ref);
         try { await batch.commit(); } catch (err) { ev.target.disabled = false; ev.target.textContent = "Não deu, tenta de novo"; }
       }));
-      a.append(botao("Descartar", "", async () => { await doc.ref.delete(); if (r.fotoId) db.doc("fotos/" + r.fotoId).delete().catch(() => {}); }));
+      a.append(botao("Descartar", "", async () => {
+        await doc.ref.delete();
+        if (r.fotoId) db.doc("fotos/" + r.fotoId).delete().catch(() => {});
+        if (r.vaga && !r.barrada) db.doc("concorrentes/" + r.vaga).delete().catch(() => {});
+      }));
     }
     c.append(meta, a);
     return c;
+  }
+
+  // Foto que o filtro barrou: não aparece e pausa as fotos da pessoa até as 6h.
+  // Sem ação da equipe, fica assim. Se foi engano, a equipe libera.
+  function cartaoBarrada(doc) {
+    const r = doc.data();
+    const c = el("div", "card"); c.style.setProperty("--c", "var(--line)");
+    const img = el("img"); img.alt = "Foto barrada"; carregarFoto(r.fotoId).then(d => d && (img.src = d));
+    const cob = el("button", "foto-coberta"); cob.type = "button"; cob.append(img, el("span", "", "Toca pra ver")); cob.onclick = () => cob.classList.toggle("aberta");
+    c.append(cob);
+    if (r.texto) c.append(el("p", "", r.texto));
+    const meta = el("div", "meta"); meta.append(el("span", "tipo", "Foto"), el("span", "", r.nome), el("span", "", horaDe(r.criado)), el("span", "", r.motivo.replace("Barrada pelo filtro: ", "")));
+    const a = el("div", "acoes");
+    a.append(botao("Foi engano, mostrar", "", async ev => {
+      ev.target.disabled = true;
+      const b = db.batch(), novo = { tipo: "foto", autor: r.autor, nome: r.nome, texto: r.texto || "", cor: r.cor, criado: agoraServidor(), reacoes: REACOES_ZERO, deFila: doc.id, fotoId: r.fotoId };
+      if (r.acao === "desafio") novo.acao = "desafio";
+      b.set(db.collection("telao").doc(), novo); b.delete(doc.ref);
+      try { await b.commit(); } catch (err) { ev.target.disabled = false; ev.target.textContent = "Não deu, tenta de novo"; }
+    }));
+    a.append(botao("Apagar e desbloquear " + r.nome, "", async () => { await doc.ref.delete(); db.doc("fotos/" + r.fotoId).delete().catch(() => {}); }));
+    c.append(meta, a);
+    return c;
+  }
+
+  // Medição do filtro (abre com balcao?medir=200): roda nas últimas fotos que já passaram no telão
+  // e mostra quantas ele teria segurado. Essas fotos foram aceitas pela casa, então é falso positivo.
+  async function medirFiltro() {
+    const q = parseInt(new URLSearchParams(location.search).get("medir"), 10);
+    if (!q) return;
+    const box = $("medida"); box.hidden = false; box.replaceChildren(el("p", "", "Testando o filtro em até " + q + " fotos. Leva uns segundos…"));
+    try {
+      const t = await auth.currentUser.getIdToken();
+      const r = await fetch("/api/moderar", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ modo: "medir", quantas: q }) });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.erro || "erro");
+      const pct = x => (Math.round(x * 10) / 10).toString().replace(".", ",") + "%";
+      box.replaceChildren(
+        el("p", "", j.total + " fotos testadas. Iriam pro balcão: " + j.fila + " (" + pct(j.pctFila) + "). Seriam barradas: " + j.barrada + " (" + pct(j.pctBarrada) + "). Erros do filtro: " + j.erros + "."),
+        el("p", "", j.seguradas.length ? "Fotos que o filtro segurou (toca pra ver):" : "O filtro não segurou nenhuma."));
+      j.seguradas.forEach(x => {
+        const img = el("img"); img.alt = "Foto segurada"; carregarFoto(x.fotoId).then(d => d && (img.src = d));
+        const cob = el("button", "foto-coberta"); cob.type = "button"; cob.append(img, el("span", "", x.motivo)); cob.onclick = () => cob.classList.toggle("aberta");
+        box.append(cob);
+      });
+    } catch (e) { box.replaceChildren(el("p", "", "Não deu pra medir: " + e.message)); }
   }
 
   let denDocs = [];
@@ -567,12 +698,12 @@
   }
   function cartaoDenuncia(doc) {
     const d = doc.data();
-    // Pedido de quem aparece numa Foto do Trela pra tirar do telão
+    // Pedido de quem aparece numa Foto da casa pra tirar do telão
     if (String(d.contra || "").indexOf("foto:") === 0) {
       const postId = d.contra.slice(5), post = (postsNoite || []).find(x => x.id === postId);
       const c = el("div", "card alerta"); c.style.setProperty("--c", "var(--neon)");
-      c.append(el("div", "alvo", "Foto do Trela · " + d.deNome + " aparece na foto e pediu pra tirar"));
-      if (post && post.fotoId) { const img = el("img"); img.alt = "Foto do Trela"; carregarFoto(post.fotoId).then(x => x && (img.src = x)); c.append(img); }
+      c.append(el("div", "alvo", "Foto da casa · " + d.deNome + " aparece na foto e pediu pra tirar"));
+      if (post && post.fotoId) { const img = el("img"); img.alt = "Foto da casa"; carregarFoto(post.fotoId).then(x => x && (img.src = x)); c.append(img); }
       else c.append(el("p", "pedido-foto", "A foto já saiu do telão."));
       const meta = el("div", "meta"); meta.append(el("span", "tipo", "Pedido pra tirar foto"), el("span", "", horaDe(d.criado))); c.append(meta);
       const a = el("div", "acoes");
@@ -585,8 +716,10 @@
       c.append(a); return c;
     }
     const c = el("div", "card alerta"); c.style.setProperty("--c", "var(--laranja)");
-    c.append(el("div", "alvo", "Conversa privada · " + d.deNome + " denunciou " + d.contraNome));
-    c.append(el("p", "", d.texto ? "“" + d.texto + "”" : "(sem mensagem)"));
+    const doPerfil = String(d.texto || "").indexOf("Pelo perfil:") === 0;
+    c.append(el("div", "alvo", (doPerfil ? "Perfil · " : "Conversa privada · ") + d.deNome + " denunciou " + d.contraNome));
+    const textoDen = doPerfil ? String(d.texto).slice(12).trim() : d.texto;
+    c.append(el("p", "", textoDen ? "“" + textoDen + "”" : "(sem mensagem)"));
     const meta = el("div", "meta"); meta.append(el("span", "tipo", "Denúncia"), el("span", "", horaDe(d.criado))); c.append(meta);
     const a = el("div", "acoes");
     a.append(botao("Suspender " + d.contraNome, "perigo", async () => {
@@ -691,7 +824,7 @@
 
     // Posts e curtidas da noite
     parar.push(ouvirNoite(desde => db.collection("telao").where("criado", ">=", desde).orderBy("criado", "desc").limit(300).onSnapshot(q => {
-      postsNoite = q.docs.map(d => ({ id: d.id, ...d.data() }));   // + fotos de exemplo (só no teste)
+      postsNoite = q.docs.map(d => ({ id: d.id, ...d.data() }));
       desenharConcurso(); desenharDesafio(); desenharRanking();
       if (denDocs.some(d => String(d.data().contra || "").indexOf("foto:") === 0)) desenharDenuncias();   // pedido de tirar foto da casa
     }, () => {})));
@@ -752,7 +885,7 @@
 
   const novoId = () => Date.now().toString(36);
   function msg(id, texto, erro) { $(id).textContent = texto; $(id).style.color = erro ? "var(--laranja)" : ""; }
-  // Vencedor: vira uma celebração no telão e um cartão no app (não usa a mensagem do Trela)
+  // Vencedor: vira uma celebração no telão e um cartão no app (não usa a mensagem do bar)
   const limpaNome = n => String(n || "").replace(/\s*\(exemplo\)$/, "");
   async function celebrar(dados, msgId) {
     const anuncio = Object.assign({}, dados, { id: novoId(), criado: agoraServidor() });
@@ -766,7 +899,7 @@
   }
   async function anunciar(texto, msgId) {
     try {
-      await db.collection("telao").add({ tipo: "bar", nome: "Trela", texto: texto.slice(0, 120), cor: "laranja", repetir: false, criado: agoraServidor(), reacoes: REACOES_ZERO });
+      await db.collection("telao").add({ tipo: "bar", nome: "Na Tela", texto: texto.slice(0, 120), cor: "laranja", repetir: false, criado: agoraServidor(), reacoes: REACOES_ZERO });
       msg(msgId, "Mandado pro telão às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + ". Entra na frente dos recados.");
     } catch (e) { msg(msgId, "Não deu pra mandar. Tenta de novo.", true); }
   }
@@ -997,8 +1130,12 @@
     parar.push(ouvirNoite(desde => {
       limparFilaAntiga(desde);
       return db.collection("fila").where("criado", ">=", desde).orderBy("criado").onSnapshot(s => {
-        $("nFila").textContent = s.size ? "· " + s.size : "";
-        lista($("fila"), s.docs.map(d => cartao(d, false)), "Nada pra decidir. Recados e legendas suspeitos aparecem aqui.");
+        const decidir = s.docs.filter(d => !d.data().barrada), barradas = s.docs.filter(d => d.data().barrada);
+        $("nFila").textContent = decidir.length ? "· " + decidir.length : "";
+        lista($("fila"), decidir.map(d => cartao(d, false)), "Nada pra decidir. Fotos que o filtro achou duvidosas e recados suspeitos aparecem aqui.");
+        $("secBarradas").hidden = !barradas.length;
+        $("nBarradas").textContent = barradas.length + (barradas.length === 1 ? " foto barrada" : " fotos barradas");
+        lista($("barradas"), barradas.map(cartaoBarrada), "");
       }, () => {});
     }));
     parar.push(db.collection("denuncias").orderBy("criado", "desc").limit(30).onSnapshot(s => {
@@ -1010,6 +1147,7 @@
 
     // =================== AÇÕES ESPECIAIS ===================
     iniciarAcoes();
+    medirFiltro();
 
     // Só a noite atual (desde as 6h)
     parar.push(ouvirNoite(desde => db.collection("telao").where("criado", ">=", desde).orderBy("criado", "desc").limit(40).onSnapshot(s => {

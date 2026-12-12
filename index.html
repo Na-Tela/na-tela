@@ -13,21 +13,21 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Trela">
-<title>Trela</title>
-<meta name="description" content="Manda teu recado e tua foto pro telão do Trela, vê quem tá no bar, joga Encara ou Bebe e conversa com a galera.">
+<meta name="apple-mobile-web-app-title" content="Na Tela">
+<title>Na Tela</title>
+<meta name="description" content="Manda teu recado e tua foto pro telão, vê quem tá no bar, joga Encara ou Bebe e conversa com a galera.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Trela">
-<meta property="og:title" content="Trela">
-<meta property="og:description" content="Manda teu recado e tua foto pro telão do Trela, vê quem tá no bar, joga Encara ou Bebe e conversa com a galera.">
+<meta property="og:site_name" content="Na Tela">
+<meta property="og:title" content="Na Tela">
+<meta property="og:description" content="Manda teu recado e tua foto pro telão, vê quem tá no bar, joga Encara ou Bebe e conversa com a galera.">
 <meta property="og:image" content="https://trela-telao.vercel.app/icone-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&amp;display=swap">
-<link rel="stylesheet" href="estilo.css?v=202611222327">
+<link rel="stylesheet" href="estilo.css?v=202612120030">
 <style>
   /* ===== Abertura do Na Tela =====
      1) os cantos formam um quadrado com o ponto no meio  2) o quadro se abre e aparece "na tela"
-     3) "na tela" vira assinatura embaixo e o neon do bar acende dentro do quadro  4) os cantos correm até as bordas e o app aparece */
+     3) a marca fica um instante no centro  4) os cantos correm até as bordas e o app aparece */
   .abertura{position:fixed;inset:0;z-index:999;overflow:hidden;background:radial-gradient(70% 45% at 50% 18%,rgba(255,63,164,.18),transparent 70%),radial-gradient(60% 40% at 50% 100%,rgba(169,92,242,.22),transparent 70%),var(--bg);display:flex;align-items:center;justify-content:center;animation:abSai .55s ease-in 3.45s forwards;cursor:pointer;
     --w:min(78vw,320px);--h:calc(var(--w) * .37);--alto:calc(var(--w) * .62)}
   .ab-marca{position:relative;flex:none;width:var(--w);height:var(--h);display:flex;align-items:center;justify-content:center;
@@ -38,26 +38,21 @@
   .ab-c.bl{left:0;bottom:0;border-left-width:calc(var(--w) * .0276);border-bottom-width:calc(var(--w) * .0276)}
   .ab-c.br{right:0;bottom:0;border-right-width:calc(var(--w) * .0276);border-bottom-width:calc(var(--w) * .0276)}
   .ab-txt{display:flex;align-items:center;font:800 calc(var(--w) * .225)/1 "Inter Tight","Archivo",sans-serif;letter-spacing:-.06em;word-spacing:.14em;color:#F6F3EC;transform:translateY(-.03em);
-    animation:abGap .6s cubic-bezier(.7,0,.2,1) .9s both,abAssina .5s cubic-bezier(.6,0,.2,1) 1.85s forwards,abSome .3s ease-in 3.3s forwards}
+    animation:abGap .6s cubic-bezier(.7,0,.2,1) .9s both,abSome .3s ease-in 3.3s forwards}
   .ab-dot{flex:none;width:calc(var(--w) * .0575);height:calc(var(--w) * .0575);border-radius:50%;background:#E63B2E;transform:translateY(.07em);animation:abPonto .45s cubic-bezier(.2,1.6,.4,1) .15s both,abGrava .4s ease-in-out .55s 2 alternate}
   .ab-nome{display:block;white-space:nowrap;overflow:hidden;max-width:2.95em;animation:abNome .6s cubic-bezier(.7,0,.2,1) .9s both}
-  /* neon do bar acendendo dentro do quadro */
-  .ab-logo{position:absolute;left:50%;top:50%;width:calc(var(--w) * .72);height:auto;opacity:0;transform:translate(-50%,-56%);filter:drop-shadow(0 0 calc(var(--w) * .02) rgba(255,63,164,.9)) drop-shadow(0 0 calc(var(--w) * .07) rgba(169,92,242,.6));
-    animation:abNeon 1s linear 2.2s forwards,abSome .3s ease-in 3.3s forwards}
   @keyframes abEntra{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
   @keyframes abAbre{from{width:var(--h)}to{width:var(--w)}}
   @keyframes abAlto{from{height:var(--h)}to{height:var(--alto)}}
   @keyframes abZoom{from{width:var(--w);height:var(--alto)}to{width:calc(100vw - 28px);height:calc(100vh - 28px)}}
   @keyframes abGap{from{gap:0}to{gap:.17em}}
   @keyframes abNome{from{max-width:0;opacity:0}to{max-width:2.95em;opacity:1}}
-  @keyframes abAssina{from{transform:translateY(-.03em)}to{transform:translateY(calc(var(--w) * .45)) scale(.4)}}
   @keyframes abSome{to{opacity:0}}
   @keyframes abPonto{from{transform:translateY(.07em) scale(0)}to{transform:translateY(.07em) scale(1)}}
   @keyframes abGrava{from{box-shadow:0 0 0 0 rgba(230,59,46,0)}to{box-shadow:0 0 0 calc(var(--w) * .03) rgba(230,59,46,.3)}}
-  @keyframes abNeon{0%{opacity:0}8%{opacity:.85}11%{opacity:.1}19%{opacity:.95}22%{opacity:.25}30%{opacity:1}52%{opacity:1}55%{opacity:.55}58%{opacity:1}100%{opacity:1}}
   @keyframes abSai{to{opacity:0;visibility:hidden}}
   .abertura.sai{animation:abSai .3s ease-in forwards}
-  @media (prefers-reduced-motion:reduce){.ab-marca,.ab-txt,.ab-dot,.ab-nome,.ab-logo{animation:none!important}.ab-logo{display:none}.abertura{animation:abSai .4s ease-in 1.2s forwards}}
+  @media (prefers-reduced-motion:reduce){.ab-marca,.ab-txt,.ab-dot,.ab-nome{animation:none!important}.abertura{animation:abSai .4s ease-in 1.2s forwards}}
 
   html,body{height:100%;overflow:hidden}
   :root{--panel2:#201929;--ouro:#ffc94d}
@@ -96,7 +91,7 @@
   .quem-trilho{flex:none;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none;overscroll-behavior-x:contain}
   .quem-trilho::-webkit-scrollbar{display:none}
   .quem-card{flex:0 0 calc(100% - 8px);scroll-snap-align:center;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:12px}
-  .quem-card.aberto{border-color:var(--ouro);box-shadow:0 0 22px -8px rgba(255,201,77,.6)}
+  .quem-card.aberto{border-color:var(--ouro);box-shadow:none}
   .quem-foto{flex:none;position:relative;border:0;padding:0;background:none;cursor:pointer;border-radius:16px;overflow:hidden}
   .quem-foto .av{width:100%;height:auto;aspect-ratio:1;max-height:38vh;border-radius:16px;font-size:clamp(64px,22vh,110px);box-shadow:none}
   .quem-foto .av.on::after{width:22px;height:22px;right:12px;bottom:12px;min-width:0;min-height:0;box-shadow:0 0 0 3px var(--panel)}
@@ -109,21 +104,17 @@
   .quem-nav button:disabled{opacity:.3}
   .quem-nav span{font:400 13px var(--f-mono);color:var(--muted);min-width:70px;text-align:center}
   .perfil-eu-foto{border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
-  .aberto-t{color:var(--ouro)!important}
-  .tag-aberto{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ouro);background:var(--ouro);color:#2a1c00;border-radius:999px;padding:4px 10px;font:700 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
-  .tag-aberto::before{content:"";width:7px;height:7px;border-radius:50%;background:#2a1c00}
-  .quem-foto .tag-aberto{position:absolute;left:10px;top:10px;z-index:1;box-shadow:0 4px 14px rgba(0,0,0,.45)}
-  .gv-aberto{font:400 14px/1.3 var(--f-body);text-transform:none;letter-spacing:0;color:var(--ink);display:flex;align-items:center;gap:12px;margin:2px 0 6px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);cursor:pointer}
+  .aberto-t{color:#3ddc97!important}
   .push-faixa{flex:none;display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid rgba(255,63,164,.35);background:linear-gradient(90deg,rgba(255,63,164,.2),rgba(169,92,242,.14));color:var(--ink);padding:10px 16px;font:700 14px/1.2 var(--f-body);cursor:pointer;text-align:left}
   .push-faixa svg{flex:none;color:var(--neon)}
   .push-faixa span{flex:1;min-width:0}
   .push-faixa i{font-style:normal;color:var(--neon);font-size:20px}
-  .push-ic{align-self:center;width:64px;height:64px;border-radius:18px;background:rgba(255,63,164,.14);display:grid;place-items:center;color:var(--neon);margin:2px auto 0;box-shadow:0 0 24px -6px rgba(255,63,164,.7)}
+  .push-ic{align-self:center;width:64px;height:64px;border-radius:18px;background:rgba(255,63,164,.14);display:grid;place-items:center;color:var(--neon);margin:2px auto 0;box-shadow:none}
   .push-ic svg{width:34px;height:34px}
   .push-lista{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
   .push-lista{align-self:center;text-align:left}
   .push-lista li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;text-align:left}
-  .push-lista li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 6px var(--neon)}
+  .push-lista li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:none}
   .push-nota{font-size:12.5px!important}
   .passos-ios{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;text-align:left;font-size:14px;line-height:1.4}
   .passos-ios li::marker{color:var(--neon);font-weight:800}
@@ -137,10 +128,6 @@
   .push-card .bts{display:flex;gap:8px}
   .push-card .bts button{border-radius:999px;padding:9px 14px;font:700 13px/1 var(--f-body);cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
   .push-card .bts .sim{background:var(--neon);border-color:var(--neon);color:#1d0612}
-  .gv-aberto.on{border-color:var(--ouro);background:rgba(255,201,77,.07)}
-  .gv-aberto span{flex:1;min-width:0}
-  .gv-aberto b{display:block;font-size:14px}
-  .gv-aberto small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
   .sw{position:relative;flex:none;width:44px;height:26px;appearance:none;-webkit-appearance:none;border-radius:999px;background:var(--line);margin:0;cursor:pointer;transition:background .2s}
   .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
   .sw:checked{background:var(--ouro)}.sw:checked::after{transform:translateX(18px)}
@@ -150,7 +137,7 @@
   .filtro-g button.on{background:var(--ouro);border-color:var(--ouro);color:#2a1c00}
   .social-p{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:4px}
   .bt-crush{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:999px;padding:12px;border:1.5px dashed var(--neon);background:none;color:var(--neon);font:700 14px/1.1 var(--f-body);cursor:pointer}
-  .social-p .interesse-em-mim,.interesse-em-mim{margin:0;font-size:15px;text-align:center;font-weight:800;color:var(--neon);text-shadow:0 0 12px rgba(255,63,164,.5)}
+  .social-p .interesse-em-mim,.interesse-em-mim{margin:0;font-size:15px;text-align:center;font-weight:800;color:var(--neon);text-shadow:none}
   .bt-crush.on{border-style:solid;background:rgba(255,63,164,.12)}
   .bt-crush svg{width:18px;height:18px;flex:none}
   .bt-drink{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:999px;padding:12px;border:0;background:linear-gradient(135deg,#ff7a2e,var(--neon));color:#1d0612;font:700 14px/1.1 var(--f-body);cursor:pointer}
@@ -171,7 +158,7 @@
   .match-c .av{width:72px;height:72px;font-size:28px;box-shadow:0 0 0 3px var(--panel2)}
   .match-c .av + .av{margin-left:-14px}
   .match-c svg{width:30px;height:30px;color:var(--neon);margin:0 -6px;position:relative;z-index:2;filter:drop-shadow(0 0 8px rgba(255,63,164,.8))}
-  .folha h4.grande{font:400 30px/1 var(--f-display);text-transform:uppercase;text-align:center;color:var(--neon);text-shadow:0 0 12px rgba(255,63,164,.5)}
+  .folha h4.grande{font:400 30px/1 var(--f-display);text-transform:uppercase;text-align:center;color:var(--neon);text-shadow:none}
   .av.on::after{content:"";position:absolute;right:-1px;bottom:-1px;width:28%;height:28%;min-width:9px;min-height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2px var(--bg)}
   .eu{background:none;border:0;padding:0;cursor:pointer;border-radius:50%}
   .rolagem{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -182,7 +169,7 @@
   .aovivo{flex:none;display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(255,63,164,.16),rgba(169,92,242,.10) 60%,transparent);padding:10px 16px;color:var(--ink);cursor:pointer;text-align:left;font:14px/1.2 var(--f-body)}
   .aovivo .av-ic{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--c,var(--neon));color:#140c1b;animation:pulsoVivo 1.8s infinite}
   @keyframes pulsoVivo{0%{box-shadow:0 0 0 0 rgba(255,63,164,.6)}70%{box-shadow:0 0 0 8px rgba(255,63,164,0)}100%{box-shadow:0 0 0 0 rgba(255,63,164,0)}}
-  .aovivo .av-rot{flex:none;font:700 10px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--neon))}
+  .aovivo .av-rot{flex:none;font:600 12px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--c,var(--neon))}
   .aovivo .av-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
   .aovivo .av-txt.troca{animation:trocaTxt .35s ease-out}
   @keyframes trocaTxt{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -193,11 +180,11 @@
   .ev-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--ink);cursor:pointer}
   .ev-card .ec-ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#140c1b}
   .ev-card .ec-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-  .ev-card small{font:700 10px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+  .ev-card small{font:600 12px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--c)}
   .ev-card b{font:700 16px/1.25 var(--f-body)}
   .ev-card span{font-size:13px;color:var(--muted)}
   .ev-card .ec-rel{font:400 22px/1 var(--f-display);color:var(--c);font-variant-numeric:tabular-nums}
-  .ev-card .ec-novo{flex:none;font:700 9px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;background:var(--neon);color:#1d0612;border-radius:999px;padding:4px 7px}
+  .ev-card .ec-novo{flex:none;font:600 11px/1 var(--f-body);letter-spacing:.01em;text-transform:none;background:var(--neon);color:#1d0612;border-radius:999px;padding:4px 7px}
   .ev-card .fx-seta,.aviso-l .fx-seta{flex:none;font-style:normal;font-size:26px;line-height:1;color:var(--muted)}
   /* Menu lateral */
   .ponto{position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:var(--neon);box-shadow:0 0 0 2px var(--bg)}
@@ -224,7 +211,7 @@
   #tCardapio .appbar{background:transparent;border-bottom-color:rgba(255,255,255,.06)}
   #tCardapio .cd-abas{background:rgba(13,10,18,.2);border-bottom-color:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   #tCardapio .cd-prod{background:rgba(23,18,31,.78);border-color:rgba(255,255,255,.08);box-shadow:0 10px 24px -14px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-  #tCardapio .cd-grupo{text-shadow:0 0 8px rgba(255,63,164,.55),0 0 22px rgba(255,63,164,.3)}
+  #tCardapio .cd-grupo{text-shadow:none}
   #tCardapio .cd-aba:not(.on){background:rgba(23,18,31,.7)}
   .cd-abas{flex:none;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line);scrollbar-width:none}
   .cd-abas::-webkit-scrollbar{display:none}
@@ -247,17 +234,17 @@
   .item-m .im-top{display:flex;align-items:center;gap:10px}
   .item-m .im-ft{flex:none;width:48px;height:48px;border-radius:10px;background:var(--bg) center/cover no-repeat;display:grid;place-items:center;color:var(--muted)}
   .item-m .im-t{display:flex;flex-direction:column;gap:2px;min-width:0}
-  .item-m .im-t small{font:400 10px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+  .item-m .im-t small{font:600 12px/1 var(--f-body);letter-spacing:.01em;text-transform:none;opacity:.8}
   .item-m .im-t b{font-size:15px;line-height:1.2}
   .item-m .im-t span{font-size:13px;opacity:.9}
   .item-m .im-ver{align-self:flex-start;border:1px solid currentColor;background:none;color:inherit;border-radius:999px;padding:6px 12px;font:700 12px/1 var(--f-body);cursor:pointer}
   .cd-info p{margin:0;color:var(--muted);font-size:13px;line-height:1.4}
   .cd-precos{display:flex;flex-direction:column;gap:4px;margin-top:4px}
   .cd-preco{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font-variant-numeric:tabular-nums}
-  .cd-preco small{color:var(--muted);font:700 11px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;min-width:48px}
+  .cd-preco small{color:var(--muted);font:600 13px/1 var(--f-body);letter-spacing:.01em;text-transform:none;min-width:48px}
   .cd-preco b{font:700 16px/1 var(--f-body)}
-  .cd-preco .cd-uni{color:#ff7a2e;font-weight:700;font-size:14px;text-shadow:0 0 6px rgba(255,90,31,.75),0 0 16px rgba(255,90,31,.4)}
-  .cd-preco .cd-uni em{font-style:normal;font:700 10px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid #ff7a2e;border-radius:6px;padding:2px 5px;margin-right:5px;position:relative;top:-1px;box-shadow:0 0 8px rgba(255,90,31,.45),inset 0 0 6px rgba(255,90,31,.25)}
+  .cd-preco .cd-uni{color:#ff7a2e;font-weight:700;font-size:14px;text-shadow:none}
+  .cd-preco .cd-uni em{font-style:normal;font:600 12px/1 var(--f-body);letter-spacing:.01em;text-transform:none;border:1px solid #ff7a2e;border-radius:6px;padding:2px 5px;margin-right:5px;position:relative;top:-1px;box-shadow:none}
   /* Bingo de fotos e ranking da noite */
   .bingo-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .bingo-cel{position:relative;aspect-ratio:1;border-radius:14px;border:1.5px dashed var(--line);background:var(--panel2);color:var(--ink);padding:8px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 11.5px/1.25 var(--f-body);cursor:pointer;overflow:hidden}
@@ -270,7 +257,7 @@
   .rk-linha{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;color:var(--ink);cursor:pointer}
   .ev-bloco h4 + .rk-linha{border-top:0}
   .rk-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-  .rk-t small{font:400 10px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#ffc94d}
+  .rk-t small{font:600 12px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:#ffc94d}
   .rk-t b{font-size:16px}
   .rk-t span{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .rk-n{flex:none;text-align:right;display:flex;flex-direction:column}
@@ -282,8 +269,8 @@
   .ag-capa{border:0;padding:0;background:var(--panel2);border-radius:12px;overflow:hidden;cursor:pointer;display:block;width:100%}
   .ag-capa img{display:block;width:100%;max-height:300px;object-fit:cover}
   .ag-capa-g{width:100%;max-height:70vh;object-fit:contain;border-radius:12px}
-  .ag-card.hoje{border-color:var(--neon);box-shadow:0 0 22px -10px var(--neon)}
-  .ag-quando{font:700 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lilas)}
+  .ag-card.hoje{border-color:var(--neon);box-shadow:none}
+  .ag-quando{font:600 13px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--lilas)}
   .ag-card.hoje .ag-quando{color:var(--neon)}
   .ag-card h4{margin:0;font:400 24px/1.05 var(--f-display);text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
   .ag-card p{margin:0;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
@@ -295,18 +282,18 @@
   .cd-zoom img{max-width:100%;max-height:70vh;border-radius:16px}
   .cd-zoom b{font-size:18px}
   a.gv-item{text-decoration:none}
-  .gv-tag{font:700 10px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#ff8fc2;border:1px solid #ff8fc2;border-radius:999px;padding:4px 7px;font-style:normal}
+  .gv-tag{font:600 12px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:#ff8fc2;border:1px solid #ff8fc2;border-radius:999px;padding:4px 7px;font-style:normal}
   .gv-n{flex:none;font:700 11px/1 var(--f-mono);font-style:normal;background:var(--neon);color:#1d0612;border-radius:999px;padding:4px 7px;min-width:20px;text-align:center}
   .gv-sair{margin-top:auto;border-top:1px solid var(--line);border-radius:0 0 12px 12px;color:var(--laranja)}
   .gv-sair svg{color:var(--laranja)}
   .gv-rodape{margin:0;padding:16px 12px 0;font-size:11px;color:var(--muted)}
   .ev-topo{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:18px 8px 4px}
-  .ev-topo .ev-ic{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;background:var(--c);color:#140c1b;box-shadow:0 0 30px color-mix(in srgb,var(--c) 45%,transparent)}
-  .ev-topo small{font:700 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-top:6px}
+  .ev-topo .ev-ic{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;background:var(--c);color:#140c1b;box-shadow:none}
+  .ev-topo small{font:600 13px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--c);margin-top:6px}
   .ev-topo h2{margin:0;font-size:30px;line-height:1.05;text-wrap:balance}
   .ev-premio{margin:4px 0 0;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid var(--c);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
   .ev-bloco{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
-  .ev-bloco h4{margin:0;font:400 10px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .ev-bloco h4{margin:0;font:600 12px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--muted)}
   .ev-txt{margin:0;font:600 16px/1.35 var(--f-body)}
   .ev-mut{margin:0;font-size:13px;color:var(--muted)}
   .ev-ok{margin:0;color:var(--ok);font-weight:600}
@@ -331,7 +318,7 @@
   /* ---- tela de ver e curtir as fotos (concurso / desafio) ---- */
   .vf{position:fixed;inset:0;z-index:38;background:#07050a;display:flex;flex-direction:column;animation:aparece .18s ease-out}
   .vf-topo{flex:none;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px}
-  .vf-topo b{flex:1;font:400 22px/1 var(--f-display);text-transform:uppercase;color:var(--neon);text-shadow:0 0 10px rgba(255,63,164,.5)}
+  .vf-topo b{flex:1;font:400 22px/1 var(--f-display);text-transform:uppercase;color:var(--neon);text-shadow:none}
   .vf-topo span{font:400 12px var(--f-mono);color:var(--muted)}
   .vf-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:18px;cursor:pointer}
   .vf-palco{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y}
@@ -366,13 +353,13 @@
   .ev-relogio{text-align:center;font:400 64px/1 var(--f-display);font-variant-numeric:tabular-nums;color:#ffd166;padding:10px 0}
 
   .roleta-card{background:radial-gradient(90% 120% at 50% 0%,rgba(61,220,151,.18),transparent 70%),var(--panel);border:1px solid var(--ok);border-radius:18px;padding:20px 18px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
-  .roleta-card small{font:700 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ok)}
+  .roleta-card small{font:600 13px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--ok)}
   .roleta-regra{margin:0;font:400 28px/1.1 var(--f-display);text-transform:uppercase;text-wrap:balance}
   .roleta-falta{font:400 12px var(--f-mono);letter-spacing:.08em;color:var(--muted)}
   .kr-linha{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
   .ev-bloco h4 + .kr-linha{border-top:0}
   .kr-linha.eu .kr-t b{color:var(--neon)}
-  .kr-pos{flex:none;min-width:58px;font:700 10px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .kr-pos{flex:none;min-width:58px;font:600 12px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--muted)}
   .kr-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
   .kr-t b{font-size:15px}
   .kr-t span{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -394,7 +381,7 @@
   .ev-erro{margin:0;color:var(--laranja);font-size:13px;font-weight:600}
   .ev-musica{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:8px;font-size:14px}
   .ev-musica span{color:var(--muted);font-size:12px;flex:none}
-  .selo-acao{align-self:flex-start;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);border:1px solid var(--c);border-radius:999px;font:700 10px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 9px}
+  .selo-acao{align-self:flex-start;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);border:1px solid var(--c);border-radius:999px;font:600 12px/1 var(--f-body);letter-spacing:.01em;text-transform:none;padding:5px 9px}
   .aviso-l{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--ink);cursor:pointer;font:14px/1.35 var(--f-body)}
   .aviso-l.nova{border-color:var(--neon);background:rgba(255,63,164,.07)}
   .aviso-l.ev{border-left:4px solid var(--c)}
@@ -421,7 +408,7 @@
   .vence .ft-v img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0;margin:0;max-height:none}
   .vence .ft-v .av{width:100%;height:100%;font-size:80px;border-radius:0}
   @keyframes surgeV{from{opacity:0;transform:scale(.4) rotate(-10deg)}to{opacity:1;transform:rotate(-2deg)}}
-  .vence small{font:700 11px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:#ffc94d;margin-top:8px}
+  .vence small{font:600 13px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:#ffc94d;margin-top:8px}
   .vence .tit-v{font:400 22px/1 var(--f-display);text-transform:uppercase;color:var(--ink);letter-spacing:.04em}
   .vence .nome-v{font:400 54px/.95 var(--f-display);text-transform:uppercase;color:#ffc94d;text-shadow:0 0 20px rgba(255,201,77,.45);overflow-wrap:anywhere}
   .vence .nome-v.longo{font-size:38px}
@@ -429,8 +416,26 @@
   .vence .pr-v{background:#ffc94d;color:#2a1c00;border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px}
   .vence .eu-v{font:400 64px/1 var(--f-logo);color:var(--neon);text-shadow:0 0 18px rgba(255,63,164,.6)}
   .vence .bt{width:100%;margin-top:10px}
-  .vence .conf{position:absolute;top:-20px;width:8px;height:14px;animation:caiV linear forwards;pointer-events:none}
+  .vence .conf,.giro-app .conf{position:absolute;top:-20px;width:8px;height:14px;animation:caiV linear forwards;pointer-events:none}
   @keyframes caiV{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--rot))}}
+
+  /* Roleta de regras girando no celular, junto com o telão */
+  .giro-app{position:fixed;top:0;left:0;right:0;bottom:0;z-index:44;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(70% 50% at 50% 40%,rgba(61,220,151,.22),transparent 70%),rgba(6,4,10,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow:hidden;animation:aparece .3s ease-out}
+  .giro-app .card-g{position:relative;width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+  .giro-app small{font:600 14px/1 var(--f-body);color:var(--ok)}
+  .giro-app .roda-wrap{position:relative;width:min(68vw,250px);aspect-ratio:1;margin-top:14px;transition:width .7s ease}
+  .giro-app .roda{width:100%;height:100%;will-change:transform}
+  .giro-app .roda svg{width:100%;height:100%;display:block}
+  .giro-app .ponteiro{position:absolute;left:50%;top:-12px;z-index:1;width:0;height:0;margin-left:-12px;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid var(--ink);filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+  .giro-app .tit-g{margin:6px 0 0;font:400 26px/1.05 var(--f-display);text-transform:uppercase;color:var(--ink)}
+  .giro-app .nova-g{display:none;font:600 15px/1 var(--f-body);color:var(--ok)}
+  .giro-app .bt{width:100%;margin-top:6px;visibility:hidden}
+  .giro-app.revela .roda-wrap{width:96px}
+  .giro-app.revela .nova-g{display:block;animation:aparece .4s ease-out both}
+  .giro-app.revela .tit-g{font-size:34px;text-wrap:balance;overflow-wrap:anywhere;animation:sobeG .6s ease-out both}
+  .giro-app.revela .bt{visibility:visible}
+  @keyframes sobeG{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.giro-app,.giro-app .roda-wrap,.giro-app.revela .tit-g{animation:none;transition:none}}
 
   /* Login */
   #tLogin{justify-content:flex-start;padding:28px 24px;gap:14px;overflow-y:auto;background:radial-gradient(70% 45% at 50% 18%,rgba(255,63,164,.22),transparent 70%),radial-gradient(60% 40% at 50% 100%,rgba(169,92,242,.25),transparent 70%),var(--bg)}
@@ -446,7 +451,7 @@
   .entrar.google{background:var(--ink);color:#1a1320;border-color:var(--ink)}
   .entrar .g{width:22px;height:22px;border-radius:50%;background:#1a1320;color:var(--ink);display:grid;place-items:center;font:700 13px/1 var(--f-body)}
   .entrar:disabled{opacity:.5}
-  .ou{display:flex;align-items:center;gap:10px;color:var(--muted);font:400 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+  .ou{display:flex;align-items:center;gap:10px;color:var(--muted);font:600 13px var(--f-body);letter-spacing:.01em;text-transform:none}
   .ou::before,.ou::after{content:"";flex:1;height:1px;background:var(--line)}
   #formEmail{display:flex;flex-direction:column;gap:10px}
   .links{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -460,13 +465,13 @@
   #tHome h2{font-family:var(--f-display);font-weight:400;font-size:30px;line-height:1;text-transform:uppercase;margin:0;text-align:center}
   #tHome h2 em{font-style:normal;color:var(--laranja)}
   .abas{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px}
-  .abas button{background:none;border:0;color:var(--muted);border-radius:999px;padding:10px;font:700 12px/1 var(--f-body);text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+  .abas button{background:none;border:0;color:var(--muted);border-radius:999px;padding:10px;font:700 13px/1 var(--f-body);text-transform:none;letter-spacing:0;cursor:pointer}
   .abas button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
   .abas .n{margin-left:5px;font:700 10px/1 var(--f-mono);opacity:.75}
-  .foto-pick{display:grid;place-items:center;min-height:130px;border:1px dashed var(--lilas);border-radius:14px;cursor:pointer;overflow:hidden;color:var(--lilas);font:700 13px/1.3 var(--f-body);text-transform:uppercase;letter-spacing:.06em;text-align:center;padding:12px;margin:0}
+  .foto-pick{display:grid;place-items:center;min-height:130px;border:1px dashed var(--lilas);border-radius:14px;cursor:pointer;overflow:hidden;color:var(--lilas);font:700 14px/1.3 var(--f-body);text-transform:none;letter-spacing:0;text-align:center;padding:12px;margin:0}
   .foto-pick img{max-height:240px;border-radius:8px;display:block}
   .foto-botoes{display:flex;margin-top:8px}
-  .foto-bt{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:700 13px/1 var(--f-body);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;margin:0}
+  .foto-bt{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:700 14px/1 var(--f-body);text-transform:none;letter-spacing:0;cursor:pointer;margin:0}
   .foto-bt + .foto-bt{margin-left:8px}
   button.foto-bt{background:none}
   .camera{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:#000;display:flex;flex-direction:column}
@@ -480,16 +485,16 @@
   .foto-bt svg{margin-right:8px;flex:none}
   .chars{font-family:var(--f-mono);font-size:11px;color:var(--muted);text-align:right;margin-top:4px}
   .cor-bt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:12px 14px;font:600 15px/1.2 var(--f-body);cursor:pointer}
-  .cor-bt i,.cor-op i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:0 0 12px -2px var(--c)}
+  .cor-bt i,.cor-op i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:none}
   .cor-bt span{flex:1;min-width:0}
   .cor-bt small{display:block;color:var(--muted);font:400 12px/1.3 var(--f-body);margin-top:2px}
-  .cor-bt em{font:700 11px/1 var(--f-mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+  .cor-bt em{font:600 13px/1 var(--f-body);font-style:normal;letter-spacing:.01em;text-transform:none;color:var(--c)}
   .cor-grade{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
   .cor-op{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:12px;font:600 14px/1.2 var(--f-body);cursor:pointer;text-align:left}
   .cor-op[aria-pressed="true"]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);color:var(--c)}
   .status{border-radius:14px;padding:14px;text-align:center;font-size:14px;background:var(--panel);border:1px solid var(--line)}
   .status b{display:block;font-family:var(--f-display);font-weight:400;font-size:24px;line-height:1.05;text-transform:uppercase}
-  .status.agora{border-color:var(--neon);box-shadow:0 0 0 1px var(--neon),0 0 24px rgba(255,63,164,.35)}
+  .status.agora{border-color:var(--neon);box-shadow:0 0 0 1px var(--neon)}
   .status.agora b{color:var(--neon)}
   .status.erro{border-color:var(--laranja);color:var(--laranja)}
   .regras{font-size:12px;color:var(--muted);text-align:center;margin:0}
@@ -498,14 +503,14 @@
   .feed{display:flex;flex-direction:column;gap:12px}
   .item{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:9px}
   .item.bar{border-left-color:var(--laranja)}
-  .selo{align-self:flex-start;font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--laranja);color:#1a0b05;padding:2px 8px;border-radius:99px}
+  .selo{align-self:flex-start;font-family:var(--f-body);font-weight:600;font-size:12px;letter-spacing:.01em;text-transform:none;background:var(--laranja);color:#1a0b05;padding:2px 8px;border-radius:99px}
   .item img.foto{border-radius:8px;width:100%;max-height:360px;object-fit:cover;display:block;background:var(--panel2);min-height:120px}
   .item p{margin:0;overflow-wrap:anywhere}
   .item:not(.bar) p.msg{color:var(--c);font-weight:600}
   .quem{display:flex;align-items:center;gap:9px;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:var(--ink)}
   .quem span{font:700 13px/1.2 var(--f-body)}
   .quem small{display:block;font:400 10px var(--f-mono);color:var(--muted)}
-  .amigo-tag{font:700 9px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ok);margin-left:5px}
+  .amigo-tag{font:600 11px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--ok);margin-left:5px}
   .linha{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
   .reagir{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 10px;font:500 14px/1 var(--f-body);cursor:pointer;font-variant-numeric:tabular-nums}
   .reagir[aria-pressed="true"]{border-color:var(--neon);background:rgba(255,63,164,.12)}
@@ -514,7 +519,7 @@
   .previa{background:none;border:0;padding:0;text-align:left;font-size:13px;color:var(--muted);cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   .previa b{color:var(--ink)}
   .fade{position:absolute;left:0;right:0;bottom:0;height:100px;background:linear-gradient(transparent,var(--bg) 85%);pointer-events:none;transition:opacity .25s}
-  .mais{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 18px;font:700 12px/1 var(--f-body);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;display:flex;gap:6px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:opacity .25s,transform .25s;white-space:nowrap}
+  .mais{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 18px;font:700 13px/1 var(--f-body);text-transform:none;letter-spacing:0;cursor:pointer;display:flex;gap:6px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:opacity .25s,transform .25s;white-space:nowrap}
   .mais i{font-style:normal;display:inline-block;animation:quica 1.4s ease-in-out infinite}
   @keyframes quica{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}
   .some{opacity:0;pointer-events:none}
@@ -530,7 +535,7 @@
   .post-mini{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start}
   .post-mini img{width:60px;height:60px;object-fit:cover;border-radius:6px;flex:none}
   .post-mini p{margin:0;font-size:14px;overflow-wrap:anywhere}
-  .post-mini small{font:400 10px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .post-mini small{font:600 12px var(--f-body);color:var(--muted);text-transform:none;letter-spacing:.01em}
   .com{display:flex;gap:10px;align-items:flex-start}
   .com .bolha{min-width:0}
   .com .bolha b{font-size:13px;cursor:pointer}
@@ -567,9 +572,9 @@
   .foto-chat{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
   .foto-chat img{max-width:100%;max-height:calc(100% - 110px);border-radius:12px;object-fit:contain}
   .foto-chat p{margin:0;color:#fff;font-size:13px;opacity:.8;text-align:center}
-  .foto-chat button{border:0;border-radius:999px;padding:12px 28px;background:var(--neon);color:#1d0612;font:700 14px var(--f-body);text-transform:uppercase;cursor:pointer}
+  .foto-chat button{border:0;border-radius:999px;padding:12px 28px;background:var(--neon);color:#1d0612;font:700 15px var(--f-body);text-transform:none;cursor:pointer}
   /* Foto da casa (a equipe tirou) */
-  .item.casa{border-color:var(--neon);box-shadow:0 0 22px -12px var(--neon)}
+  .item.casa{border-color:var(--neon);box-shadow:none}
   .casa-topo{display:flex;align-items:center;gap:10px}
   .casa-topo .ic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--neon);color:#1d0612}
   .casa-topo b{font-size:14px}
@@ -583,7 +588,7 @@
   .chat-quem small.on{color:var(--ok)}
 
   /* Galera e perfil */
-  .secao{font:400 10px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 -4px}
+  .secao{font:600 12px var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--muted);margin:6px 0 -4px}
   .pessoa{display:flex;gap:10px;align-items:center;border-radius:12px;padding:8px}
   .pessoa .abrir{flex:1;min-width:0;display:flex;gap:11px;align-items:center;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink)}
   .pessoa .txt{min-width:0}
@@ -592,7 +597,7 @@
   .pessoa .txt span.on{color:var(--ok)}
   .pessoa .txt span.nova{color:var(--ink);font-weight:700}
   .pt{width:10px;height:10px;border-radius:50%;background:var(--neon);flex:none}
-  .mini{flex:none;border-radius:999px;padding:8px 13px;font:700 11px/1 var(--f-body);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
+  .mini{flex:none;border-radius:999px;padding:8px 13px;font:700 12px/1 var(--f-body);text-transform:none;letter-spacing:0;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
   .mini.sim{background:var(--neon);border-color:var(--neon);color:#1d0612}
   .mini.feito{color:var(--muted);cursor:default}
   .nota{font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0}
@@ -601,8 +606,12 @@
   .perfil-topo p{margin:0;font-size:13px;color:var(--muted)}
   .perfil-topo p.on{color:var(--ok)}
   .acoes-p{display:flex;gap:8px;width:100%}
+  .seguranca-p{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:4px;font-size:13px;color:var(--muted)}
+  .seguranca-p button{background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;padding:8px 4px;cursor:pointer}
+  .check-s{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0;font-family:var(--f-body);margin:0;cursor:pointer}
+  .folha .check-s input{width:18px;height:18px;flex:none;accent-color:var(--laranja)}
   .acoes-p .bt{flex:1}
-  .dia-p{font:700 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lilas);margin:4px 0 -4px}
+  .dia-p{font:600 13px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--lilas);margin:4px 0 -4px}
   .mais-p{width:36px;height:36px;padding:0;font-size:18px;letter-spacing:0}
 
   /* Folha e aviso */
@@ -611,20 +620,146 @@
   @keyframes sobeF{from{transform:translateY(40px)}to{transform:none}}
   .folha h4{margin:0;font:700 19px/1.2 var(--f-body)}
   .folha p{margin:0;font-size:14px;color:var(--muted)}
-  .bt{border-radius:999px;padding:12px;font:700 12px/1 var(--f-body);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
+  .bt{border-radius:999px;padding:12px;font:700 13px/1 var(--f-body);text-transform:none;letter-spacing:0;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
   .bt.sim{background:var(--neon);border-color:var(--neon);color:#1d0612}
   .bt.perigo{color:var(--laranja);border-color:var(--laranja)}
   .folha .bt,.folha input{width:100%}
   .toast{position:absolute;left:14px;right:14px;top:calc(70px + env(safe-area-inset-top));z-index:6;background:var(--panel2);border:1px solid var(--ok);border-radius:14px;padding:11px 13px;font-size:14px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5);animation:sobeF .2s ease-out;cursor:pointer}
   .carregando{display:grid;place-items:center;height:100%;color:var(--muted)}
   @media (prefers-reduced-motion:reduce){.tela.sub,.folha,.toast,.mais i{animation:none}}
+  /* =====================================================================
+     Visual novo do app. Ideia: o app é o "controle remoto" do telão.
+     O que tu escreve já aparece como vai sair no telão, na cor escolhida,
+     dentro da moldura de cantos amarelos da marca. Menos faixas empilhadas no topo.
+     ===================================================================== */
+  :root{--fita:#FFD23F;--grava:#E63B2E}
+  #tHome{background:radial-gradient(120% 38% at 50% -6%,rgba(169,92,242,.20),transparent 70%),var(--bg)}
+  #tHome .appbar{border-bottom:0;padding:12px 16px 8px}
+  .appbar .logo{font-size:34px}
+  .ico{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.09)}
+  /* faixas do topo: viram pílulas finas, uma embaixo da outra, sem ocupar a tela toda */
+  .push-faixa,.aovivo{width:auto;margin:0 12px 8px;border:1px solid var(--line);border-radius:14px;padding:8px 12px;min-height:44px}
+  .push-faixa{background:rgba(255,63,164,.08);border-color:rgba(255,63,164,.35);font-size:13px}
+  .aovivo{background:rgba(255,255,255,.035);font-size:13px}
+  .aovivo .av-ic{width:26px;height:26px}
+  .aovivo .av-rot{font-size:9.5px}
+  /* "quem tá no bar": mais baixo, avatares sem tampar a letra do vizinho, texto em 2 linhas no máximo */
+  .quem-atalho{padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(255,63,164,.16),rgba(169,92,242,.16));box-shadow:inset 0 0 0 1px rgba(255,63,164,.32)}
+  .quem-atalho .pilha .av{width:32px;height:32px;font-size:13px}
+  .quem-atalho .pilha .av + .av{margin-left:-7px}
+  .quem-atalho b{font-size:18px}
+  .quem-atalho > div > span{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  /* ---- Manda pro telão: um mini telão ---- */
+  #sendForm{position:relative;gap:12px!important;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px 14px 14px}
+  #tHome #sendForm h2{display:flex;align-items:center;gap:10px;text-align:left;font-size:26px}
+  #tHome #sendForm h2::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--grava);box-shadow:0 0 0 4px rgba(230,59,46,.18)}
+  #tHome #sendForm h2 em{color:var(--c,var(--neon));text-shadow:none}
+  #sendForm .abas{background:var(--bg)}
+  #rotTexto{display:flex;justify-content:space-between}
+  #rotTexto::after{content:"Prévia do telão";color:var(--c,var(--neon));opacity:.9}
+  #texto{min-height:150px;padding:22px 18px;border-radius:14px;border:0;text-align:center;
+    font:400 25px/1.08 var(--f-display);text-transform:uppercase;letter-spacing:.01em;color:var(--c,var(--neon));caret-color:var(--ink);
+    text-shadow:0 0 18px rgba(0,0,0,.4);
+    background:
+      linear-gradient(var(--fita),var(--fita)) left 8px top 8px/14px 2px no-repeat,linear-gradient(var(--fita),var(--fita)) left 8px top 8px/2px 14px no-repeat,
+      linear-gradient(var(--fita),var(--fita)) right 8px top 8px/14px 2px no-repeat,linear-gradient(var(--fita),var(--fita)) right 8px top 8px/2px 14px no-repeat,
+      linear-gradient(var(--fita),var(--fita)) left 8px bottom 8px/14px 2px no-repeat,linear-gradient(var(--fita),var(--fita)) left 8px bottom 8px/2px 14px no-repeat,
+      linear-gradient(var(--fita),var(--fita)) right 8px bottom 8px/14px 2px no-repeat,linear-gradient(var(--fita),var(--fita)) right 8px bottom 8px/2px 14px no-repeat,
+      radial-gradient(90% 90% at 30% 70%,rgba(255,63,164,.22),transparent 70%),#09060d;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+  @supports (background:color-mix(in srgb,red 10%,blue)){
+    #texto{background:
+      linear-gradient(var(--fita),var(--fita)) left 8px top 8px/14px 2px no-repeat,linear-gradient(var(--fita),var(--fita)) left 8px top 8px/2px 14px no-repeat,
+      linear-gradient(var(--fita),var(--fita)) right 8px top 8px/14px 2px no-repeat,linear-gradient(var(--fita),var(--fita)) right 8px top 8px/2px 14px no-repeat,
+      linear-gradient(var(--fita),var(--fita)) left 8px bottom 8px/14px 2px no-repeat,linear-gradient(var(--fita),var(--fita)) left 8px bottom 8px/2px 14px no-repeat,
+      linear-gradient(var(--fita),var(--fita)) right 8px bottom 8px/14px 2px no-repeat,linear-gradient(var(--fita),var(--fita)) right 8px bottom 8px/2px 14px no-repeat,
+      radial-gradient(90% 90% at 30% 70%,color-mix(in srgb,var(--c,#ff3fa4) 30%,transparent),transparent 72%),#09060d}}
+  #texto::placeholder{color:var(--c,var(--neon));opacity:.32}
+  #texto:focus-visible{outline:2px solid var(--c,var(--lilas));outline-offset:2px}
+  .chars{margin-top:6px}
+  /* cor: bolinhas na hora, sem abrir janela */
+  .cores-linha{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cores-linha > span{flex-basis:100%;font:600 13px/1 var(--f-body);letter-spacing:.01em;text-transform:none;color:var(--muted);margin-bottom:2px}
+  .cores-linha > span b{color:var(--c,var(--neon));font-weight:700}
+  .cores-linha button{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--k);cursor:pointer;box-shadow:0 0 0 2px var(--panel),0 0 0 3px transparent;transition:transform .15s,box-shadow .15s}
+  .cores-linha button[aria-checked="true"]{transform:scale(1.08);box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--k)}
+  #sendForm .btn{background:var(--c,var(--neon));box-shadow:0 10px 28px -12px var(--c,var(--neon));transition:background .25s,box-shadow .25s}
+  #sendForm .btn{color:#140c1b}
+  /* ---- Rolou hoje: cada post parece um pedacinho do telão ---- */
+  .feed-title{border-top:0;padding-top:6px}
+  .item{border:1px solid var(--line);border-radius:18px;padding:14px;position:relative;overflow:hidden;background:var(--panel)}
+  .item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);box-shadow:none}
+  .item.bar::before{background:var(--laranja);box-shadow:none}
+  /* o texto do post herdava o balão do chat (fundo cinza e largura 78%): agora é texto solto, no jeito do telão */
+  .item p.msg{background:none;max-width:none;padding:0;border-radius:0;cursor:default}
+  .item:not(.bar) p.msg{font:400 23px/1.08 var(--f-display);text-transform:uppercase;letter-spacing:.01em;color:var(--c);text-wrap:balance}
+  .item.bar p.msg{font:600 16px/1.35 var(--f-body)}
+  .reagir{background:rgba(255,255,255,.04);padding:6px 10px}
+  .comentar{border-color:rgba(255,255,255,.12)}
+  .instalar{border-color:var(--line);background:rgba(169,92,242,.08)}
+  @media (prefers-reduced-motion:reduce){.cores-linha button,#sendForm .btn{transition:none}}
+
+  /* =====================================================================
+     Menos cara de IA. O recado é o herói; o resto fica quieto:
+     sem faixa colorida na lateral dos cards, sem degradê nos cards, sem brilho
+     em volta de botão, sem moldura de cantos no campo. Cantos menores e iguais.
+     ===================================================================== */
+  #tHome{background:var(--bg)}
+  .item::before{display:none}
+  .item,.post-mini,.aviso-l.ev{border-left-width:1px;border-left-color:var(--line)}
+  .item{border-radius:14px;padding:14px 16px}
+  .item.bar{border-color:rgba(255,90,31,.45)}
+  .item.casa{border-color:var(--neon)}
+  .quem-atalho{background:var(--panel);box-shadow:none;border:1px solid var(--line);border-radius:14px}
+  .push-faixa{background:var(--panel);border-color:var(--line)}
+  .push-card{background:var(--panel)}
+  .aovivo{background:var(--panel)}
+  .ver-fotos{background:var(--neon);box-shadow:none}
+  .bt-drink{background:var(--laranja)}
+  #sendForm{border-radius:16px}
+  .cores-linha{gap:7px}
+  .feed-title small{font:600 13px var(--f-body);letter-spacing:0}
+  #tHome #sendForm h2::before{box-shadow:none}
+  #texto{border-radius:12px;background:#09060d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);text-shadow:none}
+  @supports (background:color-mix(in srgb,red 10%,blue)){#texto{background:color-mix(in srgb,var(--c,#ff3fa4) 9%,#09060d)}}
+  #rotTexto::after{content:"Fica assim no telão";font-weight:500;opacity:.8}
+  #sendForm .btn{box-shadow:none;border-radius:12px}
+  .btn{border-radius:12px}
+  .roleta-card{background:var(--panel)}
+  .abas{border-radius:12px}
+  .abas button{border-radius:9px;text-transform:none;letter-spacing:0;font-size:14px}
+  /* ===== Aberto pra conhecer gente: card na home + anel dourado no avatar ===== */
+  .bt-sinal{width:auto!important;padding:0 10px}
+  .bt-sinal .luzes{display:flex;gap:4px}
+  .bt-sinal .luzes i{width:9px;height:9px;border-radius:50%;opacity:.28}
+  .bt-sinal .luzes i:nth-child(1){background:#ff4d5e}.bt-sinal .luzes i:nth-child(2){background:#ffc94d}.bt-sinal .luzes i:nth-child(3){background:#3ddc97}
+  .bt-sinal:not([class*=" s-"]) .luzes i{opacity:.75}
+  .bt-sinal.s-vermelho .luzes i:nth-child(1),.bt-sinal.s-amarelo .luzes i:nth-child(2),.bt-sinal.s-verde .luzes i:nth-child(3){opacity:1;transform:scale(1.35)}
+  .bt-sinal.s-verde{border-color:#3ddc97!important}.bt-sinal.s-amarelo{border-color:#ffc94d!important}.bt-sinal.s-vermelho{border-color:#ff4d5e!important}
+  .av.s-verde{--sc:#3ddc97}.av.s-amarelo{--sc:#ffc94d}.av.s-vermelho{--sc:#ff4d5e}
+  .av[class*=" s-"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--sc)}
+  .quem-atalho .pilha .av[class*=" s-"]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--sc)}
+  .gv-topo .eu .av[class*=" s-"]{box-shadow:0 0 0 2px var(--panel2),0 0 0 4px var(--sc)}
+  .quem-foto .av[class*=" s-"],.vence .ft-v .av[class*=" s-"]{box-shadow:none}
+  .tag-sinal{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font:600 13px/1 var(--f-body);text-transform:none;letter-spacing:.01em;color:#1a1410;background:var(--sc)}
+  .tag-sinal::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .tag-sinal.s-verde{--sc:#3ddc97}.tag-sinal.s-amarelo{--sc:#ffc94d}.tag-sinal.s-vermelho{--sc:#ff4d5e}
+  .quem-foto .tag-sinal{position:absolute;left:10px;top:10px;z-index:1;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+  .sinal-ops{display:flex;flex-direction:column;gap:8px;text-align:left}
+  .sinal-op{display:flex;align-items:center;gap:14px;width:100%;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 14px;color:var(--ink);cursor:pointer;text-align:left}
+  .sinal-op i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--sc)}
+  .sinal-op span{flex:1;min-width:0}
+  .sinal-op b{display:block;font:400 20px/1.05 var(--f-display);text-transform:uppercase;letter-spacing:.02em;color:var(--sc)}
+  .sinal-op small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+  .sinal-op.s-verde{--sc:#3ddc97}.sinal-op.s-amarelo{--sc:#ffc94d}.sinal-op.s-vermelho{--sc:#ff4d5e}
+  .sinal-op.atual{border-color:var(--sc);background:#1d1822}
+  .quem-card.aberto{border-color:#3ddc97}
 </style>
 </head>
 <body>
-<!-- Abertura do Na Tela com o neon do bar (uma vez por sessão; toque pula) -->
+<!-- Abertura do Na Tela (uma vez por sessão; toque pula) -->
 <div class="abertura" id="abertura" aria-hidden="true">
   <div class="ab-marca"><i class="ab-c tl"></i><i class="ab-c tr"></i><i class="ab-c bl"></i><i class="ab-c br"></i>
-    <img class="ab-logo" src="logo.svg?v=3" alt="">
     <span class="ab-txt"><span class="ab-dot"></span><span class="ab-nome">na tela</span></span>
   </div>
 </div>
@@ -641,12 +776,12 @@
 </script>
 <div class="app" id="app">
 
-  <div class="tela carregando" id="tCarregando"><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div class="logo" style="font-size:72px"><img src="logo.svg?v=3" alt="trela"></div><p id="carregandoTxt" style="margin:0;color:var(--muted);font-size:14px"></p></div></div>
+  <div class="tela carregando" id="tCarregando"><div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div class="logo" style="font-size:72px"><img src="logo.svg?v=4" alt="Na Tela"></div><p id="carregandoTxt" style="margin:0;color:var(--muted);font-size:14px"></p></div></div>
 
   <!-- Login -->
   <div class="tela" id="tLogin" hidden>
-    <div class="logo"><img src="logo.svg?v=3" alt="trela"></div>
-    <p class="tag">Entra na <em>noite</em> do Trela</p>
+    <div class="logo"><img src="logo.svg?v=4" alt="Na Tela"></div>
+    <p class="tag">Entra na <em>noite</em> do bar</p>
     <button class="entrar google" id="btnGoogle" type="button"><span class="g" aria-hidden="true">G</span> Continuar com Google</button>
     <div class="ou">ou</div>
     <form id="formEmail" novalidate>
@@ -667,7 +802,8 @@
   <!-- Home -->
   <div class="tela" id="tHome" hidden>
     <div class="appbar">
-      <div class="logo"><img src="logo.svg?v=3" alt="trela"></div>
+      <div class="logo"><img src="logo.svg?v=4" alt="Na Tela"></div>
+      <button class="ico bt-sinal" id="btnAberto" type="button" aria-label="Sinaleira: apagada" title="Sinaleira"><span class="luzes" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <button class="ico" id="btnSino" type="button" aria-label="Notificações"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span class="badge" id="badgeSino" hidden></span></button>
       <button class="ico" id="btnGalera" type="button" aria-label="Amigos e conversas"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg><span class="badge" id="badge" hidden></span></button>
       <button class="ico" id="btnMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="gaveta"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="ponto" id="pontoMenu" hidden></span></button>
@@ -681,7 +817,7 @@
       <i class="av-seta" aria-hidden="true">›</i>
     </button>
     <div class="rolagem" id="homeScroll">
-      <button type="button" class="quem-atalho" id="quemAtalho" hidden><span class="pilha" id="quemPilha"></span><div><b>Quem tá no Trela</b><span id="quemAtalhoTxt"></span></div><i aria-hidden="true">›</i></button>
+      <button type="button" class="quem-atalho" id="quemAtalho" hidden><span class="pilha" id="quemPilha"></span><div><b>Quem tá no bar</b><span id="quemAtalhoTxt"></span></div><i aria-hidden="true">›</i></button>
       <form id="sendForm" novalidate style="display:flex;flex-direction:column;gap:12px">
         <h2>Manda pro <em>telão</em></h2>
         <div class="abas" role="tablist">
@@ -699,7 +835,7 @@
         </div>
         <div>
           <label for="texto" id="rotTexto">Recado</label>
-          <textarea id="texto" maxlength="120" placeholder="Parabéns, Ju! 27 aninhos no Trela!"></textarea>
+          <textarea id="texto" maxlength="120" placeholder="Parabéns, Ju! 27 aninhos hoje!"></textarea>
           <div class="chars" id="chars">0/120</div>
         </div>
         <button type="button" class="cor-bt" id="corBt" aria-haspopup="dialog"><i></i><span><b id="corNome">Rosa neon</b><small>A cor do recado pinta o fundo do telão</small></span><em>Alterar cor</em></button>
@@ -709,7 +845,7 @@
       </form>
       <div class="instalar" id="instalar" hidden>
         <img src="icone-192.png" alt="" width="44" height="44">
-        <div><b>Coloca o Trela na tela inicial</b><span id="instalarTxt"></span></div>
+        <div><b>Coloca o Na Tela na tela inicial</b><span id="instalarTxt"></span></div>
         <button type="button" class="mini sim" id="instalarBtn" hidden>Instalar</button>
         <button type="button" class="fechar-i" id="instalarFechar" aria-label="Fechar">×</button>
       </div>
@@ -762,9 +898,9 @@
     </div>
   </div>
 
-  <!-- Quem tá no Trela: quem abriu o app nesta noite, um por vez, com "Tenho interesse" e drink direto -->
+  <!-- Quem tá no bar: quem abriu o app nesta noite, um por vez, com "Tenho interesse" e drink direto -->
   <div class="tela sub" id="tQuem" hidden>
-    <div class="appbar"><button class="ico voltar" type="button" data-voltar aria-label="Voltar">‹</button><h3>Quem tá no Trela</h3></div>
+    <div class="appbar"><button class="ico voltar" type="button" data-voltar aria-label="Voltar">‹</button><h3>Quem tá no bar</h3></div>
     <div class="rolagem" id="quemScroll"></div>
   </div>
 
@@ -777,7 +913,7 @@
 
   <!-- Agenda da semana -->
   <div class="tela sub" id="tAgenda" hidden>
-    <div class="appbar"><button class="ico voltar" type="button" data-voltar aria-label="Voltar">‹</button><h3>Agenda do Trela</h3></div>
+    <div class="appbar"><button class="ico voltar" type="button" data-voltar aria-label="Voltar">‹</button><h3>Agenda do bar</h3></div>
     <div class="rolagem" id="agendaScroll"></div>
   </div>
 
@@ -794,7 +930,7 @@
     <div class="appbar"><button class="ico voltar" type="button" data-voltar aria-label="Voltar">‹</button><h3>Galera</h3></div>
     <div style="padding:12px 16px 0"><div class="abas" role="tablist" id="abasGalera">
       <button type="button" role="tab" data-aba="amigos" aria-selected="true">Amigos<span class="n" id="nAmigos"></span></button>
-      <button type="button" role="tab" data-aba="agora" aria-selected="false">No Trela agora<span class="n" id="nAgora"></span></button>
+      <button type="button" role="tab" data-aba="agora" aria-selected="false">No bar agora<span class="n" id="nAgora"></span></button>
     </div></div>
     <div class="rolagem" id="galeraScroll"></div>
   </div>
@@ -831,14 +967,13 @@
       <div><b id="gvNome"></b><button type="button" class="gv-link" id="gvPerfil">Ver e editar perfil</button></div>
       <button class="ico" id="gvFechar" type="button" aria-label="Fechar menu">×</button>
     </div>
-    <label class="gv-aberto" id="gvAbertoBox"><span><b>Aberto pra conhecer gente</b><small>O selo aparece no teu perfil e no Quem tá no Trela até às 6h</small></span><input type="checkbox" class="sw" id="gvAberto" aria-label="Aberto pra conhecer gente"></label>
     <button type="button" class="gv-item" data-ir="eventos"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5.2 5.5.8-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.5-.8z"/></svg><span>Eventos da noite</span><em class="gv-n" id="gvEventos" hidden></em></button>
-    <button type="button" class="gv-item" data-ir="quem"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c2.6.2 4.6 1.8 5.1 4.8"/></svg><span>Quem tá no Trela</span></button>
+    <button type="button" class="gv-item" data-ir="quem"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c2.6.2 4.6 1.8 5.1 4.8"/></svg><span>Quem tá no bar</span></button>
     <button type="button" class="gv-item" data-ir="cardapio" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6M9 10.5h4"/></svg><span>Cardápio</span></button>
-    <button type="button" class="gv-item" data-ir="agenda" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda do Trela</span><em class="gv-n" id="gvAgendaN" hidden></em></button>
+    <button type="button" class="gv-item" data-ir="agenda" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda do bar</span><em class="gv-n" id="gvAgendaN" hidden></em></button>
     <a class="gv-item gv-jogo" id="gvJogo" href="encara.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="11" height="15" rx="2" transform="rotate(-10 8.5 13.5)"/><rect x="10" y="3" width="11" height="15" rx="2"/><path d="M15.5 8.2c-1-1.2-2.8-.3-2.3 1.1.4 1 2.3 2.4 2.3 2.4s1.9-1.4 2.3-2.4c.5-1.4-1.3-2.3-2.3-1.1z"/></svg><span>Encara ou Bebe</span><em class="gv-n" id="gvJogoN" hidden></em><em class="gv-tag">jogo</em></a>
     <button type="button" class="gv-item gv-sair" id="gvSair"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg><span>Sair da conta</span></button>
-    <p class="gv-rodape">Trela</p>
+    <p class="gv-rodape">Na Tela</p>
   </nav>
 
   <div class="veu" id="veu" hidden><div class="folha" id="folha"></div></div>
@@ -849,13 +984,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
-<script src="config.js?v=202611222327"></script>
-<script src="marca.js?v=202611222327"></script>
-<script src="comum.js?v=202611222327"></script>
+<script src="config.js?v=202612120030"></script>
+<script src="marca.js?v=202612120030"></script>
+<script src="comum.js?v=202612120030"></script>
 <script>
   const $ = s => document.querySelector(s);
+  const NOME_REACAO = { fogo: "Fogo", riso: "Risada", amor: "Amor" };
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-  const auth = appTrela.auth();
+  const auth = appNaTela.auth();
   const FS = firebase.firestore;
   const semEspaco = n => n.replace(/\s+/g, "");
 
@@ -887,6 +1023,16 @@
   // ---------- Perfis (cache) ----------
   const perfis = new Map();
   // ================= NOTIFICAÇÕES NO CELULAR (Firebase Cloud Messaging) =================
+  // Foto pro telão: o servidor (/api/moderar) checa a imagem e devolve { resultado: telao | fila | barrada | bloqueado, id }
+  async function moderarFoto(pedido) {
+    try {
+      const t = await auth.currentUser.getIdToken();
+      const r = await fetch("/api/moderar", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify(pedido) });
+      const j = await r.json().catch(() => ({}));
+      return Object.assign({ status: r.status }, r.ok ? j : { erro: j.erro || "erro" });
+    } catch (e) { return { status: 0, erro: "rede" }; }
+  }
+
   // Depois de gravar algo que interessa a outra pessoa, o app pede pro servidor (/api/avisar) mandar a notificação.
   // O servidor confere no banco quem fez o quê e escreve o texto; o app só diz "aconteceu tal coisa, olha lá".
   const BASE_APP = new URL("./", document.baseURI).pathname;
@@ -894,7 +1040,7 @@
   const instalado = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
   const pushConfigurado = () => !!(window.VAPID_KEY && firebase.messaging);
   const pushPossivel = () => pushConfigurado() && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
-  let pushToken = guardado.ler("trela-push-token", null);
+  let pushToken = guardado.ler("natela-push-token", null);
   const pushLigado = () => !!pushToken && "Notification" in window && Notification.permission === "granted";
   function avisarCelular(dados) {
     try {
@@ -906,7 +1052,7 @@
       })).catch(() => {});
     } catch (e) {}
   }
-  const mensagemPush = () => appTrela.messaging ? appTrela.messaging() : firebase.messaging();
+  const mensagemPush = () => appNaTela.messaging ? appNaTela.messaging() : firebase.messaging();
   const ESCOPO_APP = BASE_APP === "/" ? "/" : BASE_APP.replace(/\/$/, "");
   // espera o sw.js ficar ativo (no máximo 15 s, pra não ficar travado)
   function esperarAtivo(reg) {
@@ -925,7 +1071,7 @@
     if (!tok) throw new Error("sem token");
     if (tok !== pushToken && pushToken) db.doc("tokens/" + EU.uid + "/aparelhos/" + pushToken).delete().catch(() => {});
     await db.doc("tokens/" + EU.uid + "/aparelhos/" + tok).set({ criado: agoraServidor(), aparelho: navigator.userAgent.slice(0, 150) });
-    pushToken = tok; guardado.salvar("trela-push-token", tok);
+    pushToken = tok; guardado.salvar("natela-push-token", tok);
   }
   async function ativarPush() {
     if (ehIOS) return false;   // iPhone: fica só no sino
@@ -933,8 +1079,18 @@
     if (notifBloqueada()) { comoLiberar(); return false; }
     const perm = await Notification.requestPermission();
     if (perm !== "granted") { desenharPush(); if (perm === "denied") comoLiberar(); else erroToast("Notificações não ativadas."); return false; }
-    try { await pegarToken(); toast(EU.uid, "Pronto! Tu vai ser avisado no celular mesmo com o Trela fechado."); return true; }
-    catch (e) { console.warn("[Trela] push", e); erroToast(e && e.code === "permission-denied" ? "Não deu pra salvar: as regras do banco precisam ser publicadas." : "Não deu pra ativar agora. Tenta de novo. (" + String((e && (e.code || e.message)) || "erro").slice(0, 60) + ")"); return false; }
+    try { await pegarToken(); toast(EU.uid, "Pronto! Tu vai ser avisado no celular mesmo com o Na Tela fechado."); return true; }
+    catch (e) { console.warn("[Na Tela] push", e); erroToast(e && e.code === "permission-denied" ? "Não deu pra salvar: as regras do banco precisam ser publicadas." : "Não deu pra ativar agora. Tenta de novo. (" + String((e && (e.code || e.message)) || "erro").slice(0, 60) + ")"); return false; }
+  }
+  // Sair da conta: tira este celular das notificações dela (senão os avisos da conta
+  // continuam chegando aqui mesmo depois de sair, e quem entrar depois no mesmo celular vê)
+  async function esquecerAparelho(uid) {
+    const tok = pushToken; pushToken = null; guardado.salvar("natela-push-token", null);
+    if (tok && uid) await db.doc("tokens/" + uid + "/aparelhos/" + tok).delete().catch(() => {});
+  }
+  async function sairDaConta() {
+    await esquecerAparelho(EU && EU.uid);
+    auth.signOut();
   }
   // Faixa embaixo do logo: some quando a notificação está ligada
   const notifBloqueada = () => "Notification" in window && Notification.permission === "denied";
@@ -949,7 +1105,7 @@
   function comoLiberar() {
     const passos = el("ol", "passos-ios");
     (instalado()
-      ? ["Segura o dedo no ícone do Trela na tela do celular.", "Toca em <b>Informações do app</b> (ou no ⓘ).", "Vai em <b>Notificações</b> e liga.", "Volta pro Trela: a faixa some quando estiver ligado."]
+      ? ["Segura o dedo no ícone do Na Tela na tela do celular.", "Toca em <b>Informações do app</b> (ou no ⓘ).", "Vai em <b>Notificações</b> e liga.", "Volta pro Na Tela: a faixa some quando estiver ligado."]
       : ["Toca no <b>cadeado</b> (ou nos três pontinhos) ao lado do endereço do site.", "Vai em <b>Permissões</b> ou <b>Configurações do site</b>.", "Em <b>Notificações</b>, escolhe <b>Permitir</b>.", "Recarrega a página e toca de novo em <b>Ativar notificações</b>."]
     ).forEach(t => { const li = el("li"); li.innerHTML = t; passos.append(li); });
     folha([el("h4", "", "As notificações estão bloqueadas"), el("p", "", "Alguém tocou em \"Bloquear\" quando o celular perguntou, e agora o site não pode perguntar de novo. Dá pra liberar assim:"), passos, bt("Entendi", "sim", fecharFolha)]);
@@ -970,7 +1126,7 @@
   });
   function janelaPush(depois, tentativa) {
     const seguir = () => { if (depois) depois(); };
-    if (!EU || ehIOS || !pushConfigurado() || pushLigado()) return seguir();   // iPhone: sem notificação no celular, só o sino
+    if (!EU || ehIOS || !pushConfigurado() || pushLigado() || ("Notification" in window && Notification.permission === "granted")) return seguir();   // iPhone: sem notificação no celular, só o sino
     // outra janela aberta (convite de drink, match...): espera ela fechar e aparece depois
     if (!$("#veu").hidden) { if ((tentativa || 0) < 40) setTimeout(() => janelaPush(depois, (tentativa || 0) + 1), 3000); return; }
     if (pushDispensadoAgora) return seguir();
@@ -980,7 +1136,7 @@
     const lista = el("ul", "push-lista");
     ["Tua vez no karaokê", "Convite de drink, e a resposta do teu", "Quem tem interesse em ti, e quando dá match", "Mensagens e pedidos de amizade", "Curtidas e quando te marcam", "Convite pro Encara ou Bebe"].forEach(t => lista.append(el("li", "", t)));
     const nao = () => { fecharFolha(); seguir(); };
-    const itens = [ic, el("h4", "", "Fica sabendo na hora, mesmo com o Trela fechado"), el("p", "", "Com as notificações ligadas, o celular te avisa de:"), lista,
+    const itens = [ic, el("h4", "", "Fica sabendo na hora, mesmo com o Na Tela fechado"), el("p", "", "Com as notificações ligadas, o celular te avisa de:"), lista,
       el("p", "push-nota", "E de vez em quando uma dica do que dá pra fazer no app. Dá pra desligar quando quiser nas configurações do celular.")];
     if (bloq) itens.push(el("p", "push-ios", "As notificações estão bloqueadas neste celular. Toca em \"Ativar notificações\" que a gente mostra como liberar."));
     itens.push(bt("Ativar notificações", "sim", async () => { if (bloq) { comoLiberar(); return; } fecharFolha(); await ativarPush(); desenharPush(); seguir(); }));
@@ -992,7 +1148,21 @@
   // Vibra só se a pessoa já tocou na tela (antes disso o navegador bloqueia e reclama)
   function vibrar(padrao) { try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(padrao); } catch (e) {} }
   // "Aberto pra conhecer gente": vale só na noite em que foi ligado (zera às 6h)
-  const abertoAgora = p => !!p && ms(p.aberto) >= inicioDaNoite().getTime();
+  // Sinaleira da noite: verde (chega junto), amarelo (depende), vermelho (só curtindo). Vale até as 6h.
+  // "aberto" antigo (sem sinal) conta como verde, pra quem ligou pelo app oficial.
+  const SINAIS = {
+    verde: { cor: "#3ddc97", nome: "Sinal verde", curto: "Chega junto", txt: "Tô na pista, pode chegar junto" },
+    amarelo: { cor: "#ffc94d", nome: "Sinal amarelo", curto: "Depende do papo", txt: "Depende do papo… e do drink" },
+    vermelho: { cor: "#ff4d5e", nome: "Sinal vermelho", curto: "Só curtindo", txt: "Comprometido ou só vim beber com a galera" }
+  };
+  function sinalDe(p) {
+    if (!p) return null; const noite = inicioDaNoite().getTime();
+    if (p.sinal && SINAIS[p.sinal] && ms(p.sinalEm) >= noite) return p.sinal;
+    if (!p.sinal && ms(p.aberto) >= noite) return "verde";
+    return null;
+  }
+  const abertoAgora = p => sinalDe(p) === "verde";
+  function tagSinal(p, curto) { const k = sinalDe(p); if (!k) return null; const t = el("span", "tag-sinal s-" + k, curto ? SINAIS[k].curto : SINAIS[k].nome + " · " + SINAIS[k].curto); return t; }
   function perfil(uid) {
     if (EU && uid === EU.uid) return { id: uid, ...EU, ultimoAcesso: FS.Timestamp.now() };
     if (!perfis.has(uid)) {
@@ -1017,7 +1187,7 @@
   }
   function avatar(uid, cls) {
     const p = perfil(uid);
-    const a = el("span", "av" + (cls ? " " + cls : "") + (uid !== EU?.uid && online(p) ? " on" : "") + (abertoAgora(p) ? " aberto" : ""), (p.nome || "?")[0].toUpperCase());
+    const a = el("span", "av" + (cls ? " " + cls : "") + (uid !== EU?.uid && online(p) ? " on" : "") + (sinalDe(p) ? " s-" + sinalDe(p) : ""), (p.nome || "?")[0].toUpperCase());
     a.style.setProperty("--c", p.cor || corDe(uid)); a.setAttribute("aria-hidden", "true");
     const f = fotoPerfil(uid, p.fotoV);
     if (f) { a.textContent = ""; a.style.backgroundImage = "url(" + f + ")"; a.classList.add("com-foto"); }
@@ -1112,8 +1282,8 @@
     if (pilha[pilha.length - 1] === id) return;
     pilha.push(id);
     try {
-      if (pilha.length === 1) history.replaceState({ trela: 1, n: 1 }, "");
-      else history.pushState({ trela: 1, n: pilha.length }, "");
+      if (pilha.length === 1) history.replaceState({ natela: 1, n: 1 }, "");
+      else history.pushState({ natela: 1, n: pilha.length }, "");
     } catch (e) {}
   }
   function telaAtual() { return pilha[pilha.length - 1]; }
@@ -1129,23 +1299,23 @@
   function voltar() {
     if (pilha.length <= 1) return;
     const estado = history.state;
-    if (estado && estado.trela && estado.n === pilha.length) history.back();
+    if (estado && estado.natela && estado.n === pilha.length) history.back();
     else voltarTela();
   }
   window.addEventListener("popstate", e => {
     if (!$("#vf").hidden) { fecharFotos(true); return; }   // voltar do celular fecha a foto grande
-    if (menuAberto()) { fecharMenu(); try { history.pushState({ trela: 1, n: pilha.length }, ""); } catch (err) {} return; }
+    if (menuAberto()) { fecharMenu(); try { history.pushState({ natela: 1, n: pilha.length }, ""); } catch (err) {} return; }
     // Com uma janelinha aberta (perfil, menu, confirmação), o voltar só fecha ela
     if (!$("#veu").hidden && !folhaObrigatoria) {
       fecharFolha();
-      try { history.pushState({ trela: 1, n: pilha.length }, ""); } catch (err) {}
+      try { history.pushState({ natela: 1, n: pilha.length }, ""); } catch (err) {}
       return;
     }
     if (!$("#veu").hidden && folhaObrigatoria) {
-      try { history.pushState({ trela: 1, n: pilha.length }, ""); } catch (err) {}
+      try { history.pushState({ natela: 1, n: pilha.length }, ""); } catch (err) {}
       return;
     }
-    const n = e.state && e.state.trela ? e.state.n : 1;
+    const n = e.state && e.state.natela ? e.state.n : 1;
     while (pilha.length > Math.max(1, n)) voltarTela();
   });
   document.querySelectorAll("[data-voltar]").forEach(b => b.onclick = voltar);
@@ -1157,20 +1327,20 @@
   function bt(txt, cls, f) { const b = el("button", "bt" + (cls ? " " + cls : ""), txt); b.type = "button"; b.onclick = f; return b; }
   let toastT;
   function toast(uid, texto, aoTocar) {
-    const t = $("#toast"); t.replaceChildren(avatar(uid, "p"), el("span", "", texto)); t.hidden = false;
+    const t = $("#toast"); t.style.borderColor = ""; t.replaceChildren(avatar(uid, "p"), el("span", "", texto)); t.hidden = false;
     t.onclick = () => { t.hidden = true; aoTocar && aoTocar(); };
     clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3500);
   }
   // Aviso do sistema (reserva, agenda): ícone do sino + título
   function toastSistema(a, aoTocar) {
-    const t = $("#toast"), ic = el("span", "av p"); ic.style.setProperty("--c", "var(--neon)"); ic.style.color = "#140c1b";
+    const t = $("#toast"), ic = el("span", "av p"); t.style.borderColor = ""; ic.style.setProperty("--c", "var(--neon)"); ic.style.color = "#140c1b";
     ic.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC_SINO[a.sub] || IC_SINO.geral) + "</svg>";
     t.replaceChildren(ic, el("span", "", a.titulo + (a.texto ? (/[.!?]$/.test(a.titulo) ? " " : ". ") + a.texto : ""))); t.hidden = false;
     t.onclick = () => { t.hidden = true; aoTocar && aoTocar(); };
     clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 7000);
   }
   function toastEvento(e) {
-    const t = $("#toast"), ic = el("span", "av p"); ic.innerHTML = e.m.ic.replace('width="22" height="22"', 'width="16" height="16"'); ic.style.setProperty("--c", e.m.cor); ic.style.color = "#140c1b";
+    const t = $("#toast"), ic = el("span", "av p"); t.style.borderColor = ""; ic.innerHTML = e.m.ic.replace('width="22" height="22"', 'width="16" height="16"'); ic.style.setProperty("--c", e.m.cor); ic.style.color = "#140c1b";
     t.replaceChildren(ic, el("span", "", "Começou: " + e.m.rotulo + " · " + e.m.titulo(e.c))); t.hidden = false;
     t.onclick = () => { t.hidden = true; abrirEvento(e.k); };
     clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 5000);
@@ -1290,7 +1460,7 @@
       const ref = db.doc("usuarios/" + u.uid);
       const [susp, s] = await Promise.all([db.doc("suspensos/" + u.uid).get(), ref.get()]);
       if (susp.exists) {
-        folha([el("h4", "", "Conta suspensa"), el("p", "", "A equipe do Trela suspendeu tua conta. Fala com alguém no balcão."), bt("Ok", "sim", () => { fecharFolha(); auth.signOut(); })], true);
+        folha([el("h4", "", "Conta suspensa"), el("p", "", "A equipe do bar suspendeu tua conta. Fala com alguém no balcão."), bt("Ok", "sim", () => { fecharFolha(); auth.signOut(); })], true);
         return;
       }
       let nome, cor = corDe(u.uid);
@@ -1299,7 +1469,7 @@
         if (!nome || motivoSuspeito(nome)) nome = await pedirNome(nome);
         await ref.set({ nome, cor, criado: agoraServidor(), ultimoAcesso: agoraServidor() });
       } else { nome = s.data().nome; cor = s.data().cor || cor; }
-      EU = { uid: u.uid, nome, cor, fotoV: s.exists ? s.data().fotoV || null : null, aberto: s.exists ? s.data().aberto || null : null };
+      EU = { uid: u.uid, nome, cor, fotoV: s.exists ? s.data().fotoV || null : null, aberto: s.exists ? s.data().aberto || null : null, sinal: s.exists ? s.data().sinal || null : null, sinalEm: s.exists ? s.data().sinalEm || null : null };
       iniciarApp();
     } catch (e) {
       folha([el("h4", "", "Não deu pra carregar"), el("p", "", "Confere a internet e tenta de novo."), bt("Tentar de novo", "sim", () => location.reload())], true);
@@ -1328,7 +1498,7 @@
   window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); pedidoInstalar = e; mostrarInstalar(); });
   function mostrarInstalar() {
     const jaInstalado = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-    if (jaInstalado || guardado.ler("trela-instalar-fechado", false) || !EU) return;
+    if (jaInstalado || guardado.ler("natela-instalar-fechado", false) || !EU) return;
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
     $("#instalarTxt").textContent = pedidoInstalar ? "Abre que nem app, direto do ícone."
       : ios ? (/CriOS/.test(navigator.userAgent) ? "No Chrome: toca em Compartilhar (□↑), do lado do endereço, e depois em “Adicionar à Tela de Início”." : "No Safari: toca em Compartilhar (□↑) e depois em “Adicionar à Tela de Início”.")
@@ -1343,7 +1513,7 @@
     pedidoInstalar = null;
     if (r && r.outcome === "accepted") $("#instalar").hidden = true; else $("#instalarBtn").hidden = true;
   };
-  $("#instalarFechar").onclick = () => { $("#instalar").hidden = true; guardado.salvar("trela-instalar-fechado", true); };
+  $("#instalarFechar").onclick = () => { $("#instalar").hidden = true; guardado.salvar("natela-instalar-fechado", true); };
 
   function iniciarApp() {
     setTimeout(mostrarInstalar, 1500);
@@ -1398,7 +1568,7 @@
       // aviso da equipe, resposta da reserva e lembrete da agenda: mostra na hora pra quem está com o app aberto
       if (!primeiroAviso) snap.docChanges().filter(c => c.type === "added" && !c.doc.data().lida && c.doc.data().tipo === "sistema" && ["geral", "reserva", "agenda"].includes(c.doc.data().sub)).forEach(c => { const a = c.doc.data();
         vibrar([80, 40, 80]);
-        if (a.sub === "geral") folha([el("h4", "", "Aviso do Trela"), el("p", "aviso-geral", a.texto), bt("Entendi", "sim", () => { c.doc.ref.update({ lida: true }).catch(() => {}); fecharFolha(); })]);
+        if (a.sub === "geral") folha([el("h4", "", "Aviso do bar"), el("p", "aviso-geral", a.texto), bt("Entendi", "sim", () => { c.doc.ref.update({ lida: true }).catch(() => {}); fecharFolha(); })]);
         else toastSistema(a, () => { c.doc.ref.update({ lida: true }).catch(() => {}); abrirAvisoSistema(a); }); });
       if (!primeiroAviso) snap.docChanges().filter(c => c.type === "added" && !c.doc.data().lida && c.doc.data().tipo !== "sistema").forEach(c => { const a = c.doc.data();
         if (a.tipo === "curtida") return toast(a.de, a.deNome + " curtiu tua foto", () => { c.doc.ref.update({ lida: true }); abrirPerfil(a.de); });
@@ -1420,7 +1590,7 @@
       // fotos do concurso/desafio só quando um dos dois está ligado
       const precisa = !!((S.acoes.concurso && S.acoes.concurso.ativo) || (S.acoes.desafio && S.acoes.desafio.ativo));
       if (precisa && !pararPostsAcao) pararPostsAcao = ouvirNoite(desde => db.collection("telao").where("criado", ">=", desde).orderBy("criado", "desc").limit(300).onSnapshot(q => {
-        S.postsAcao = q.docs.map(x => ({ id: x.id, ...x.data() })).filter(r => r.acao && r.fotoId); redesenhar();   // + exemplos (só no teste)
+        S.postsAcao = q.docs.map(x => ({ id: x.id, ...x.data() })).filter(r => r.acao && r.fotoId); redesenhar();
       }, () => {}));
       if (!precisa && pararPostsAcao) { pararPostsAcao(); pararPostsAcao = null; S.postsAcao = []; }
       // cartelas do bingo da noite, só com o bingo ligado
@@ -1455,7 +1625,7 @@
         vibrar([200, 100, 200])
       }
       minhaVezAntes = minha; S.karaokeErro = ""; redesenhar();
-    }, e => { console.warn("[Trela] fila do karaokê", e && e.code); S.karaokeErro = e && e.code === "permission-denied" ? "regras" : "rede"; redesenhar(); })));
+    }, e => { console.warn("[Na Tela] fila do karaokê", e && e.code); S.karaokeErro = e && e.code === "permission-denied" ? "regras" : "rede"; redesenhar(); })));
 
     // Cardápio ligado/desligado pela equipe em /cardapio: desligado, some do menu e o drink não aparece
     parar.push(db.doc("config/cardapio").onSnapshot(s => {
@@ -1483,7 +1653,7 @@
     const chamarDicas = () => auth.currentUser && auth.currentUser.getIdToken().then(t => fetch("/api/dicas", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ base: BASE_APP }) })).catch(() => {});
     const tDicas = setInterval(chamarDicas, 10 * 60 * 1000); setTimeout(chamarDicas, 90 * 1000); parar.push(() => clearInterval(tDicas));
     // Notificações no celular: cartão de convite e token sempre em dia
-    setTimeout(() => { desenharPush(); if (pushLigado() && pushPossivel()) pegarToken().catch(() => {}); }, 1500);
+    setTimeout(() => { if (!ehIOS && pushPossivel() && Notification.permission === "granted") pegarToken().then(desenharPush).catch(() => {}); desenharPush(); }, 1500);
 
     // Tenho interesse: os meus interesses e os matches
     parar.push(db.collection("interesses").where("de", "==", uid).onSnapshot(q => {
@@ -1491,14 +1661,14 @@
       q.docs.forEach(d => { const x = d.data(); if (ms(x.criado) >= noite || !x.criado) S.interesses.add(x.para); else d.ref.delete().catch(() => {}); });   // de noites passadas: some
       redesenhar();
     }, () => {}));
-    const matchesVistos = new Set(guardado.ler("trela-matches-vistos", []));
+    const matchesVistos = new Set(guardado.ler("natela-matches-vistos", []));
     parar.push(db.collection("matches").where("membros", "array-contains", uid).onSnapshot(q => {
       const noite = inicioDaNoite().getTime();
       S.matches = new Set(q.docs.filter(d => ms(d.data().criado) >= noite || !d.data().criado).map(d => d.data().membros.find(x => x !== uid)));
       q.docs.forEach(d => {
         const m = d.data(), chave = d.id + ":" + ms(m.criado);
         if (!m.criado || ms(m.criado) < noite || matchesVistos.has(chave)) return;
-        matchesVistos.add(chave); guardado.salvar("trela-matches-vistos", [...matchesVistos].slice(-60));
+        matchesVistos.add(chave); guardado.salvar("natela-matches-vistos", [...matchesVistos].slice(-60));
         mostrarMatch(m.membros.find(x => x !== uid));
       });
       redesenhar();
@@ -1536,7 +1706,7 @@
       renderBadge();
     }, () => {}));
 
-    // Quem está no Trela agora (refaz a consulta a cada 15 min)
+    // Quem está no bar agora (refaz a consulta a cada 15 min)
     let pararNoBar = null;
     const ouvirNoBar = () => {
       if (pararNoBar) pararNoBar();
@@ -1567,10 +1737,10 @@
   // Ao entrar sem foto: janela pedindo a foto ("Ignorar por enquanto" esconde até a noite seguinte)
   function pedirFotoPerfil() {
     if (!EU || EU.fotoV || !$("#veu").hidden) return;
-    if (guardado.ler("trela-foto-ignorada", "") === chaveNoite()) return;
+    if (guardado.ler("natela-foto-ignorada", "") === chaveNoite()) return;
     const arq = el("input"); arq.type = "file"; arq.accept = "image/*"; arq.hidden = true;
     const arqCam = el("input"); arqCam.type = "file"; arqCam.accept = "image/*"; arqCam.setAttribute("capture", "user"); arqCam.hidden = true;
-    const aviso = el("p", "", "Assim a galera te reconhece no Trela: no Quem tá no Trela, quando tu marca interesse e no convite de drink.");
+    const aviso = el("p", "", "Assim a galera te reconhece no bar: no Quem tá no bar, quando tu marca interesse e no convite de drink.");
     const usar = async f => {
       if (!f) return;
       aviso.textContent = "Enviando a foto…"; aviso.style.color = "";
@@ -1585,7 +1755,7 @@
     folha([foto, arq, arqCam, el("h4", "", "Insere tua foto de perfil"), aviso,
       bt("Inserir foto", "sim", () => arq.click()),
       bt("Tirar selfie", "", async () => { const f = await abrirCamera(true, arqCam); if (f) usar(f); }),
-      Object.assign(bt("Ignorar por enquanto", "", () => { guardado.salvar("trela-foto-ignorada", chaveNoite()); fecharFolha(); }), { style: "border:0;color:var(--muted);text-decoration:underline;padding:6px" })], true);
+      Object.assign(bt("Ignorar por enquanto", "", () => { guardado.salvar("natela-foto-ignorada", chaveNoite()); fecharFolha(); }), { style: "border:0;color:var(--muted);text-decoration:underline;padding:6px" })], true);
   }
   function editarMeuPerfil() {
     const inp = el("input"); inp.maxLength = 20; inp.value = EU.nome; inp.setAttribute("aria-label", "Teu nome");
@@ -1626,7 +1796,7 @@
         EU.nome = n; marcarPresenca(); fecharFolha(); redesenhar();
       }),
       ...extras,
-      bt("Sair", "perigo", () => { fecharFolha(); auth.signOut(); }),
+      bt("Sair", "perigo", () => { fecharFolha(); sairDaConta(); }),
       Object.assign(bt("Excluir minha conta", "", confirmarExclusao), { style: "border:0;color:var(--muted);text-decoration:underline;padding:6px" })]);
   }
 
@@ -1672,13 +1842,20 @@
       apagarTudo(db.collection("bloqueios").where("de", "==", uid)),
       apagarTudo(db.collection("avisos").doc(uid).collection("itens")),
       apagarTudo(db.collection("telao").where("autor", "==", uid)),
+      apagarTudo(db.collection("interesses").where("de", "==", uid)),
+      apagarTudo(db.collection("matches").where("membros", "array-contains", uid)),
+      apagarTudo(db.collection("curtidas").where("de", "==", uid)),
+      apagarTudo(db.collection("karaoke").where("autor", "==", uid)),
+      apagarTudo(db.collection("bingos").where("de", "==", uid)),
+      apagarTudo(db.collection("tokens").doc(uid).collection("aparelhos")),
       db.doc("avatares/" + uid).delete().catch(() => {})
     ]);
+    pushToken = null; guardado.salvar("natela-push-token", null);
     await db.doc("usuarios/" + uid).delete().catch(() => {});
     await u.delete();
-    guardado.salvar("trela-reagi", {});
+    guardado.salvar("natela-reagi", {});
     fecharFolha();
-    erroLogin("Tua conta foi excluída. Valeu por ter usado o Trela!", true);
+    erroLogin("Tua conta foi excluída. Valeu por ter usado o Na Tela!", true);
   }
 
   // ================= ENVIAR RECADO / FOTO =================
@@ -1689,19 +1866,36 @@
     $("#campoFoto").hidden = tipo !== "foto";
     $("#rotTexto").textContent = tipo === "foto" ? "Legenda (opcional)" : "Recado";
     $("#texto").maxLength = tipo === "foto" ? 80 : 120;
-    $("#texto").placeholder = tipo === "foto" ? "A mesa mais animada do Trela" : "Parabéns, Ju! 27 aninhos no Trela!";
-    $("#regras").textContent = tipo === "foto" ? "A foto vai direto pro telão. A equipe pode tirar a qualquer momento." : "Xingamento, link ou telefone passam pela equipe antes.";
+    $("#texto").placeholder = tipo === "foto" ? "A mesa mais animada do bar" : "Parabéns, Ju! 27 aninhos hoje!";
+    $("#regras").textContent = tipo === "foto" ? "A foto passa por um filtro automático e entra em segundos. Nudez não aparece e pausa as tuas fotos na noite." : "Xingamento, link ou telefone passam pela equipe antes.";
     contar();
   });
   // Cor do recado: um botão só ("Alterar cor") abre a lista; a última escolhida fica guardada no celular
-  function desenharCor() { $("#corBt").style.setProperty("--c", CORES[cor]); $("#corNome").textContent = CORES_NOME[cor]; }
-  cor = CORES[guardado.ler("trela-cor", "")] ? guardado.ler("trela-cor", "") : "neon"; desenharCor();
+  function desenharCor() {
+    $("#corBt").style.setProperty("--c", CORES[cor]); $("#corNome").textContent = CORES_NOME[cor];
+    // a cor pinta a prévia do telão, o título e o botão de mandar
+    $("#sendForm").style.setProperty("--c", CORES[cor]);
+    const linha = $("#coresLinha");
+    if (linha) { linha.querySelector("b").textContent = CORES_NOME[cor]; linha.querySelectorAll("button").forEach(b => b.setAttribute("aria-checked", String(b.dataset.cor === cor))); }
+  }
+  // Cores em bolinhas direto no formulário (um toque troca); o botão antigo fica escondido
+  (function () {
+    const linha = el("div", "cores-linha"); linha.id = "coresLinha"; linha.setAttribute("role", "radiogroup"); linha.setAttribute("aria-label", "Cor do recado no telão");
+    const rot = el("span", "", "Cor no telão · "); rot.append(el("b", "", "")); linha.append(rot);
+    Object.keys(CORES).forEach(k => {
+      const b = el("button"); b.type = "button"; b.dataset.cor = k; b.setAttribute("role", "radio"); b.setAttribute("aria-label", CORES_NOME[k]); b.style.setProperty("--k", CORES[k]);
+      b.onclick = () => { cor = k; guardado.salvar("natela-cor", k); desenharCor(); };
+      linha.append(b);
+    });
+    $("#corBt").hidden = true; $("#corBt").after(linha);
+  })();
+  cor = CORES[guardado.ler("natela-cor", "")] ? guardado.ler("natela-cor", "") : "neon"; desenharCor();
   $("#corBt").onclick = () => {
     const grade = el("div", "cor-grade");
     Object.keys(CORES).forEach(k => {
       const b = el("button", "cor-op"); b.type = "button"; b.style.setProperty("--c", CORES[k]); b.setAttribute("aria-pressed", String(k === cor));
       b.append(el("i"), el("span", "", CORES_NOME[k]));
-      b.onclick = () => { cor = k; guardado.salvar("trela-cor", k); desenharCor(); fecharFolha(); };
+      b.onclick = () => { cor = k; guardado.salvar("natela-cor", k); desenharCor(); fecharFolha(); };
       grade.append(b);
     });
     folha([el("h4", "", "Cor do recado"), el("p", "", "O texto sai nessa cor e o fundo do telão muda junto enquanto o teu recado estiver lá."), grade]);
@@ -1725,15 +1919,23 @@
     const texto = $("#texto").value.trim();
     if (tipo === "recado" && texto.length < 2) return status("Escreve o recado antes de mandar.", "erro");
     if (tipo === "foto" && !foto) return status("Escolhe uma foto antes de mandar.", "erro");
-    if (Date.now() - ultimoEnvio < 30000) return status("Calma! Espera uns segundinhos pra mandar outro.", "erro");
-    $("#enviar").disabled = true;
+    const falta = Math.ceil((30000 - (Date.now() - ultimoEnvio)) / 1000);
+    if (falta > 0) return status("Calma! Dá pra mandar outro em " + falta + " s.", "erro");
+    $("#enviar").disabled = true; $("#enviar").textContent = tipo === "foto" ? "Mandando a foto…" : "Mandando…";
     try {
       const base = { tipo, autor: EU.uid, nome: EU.nome, texto, cor, criado: agoraServidor() };
-      // Foto vai direto pro telão; só a legenda passa pelo filtro
+      // Recado: só o texto passa pelo filtro. Foto: o servidor checa a imagem (nudez/violência) antes do telão.
       const motivo = motivoSuspeito(texto);
       if (tipo === "foto") base.fotoId = (await db.collection("fotos").add({ data: foto, criado: agoraServidor() })).id;
       let telaoId = null, filaId = null;
-      if (!motivo) {
+      if (tipo === "foto" && !motivo) {
+        const r = await moderarFoto({ fotoId: base.fotoId, texto, cor });
+        if (r.resultado === "telao") telaoId = r.id;
+        else if (r.resultado === "fila") filaId = r.id;
+        else if (r.resultado === "barrada" || r.resultado === "bloqueado") { fotoRecusada(); ultimoEnvio = Date.now(); limparFoto(); return; }
+        else if (r.status === 429) return status("Calma! Espera uns segundos pra mandar outra.", "erro");
+        else filaId = (await db.collection("fila").add({ ...base, motivo: "Filtro automático fora do ar" })).id;   // sem resposta: a equipe decide
+      } else if (!motivo) {
         try { telaoId = (await db.collection("telao").add({ ...base, reacoes: REACOES_ZERO })).id; }
         catch (err) { filaId = (await db.collection("fila").add({ ...base, motivo: "Barrado pelo servidor" })).id; }
       } else {
@@ -1742,12 +1944,18 @@
       }
       ultimoEnvio = Date.now();
       $("#texto").value = ""; contar();
-      if (tipo === "foto") { foto = null; $("#foto").value = ""; $("#fotoCam").value = ""; $("#fotoPrev").hidden = true; $("#fotoTxt").hidden = false; $("#fotoTxt").textContent = "Toca aqui ou usa os botões abaixo"; }
-      telaoId ? acompanhar(telaoId) : aguardarAprovacao(filaId, tipo);
+      if (tipo === "foto") limparFoto();
+      telaoId ? acompanhar(telaoId, tipo) : aguardarAprovacao(filaId, tipo);
     } catch (err) {
       status("Não deu pra enviar. Confere a internet e tenta de novo.", "erro");
-    } finally { $("#enviar").disabled = false; }
+    } finally { $("#enviar").disabled = false; $("#enviar").textContent = "Mandar pro telão"; }
   });
+
+  function limparFoto() { foto = null; $("#foto").value = ""; $("#fotoCam").value = ""; $("#fotoPrev").hidden = true; $("#fotoTxt").hidden = false; $("#fotoTxt").textContent = "Toca aqui ou usa os botões abaixo"; }
+  function fotoRecusada() {
+    pararRastreio();
+    status("<strong style=\"display:block;margin-bottom:4px\">Essa foto não vai pro telão.</strong>O filtro automático segurou a foto e, por hoje, o envio de fotos da tua conta está pausado. Recado continua liberado. Se foi engano, fala com a equipe no balcão.", "erro");
+  }
 
   // Retorno: posição na fila e tempo
   let pararAcomp = null, relogio = null;
@@ -1755,20 +1963,21 @@
   function aguardarAprovacao(filaId, t) {
     pararRastreio();
     status(`<b>Recebido!</b>${t === "foto" ? "A foto" : "O recado"} passa pela equipe antes. Se for aprovado, aparece aqui quando estiver chegando a vez.`);
-    pararAcomp = db.collection("telao").where("deFila", "==", filaId).limit(1).onSnapshot(s => { if (!s.empty) acompanhar(s.docs[0].id); }, () => {});
+    pararAcomp = db.collection("telao").where("deFila", "==", filaId).limit(1).onSnapshot(s => { if (!s.empty) acompanhar(s.docs[0].id, t); }, () => {});
   }
-  function acompanhar(telaoId) {
+  function acompanhar(telaoId, t) {
     pararRastreio();
+    const foto = t === "foto";
     let estado = null, jaApareceu = false;
     status("<b>Foi!</b>Entrando na fila do telão…");
     const desenhar = () => {
       if (!estado) return;
       if (estado.atual === telaoId) { jaApareceu = true; return status("<b>Tá no telão agora!</b>Olha pra TV!", "agora"); }
-      if (jaApareceu) { pararRastreio(); return status("<b>Já passou!</b>Ele volta de vez em quando durante a noite. Manda outro?"); }
+      if (jaApareceu) { pararRastreio(); return status(foto ? "<b>Já passou!</b>Ela volta de vez em quando durante a noite. Manda outra?" : "<b>Já passou!</b>Ele volta de vez em quando durante a noite. Manda outro?"); }
       const i = (estado.proximos || []).indexOf(telaoId);
       if (i < 0) return status("<b>Foi!</b>Entrando na fila do telão…");
       const resta = Math.max(0, estado.dur - (Date.now() - (ms(estado.inicio) || Date.now())) / 1000) + i * estado.dur;
-      status(`<b>${resta < 5 ? "É o próximo!" : "Aparece em ~" + Math.ceil(resta / 5) * 5 + " s"}</b>Teu recado é o ${i + 1}º da fila`);
+      status(`<b>${resta < 5 ? "É o próximo!" : "Aparece em ~" + Math.ceil(resta / 5) * 5 + " s"}</b>${foto ? "Tua foto é a " + (i + 1) + "ª" : "Teu recado é o " + (i + 1) + "º"} da fila`);
     };
     pararAcomp = db.doc("estado/telao").onSnapshot(s => { estado = s.exists ? s.data() : null; desenhar(); }, () => {});
     relogio = setInterval(desenhar, 1000);
@@ -1795,16 +2004,16 @@
     });
     folha([el("h4", "", "Apagar esse post?"), el("p", "", r.tipo === "foto" ? "A foto sai do telão, do Rolou hoje e do teu perfil. Não dá pra desfazer." : "O recado sai do telão, do Rolou hoje e do teu perfil. Não dá pra desfazer."), sim, bt("Cancelar", "", fecharFolha)]);
   }
-  const reagi = guardado.ler("trela-reagi", {});
+  const reagi = guardado.ler("natela-reagi", {});
   function postCard(r) {
     const card = el("article", "item" + (r.tipo === "bar" ? " bar" : "") + (r.casa ? " casa" : ""));
     card.style.setProperty("--c", CORES[r.cor] || "var(--neon)");
-    if (r.tipo === "bar") card.append(el("span", "selo", "Recado do Trela"));
+    if (r.tipo === "bar") card.append(el("span", "selo", "Recado do bar"));
     else if (r.casa) {
       // Foto da casa: a equipe tirou e mandou pro telão
       const t = el("div", "casa-topo"), ic = el("span", "ic");
       ic.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>';
-      const tx = el("div"); tx.append(el("b", "", "Foto do Trela"), el("small", "", "Clique da equipe · " + horaDe(r.criado)));
+      const tx = el("div"); tx.append(el("b", "", "Foto da casa"), el("small", "", "Clique da equipe · " + horaDe(r.criado)));
       t.append(ic, tx); card.append(t);
     }
     else {
@@ -1816,7 +2025,7 @@
       card.append(q);
     }
     if (r.acao && EVENTOS[r.acao]) { const tag = el("span", "selo-acao", EVENTOS[r.acao].rotulo); tag.style.setProperty("--c", EVENTOS[r.acao].cor); card.append(tag); }
-    if (r.fotoId) card.append(imgFoto(r.fotoId, r.casa ? "Foto do Trela" : "Foto de " + r.nome));
+    if (r.fotoId) card.append(imgFoto(r.fotoId, r.casa ? "Foto da casa" : "Foto de " + r.nome));
     if (r.texto) card.append(el("p", "msg", r.texto));
     if (r.casa) {
       const pediu = !!pedidosFoto[r.id];
@@ -1826,7 +2035,10 @@
     }
     const linha = el("div", "linha");
     for (const k in REACOES) {
-      const b = el("button", "reagir", REACOES[k] + " " + ((r.reacoes || {})[k] || 0)); b.type = "button";
+      // sem reação ainda: só o emoji (menos "0" espalhado pelo feed); o número aparece quando alguém reage
+      const qt = (r.reacoes || {})[k] || 0;
+      const b = el("button", "reagir", qt ? REACOES[k] + " " + qt : REACOES[k]); b.type = "button";
+      b.setAttribute("aria-label", NOME_REACAO[k] + ": " + qt + (qt === 1 ? " reação" : " reações"));
       b.setAttribute("aria-pressed", !!(reagi[r.id] && reagi[r.id][k]));
       b.onclick = () => reagir(r, k, b); linha.append(b);
     }
@@ -1844,27 +2056,29 @@
     }
     return card;
   }
-  // Quem aparece numa Foto do Trela pede pra tirar: vai pra equipe como denúncia (a equipe tira com um toque)
-  const pedidosFoto = guardado.ler("trela-pedidos-foto", {});
+  // Quem aparece numa Foto da casa pede pra tirar: vai pra equipe como denúncia (a equipe tira com um toque)
+  const pedidosFoto = guardado.ler("natela-pedidos-foto", {});
   function pedirTirarFoto(r) {
     folha([el("h4", "", "Tirar essa foto?"), el("p", "", "Se tu aparece nessa foto e não quer ela no telão, a equipe recebe o pedido e tira."),
       bt("Pedir pra tirar", "sim", async () => {
         fecharFolha();
         try {
-          await db.collection("denuncias").add({ de: EU.uid, deNome: EU.nome, contra: "foto:" + r.id, contraNome: "Foto do Trela", texto: "Apareço nessa foto e quero que ela saia do telão.", criado: agoraServidor() });
-          pedidosFoto[r.id] = 1; guardado.salvar("trela-pedidos-foto", pedidosFoto);
+          await db.collection("denuncias").add({ de: EU.uid, deNome: EU.nome, contra: "foto:" + r.id, contraNome: "Foto da casa", texto: "Apareço nessa foto e quero que ela saia do telão.", criado: agoraServidor() });
+          pedidosFoto[r.id] = 1; guardado.salvar("natela-pedidos-foto", pedidosFoto);
           toast(EU.uid, "Pedido enviado. A equipe tira a foto em seguida."); renderFeed();
         } catch (e) { erroToast("Não deu pra pedir agora. Tenta de novo."); }
       }), bt("Cancelar", "", fecharFolha)]);
   }
+  const postsVisiveis = () => S.posts.filter(r => !r.autor || !S.bloqueados.has(r.autor));
   function renderFeed() {
-    $("#feedCount").textContent = S.posts.length ? S.posts.length + " na noite" : "";
-    if (!S.posts.length) return $("#feed").replaceChildren(el("div", "vazio", "Nada por aqui ainda. Manda o primeiro recado da noite!"));
-    $("#feed").replaceChildren(...S.posts.filter(r => !r.autor || !S.bloqueados.has(r.autor)).map(postCard));
+    const lista = postsVisiveis();
+    $("#feedCount").textContent = lista.length ? lista.length + " na noite" : "";
+    if (!lista.length) return $("#feed").replaceChildren(el("div", "vazio", "Nada por aqui ainda. Manda o primeiro recado da noite!"));
+    $("#feed").replaceChildren(...lista.map(postCard));
   }
   function reagir(r, k, b) {
     if (reagi[r.id] && reagi[r.id][k]) return;
-    reagi[r.id] = { ...(reagi[r.id] || {}), [k]: true }; guardado.salvar("trela-reagi", reagi);
+    reagi[r.id] = { ...(reagi[r.id] || {}), [k]: true }; guardado.salvar("natela-reagi", reagi);
     b.setAttribute("aria-pressed", "true");
     db.doc("telao/" + r.id).update({ ["reacoes." + k]: FS.FieldValue.increment(1) }).catch(() => {});
     if (k === "amor" && r.fotoId && r.autor && r.autor !== EU.uid) {
@@ -1900,10 +2114,10 @@
   const ORDEM_EV = ["concurso", "desafio", "enquete", "bingo", "roleta", "contagem", "karaoke", "ranking"];
   const chaveNoite = () => { const d = inicioDaNoite(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   const chaveEvento = (k, c) => k + ":" + (ms(c.desde) || 0) + (k === "enquete" ? ":" + (c.id || "") : "");
-  let eventosVistos = guardado.ler("trela-eventos-vistos", {});
+  let eventosVistos = guardado.ler("natela-eventos-vistos", {});
   const eventosAtivos = () => ORDEM_EV.filter(k => S.acoes[k] && S.acoes[k].ativo).map(k => ({ k, c: S.acoes[k], m: EVENTOS[k] }));
   const eventoNovo = e => !eventosVistos[chaveEvento(e.k, e.c)];
-  function marcarEventoVisto(e) { eventosVistos[chaveEvento(e.k, e.c)] = 1; guardado.salvar("trela-eventos-vistos", eventosVistos); }
+  function marcarEventoVisto(e) { eventosVistos[chaveEvento(e.k, e.c)] = 1; guardado.salvar("natela-eventos-vistos", eventosVistos); }
 
   function ate(c) { return c && c.ate && c.ate.toDate ? c.ate.toDate() : null; }
   function faltam(d) {
@@ -1918,24 +2132,77 @@
     document.querySelectorAll(".cont-relogio").forEach(x => x.textContent = faltam(d));
   }, 1000);
 
-  // Avisa quando a roleta troca de regra (e atualiza a faixa e a tela)
+  // Quando a roleta troca de regra (a cada N min, ao ligar ou no "Girar agora" do balcão),
+  // ela gira aqui no celular junto com o telão e revela a regra nova no mesmo momento.
+  // A troca acontece em r.inicio, que é igual pra todo mundo (vem do relógio), então dá pra sincronizar
+  // mesmo que este celular perceba a troca um pouco depois.
+  const GIRO_REVELA = 5800;     // o telão percebe a troca em até 1 s e revela 5,3 s depois
+  const GIRO_JANELA = 15000;    // chegou depois disso? só avisa, sem girar
   let roletaChave = null;
   function vigiarRoleta() {
     const c = S.acoes && S.acoes.roleta;
     if (!EU || !c || !c.ativo) { roletaChave = null; return; }
     const r = regraDaRoleta(c); if (!r) return;
     const chave = (ms(c.base) || 0) + ":" + (c.semente || 0) + ":" + r.slot;
-    if (roletaChave && chave !== roletaChave) {
-      // espera o telão terminar de girar (uns 5 s) pra revelar junto
-      setTimeout(() => {
-        const t = $("#toast"), ic = el("span", "av p"); ic.innerHTML = EVENTOS.roleta.ic.replace('width="22" height="22"', 'width="16" height="16"'); ic.style.setProperty("--c", EVENTOS.roleta.cor); ic.style.color = "#140c1b";
-        t.replaceChildren(ic, el("span", "", "Nova regra: " + r.texto)); t.hidden = false;
-        t.onclick = () => { t.hidden = true; abrirEvento("roleta"); };
-        clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 7000);
-        redesenhar();
-      }, 5000);
+    const desde = Date.now() - r.inicio;
+    if (roletaChave ? chave !== roletaChave : (c.base && ms(c.base) && Date.now() - ms(c.base) < GIRO_JANELA)) {
+      if (!document.hidden && desde < GIRO_JANELA) girarRoletaApp(r, c);
+      else avisarRegra(r, Math.max(0, GIRO_REVELA - desde));
     }
     roletaChave = chave;
+  }
+  function avisarRegra(r, espera) {
+    setTimeout(() => {
+      const t = $("#toast"), ic = el("span", "av p"); t.style.borderColor = ""; ic.innerHTML = EVENTOS.roleta.ic.replace('width="22" height="22"', 'width="16" height="16"'); ic.style.setProperty("--c", EVENTOS.roleta.cor); ic.style.color = "#140c1b";
+      t.replaceChildren(ic, el("span", "", "Nova regra: " + r.texto)); t.hidden = false;
+      t.onclick = () => { t.hidden = true; abrirEvento("roleta"); };
+      clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 7000);
+      redesenhar();
+    }, espera);
+  }
+  const CORES_RODA = ["#3ddc97", "#ff3fa4", "#a95cf2", "#ffc94d", "#7cc6fe", "#ff5a1f"];
+  function rodaSvg(n) {
+    let fatias = "";
+    for (let i = 0; i < n; i++) {
+      const a0 = (i / n) * Math.PI * 2 - Math.PI / 2, a1 = ((i + 1) / n) * Math.PI * 2 - Math.PI / 2;
+      const x0 = 50 + 48 * Math.cos(a0), y0 = 50 + 48 * Math.sin(a0), x1 = 50 + 48 * Math.cos(a1), y1 = 50 + 48 * Math.sin(a1);
+      fatias += '<path d="M50 50 L' + x0.toFixed(2) + " " + y0.toFixed(2) + " A48 48 0 0 1 " + x1.toFixed(2) + " " + y1.toFixed(2) + ' Z" fill="' + CORES_RODA[i % CORES_RODA.length] + '" stroke="#09060d" stroke-width=".8"/>';
+    }
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.5" fill="#09060d"/>' + fatias +
+      '<circle cx="50" cy="50" r="9" fill="#09060d" stroke="#f6efe6" stroke-width="2"/></svg>';
+  }
+  function girarRoletaApp(r, c) {
+    const velho = document.querySelector(".giro-app"); if (velho) velho.remove();
+    const calmo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const n = 12, alvo = r.slot % n;                       // o telão para na mesma fatia
+    const graus = 360 * 6 + (360 - (alvo + 0.5) * (360 / n));
+    const falta = Math.max(calmo ? 0 : 1200, r.inicio + GIRO_REVELA - Date.now());   // revela junto com o telão
+    const v = el("div", "giro-app"); v.setAttribute("role", "dialog"); v.setAttribute("aria-label", "Roleta de regras");
+    const card = el("div", "card-g"), wrap = el("div", "roda-wrap"), roda = el("div", "roda");
+    roda.innerHTML = rodaSvg(n); wrap.append(el("span", "ponteiro"), roda);
+    const tit = el("h2", "tit-g", "Girando…"), nova = el("span", "nova-g", "Nova regra, vale até a próxima girada");
+    card.append(el("small", "", "Roleta de regras"), wrap, nova, tit, bt("Bora!", "sim", () => v.remove()));
+    v.append(card); document.body.append(v);
+    if (!calmo) {
+      roda.style.transition = "transform " + (falta / 1000).toFixed(2) + "s cubic-bezier(.12,.75,.12,1)";
+      setTimeout(() => { roda.style.transform = "rotate(" + graus + "deg)"; }, 40);
+    } else roda.style.transform = "rotate(" + graus + "deg)";
+    setTimeout(() => {
+      if (!v.parentNode) { redesenhar(); return; }
+      v.classList.add("revela"); tit.textContent = r.texto; vibrar([40, 60, 40]);
+      if (!calmo) {
+        const cores = ["#3ddc97", "#ff3fa4", "#a95cf2", "#ffc94d", "#7cc6fe", "#f6efe6"];
+        for (let i = 0; i < 50; i++) {
+          const k = el("i", "conf"); k.style.left = Math.random() * 100 + "%"; k.style.background = cores[i % cores.length];
+          k.style.setProperty("--dx", (Math.random() * 120 - 60).toFixed(0) + "px"); k.style.setProperty("--rot", (Math.random() * 900 - 450).toFixed(0) + "deg");
+          k.style.animationDuration = (2.5 + Math.random() * 2.5).toFixed(2) + "s"; k.style.animationDelay = (Math.random() * .5).toFixed(2) + "s";
+          if (i % 3 === 0) { k.style.borderRadius = "50%"; k.style.height = "8px"; }
+          v.append(k);
+        }
+      }
+      redesenhar();
+      setTimeout(() => { if (v.parentNode) v.remove(); }, 12000);   // fecha sozinho
+    }, falta);
   }
 
   // ---- Faixa "Ao vivo" (uma linha que alterna entre os eventos ligados) ----
@@ -2009,7 +2276,7 @@
     }, () => {}));
     parar.push(db.collection("cardapio").onSnapshot(q => {
       cardapio = q.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.ordem || 0) - (b.ordem || 0));
-      if (telaAtual() === "tCardapio") renderCardapio(); else if (telaAtual() === "tChat") renderChat(true); else redesenhar();   // perfil e Quem tá no Trela mostram o drink quando tem produto
+      if (telaAtual() === "tCardapio") renderCardapio(); else if (telaAtual() === "tChat") renderChat(true); else redesenhar();   // perfil e Quem tá no bar mostram o drink quando tem produto
     }, () => { cardapio = cardapio || []; if (telaAtual() === "tCardapio") renderCardapio(); }));
   }
   function abrirCardapio() { ir("tCardapio"); ouvirCardapio(); renderCardapio(); $("#cardapioScroll").scrollTop = 0; }
@@ -2149,24 +2416,47 @@
   $("#gavetaFundo").onclick = fecharMenu;
   document.addEventListener("keydown", e => { if (e.key === "Escape" && menuAberto()) fecharMenu(); });
   $("#gvPerfil").onclick = () => { fecharMenu(); abrirMeuPerfil(); };
-  async function marcarAberto(on) {
-    EU.aberto = on ? FS.Timestamp.now() : null; desenharAberto(); redesenhar();
-    try { await db.doc("usuarios/" + EU.uid).set({ nome: EU.nome, cor: EU.cor, ultimoAcesso: agoraServidor(), aberto: on ? agoraServidor() : null }, { merge: true }); toast(EU.uid, on ? "Pronto! O selo \"Aberto pra conhecer gente\" tá no teu perfil até o fim da noite." : "Selo desligado."); }
-    catch (err) { EU.aberto = on ? null : FS.Timestamp.now(); desenharAberto(); redesenhar(); erroToast(err && err.code === "permission-denied" ? "Não deu pra salvar: as regras do banco precisam ser publicadas." : "Não deu pra salvar agora. Tenta de novo."); }
+  async function marcarSinal(k) {
+    const antes = { sinal: EU.sinal, sinalEm: EU.sinalEm, aberto: EU.aberto }, agora = FS.Timestamp.now();
+    EU.sinal = k || null; EU.sinalEm = k ? agora : null; EU.aberto = k === "verde" ? agora : null; desenharSinal(); redesenhar();
+    try {
+      await db.doc("usuarios/" + EU.uid).set({ nome: EU.nome, cor: EU.cor, ultimoAcesso: agoraServidor(), sinal: k || null, sinalEm: k ? agoraServidor() : null, aberto: k === "verde" ? agoraServidor() : null }, { merge: true });
+      toast(EU.uid, k ? SINAIS[k].nome + "! A galera vê a cor na tua foto até às 6h." : "Sinaleira apagada. Ninguém vê cor na tua foto.");
+    } catch (err) { Object.assign(EU, antes); desenharSinal(); redesenhar(); erroToast(err && err.code === "permission-denied" ? "Não deu pra salvar: as regras do banco precisam ser publicadas." : "Não deu pra salvar agora. Tenta de novo."); }
   }
-  $("#gvAberto").onchange = e => marcarAberto(e.target.checked);
-  // Ao entrar: pergunta uma vez por noite se a pessoa está aberta pra conhecer gente (depois segue pro "depois")
+  // Folha com as três cores (ao abrir o app e no botão do topo)
+  function folhaSinal(depois) {
+    const atual = sinalDe(EU), n = hojeNoBar().filter(p => sinalDe(p)).length;
+    const fim = () => { fecharFolha(); if (depois) setTimeout(depois, 500); };
+    const ops = Object.keys(SINAIS).map(k => {
+      const b = el("button", "sinal-op s-" + k + (atual === k ? " atual" : "")); b.type = "button";
+      b.append(el("i", "", ""), el("span", "", ""));
+      b.lastChild.append(el("b", "", SINAIS[k].nome), el("small", "", SINAIS[k].txt));
+      b.onclick = () => { fim(); if (atual !== k) marcarSinal(k); };
+      return b;
+    });
+    folha([el("h4", "", atual ? "Mudou o clima?" : "Como tá tua sinaleira hoje?"),
+      el("p", "", "A cor aparece na tua foto pra galera do bar até às 6h." + (n ? " " + n + (n === 1 ? " pessoa já acendeu a dela." : " pessoas já acenderam a delas.") : "")),
+      el("div", "sinal-ops", ""), ...(atual ? [bt("Apagar minha sinaleira", "", () => { fim(); marcarSinal(null); })] : []), bt(atual ? "Deixa como tá" : "Agora não", "", fim)]);
+    $("#folha .sinal-ops").append(...ops);
+  }
+  // Ao entrar: pergunta uma vez por noite (depois segue pro "depois")
   function perguntarAberto(depois) {
     const seguir = () => { if (depois) setTimeout(depois, 500); };
-    if (!EU || !$("#veu").hidden || abertoAgora(EU) || guardado.ler("trela-aberto-perguntado", "") === chaveNoite()) return seguir();
-    guardado.salvar("trela-aberto-perguntado", chaveNoite());
-    folha([el("span", "tag-aberto", "Aberto pra conhecer gente"), el("h4", "", "Hoje tu tá aberto pra conhecer gente?"),
-      el("p", "", "Quem diz sim ganha esse selo no perfil e no Quem tá no Trela, só até o fim da noite. Dá pra mudar no menu quando quiser."),
-      bt("Sim, tô aberto", "sim", () => { fecharFolha(); marcarAberto(true); seguir(); }),
-      bt("Hoje não", "", () => { fecharFolha(); seguir(); })]);
+    if (!EU || !$("#veu").hidden || sinalDe(EU) || guardado.ler("natela-aberto-perguntado", "") === chaveNoite()) return seguir();
+    guardado.salvar("natela-aberto-perguntado", chaveNoite());
+    folhaSinal(depois);
   }
-  function desenharAberto() { const on = abertoAgora(EU); $("#gvAberto").checked = on; $("#gvAbertoBox").classList.toggle("on", on); desenharPush(); }
-  $("#gvSair").onclick = () => { fecharMenu(); auth.signOut(); };
+  // Botão da sinaleira no topo (ao lado do sino): mostra a cor atual
+  function desenharSinal() {
+    const k = sinalDe(EU), b = $("#btnAberto");
+    b.className = "ico bt-sinal" + (k ? " s-" + k : "");
+    b.setAttribute("aria-label", "Sinaleira: " + (k ? SINAIS[k].nome + ", " + SINAIS[k].curto.toLowerCase() : "apagada"));
+    desenharPush();
+  }
+  const desenharAberto = desenharSinal;
+  $("#btnAberto").onclick = () => folhaSinal();
+  $("#gvSair").onclick = () => { fecharMenu(); sairDaConta(); };
   document.querySelectorAll(".gv-item[data-ir]").forEach(b => b.onclick = () => {
     const d = b.dataset.ir; fecharMenu();
     if (d === "eventos") abrirEventos();
@@ -2302,7 +2592,7 @@
         if (n >= 9 && !(minha && minha.fechou)) { vibrar([120, 60, 120, 60, 200]); toast(EU.uid, "BINGO! Tu fechou a cartela!"); }
         else toast(EU.uid, "Foto marcada! " + n + " de 9.");
       } catch (e) {
-        console.warn("[Trela] bingo", e && e.code);
+        console.warn("[Na Tela] bingo", e && e.code);
         erroToast(e && e.code === "permission-denied" ? "Não deu pra salvar: as regras novas do banco precisam ser publicadas." : "Não deu pra mandar a foto. Tenta de novo.");
       }
       bingoEnviando = -1; renderEvento();
@@ -2354,20 +2644,19 @@
       try {
         const fotoId = (await db.collection("fotos").add({ data: fotoEvento.data, criado: agoraServidor() })).id;
         etapa = "post";
-        const ref = db.collection("telao").doc();
-        const post = { tipo: "foto", autor: EU.uid, nome: EU.nome, texto, cor, criado: agoraServidor(), reacoes: REACOES_ZERO, fotoId, acao };
-        const lote = db.batch();
-        if (acao === "concurso") {
-          post.vaga = chaveNoite() + "_" + EU.uid;
-          lote.set(db.doc("concorrentes/" + post.vaga), { post: ref.id, noite: chaveNoite(), de: EU.uid, criado: agoraServidor() });
-        }
-        lote.set(ref, post);
-        await lote.commit();
-        fotoEvento = null; toast(EU.uid, acao === "concurso" ? "Tua foto está concorrendo!" : "Foto do desafio enviada!");
+        const r = await moderarFoto({ fotoId, texto, cor, acao });
+        if (r.status === 409) { S.jaConcorri = true; fotoEvento = null; renderEvento(); return erroToast("Tu já tem uma foto concorrendo nesta noite. Só vale uma por pessoa."); }
+        if (r.resultado === "barrada" || r.resultado === "bloqueado") { fotoEvento = null; renderEvento(); return erroToast("Essa foto não vai pro telão. Por hoje, o envio de fotos da tua conta está pausado. Se foi engano, fala com a equipe."); }
+        if (r.status === 429) { envia.disabled = false; envia.textContent = rotulo; return erroToast("Calma! Espera uns segundos pra mandar outra."); }
+        if (r.resultado !== "telao" && r.resultado !== "fila") throw Object.assign(new Error(r.erro || "servidor"), { code: "servidor" });
+        fotoEvento = null;
+        if (r.resultado === "fila") toast(EU.uid, "Recebido! A equipe dá uma olhada na foto antes de ela entrar.");
+        else toast(EU.uid, acao === "concurso" ? "Tua foto está concorrendo!" : "Foto do desafio enviada!");
+        if (acao === "concurso") S.jaConcorri = true;
         renderEvento();
       } catch (e) {
         envia.disabled = false; envia.textContent = rotulo;
-        console.warn("[Trela] erro ao mandar foto do evento", etapa, e && e.code, e && e.message);
+        console.warn("[Na Tela] erro ao mandar foto do evento", etapa, e && e.code, e && e.message);
         // Descobre o motivo de verdade antes de avisar
         let motivo = "Não deu pra mandar. Confere a internet e tenta de novo.";
         if (etapa === "foto") motivo = "Não deu pra enviar a foto. Tenta uma foto menor ou confere a internet.";
@@ -2427,13 +2716,13 @@
     if (r.demo) { toast(EU.uid, "Curtiu! (foto de exemplo do teste, não vale de verdade)"); return true; }
     try { await db.doc("curtidas/" + r.id + "_" + EU.uid).set({ post: r.id, de: EU.uid, para: r.autor, criado: agoraServidor() }); }
     catch (e) {
-      console.warn("[Trela] curtida recusada", e && e.code, e && e.message);
+      console.warn("[Na Tela] curtida recusada", e && e.code, e && e.message);
       S.curti.delete(r.id); assinaturaEvento = ""; redesenhar(); if (!$("#vf").hidden) renderFotos();   // força redesenhar o botão que já tinha virado "Curtiu"
       erroToast(e && e.code === "permission-denied" ? "Não deu pra curtir: o sistema recusou. Avisa a equipe que as regras do banco precisam ser publicadas." : "Não deu pra curtir agora. Confere a internet e tenta de novo.");
       return false;
     }
     if (!(reagi[r.id] && reagi[r.id].amor)) {
-      reagi[r.id] = { ...(reagi[r.id] || {}), amor: true }; guardado.salvar("trela-reagi", reagi);
+      reagi[r.id] = { ...(reagi[r.id] || {}), amor: true }; guardado.salvar("natela-reagi", reagi);
       db.doc("telao/" + r.id).update({ "reacoes.amor": FS.FieldValue.increment(1) }).catch(() => {});
     }
     db.collection("avisos").doc(r.autor).collection("itens").add({ tipo: "curtida", de: EU.uid, deNome: EU.nome, postId: r.id, texto: (r.texto || "").slice(0, 60), criado: agoraServidor(), lida: false })
@@ -2448,7 +2737,7 @@
     VF.ids = ids.slice(); VF.i = Math.max(0, ids.indexOf(id)); VF.acao = acao; VF.fotoMostrada = null;
     $("#vfTit").textContent = (EVENTOS[acao] && EVENTOS[acao].rotulo) || "Fotos";
     $("#vf").hidden = false;
-    try { history.pushState({ trela: 1, n: pilha.length, vf: 1 }, ""); } catch (e) {}
+    try { history.pushState({ natela: 1, n: pilha.length, vf: 1 }, ""); } catch (e) {}
     renderFotos();
   }
   function fecharFotos(doHistorico) {
@@ -2538,7 +2827,7 @@
   const karaokeAgora = () => S.karaoke.filter(x => x.status === "cantando")[0] || null;
   const karaokeProximo = () => karaokeFila()[0] || null;
   function toastKaraoke(texto) {
-    const t = $("#toast"), ic = el("span", "av p"); ic.innerHTML = EVENTOS.karaoke.ic.replace('width="22" height="22"', 'width="16" height="16"'); ic.style.setProperty("--c", EVENTOS.karaoke.cor); ic.style.color = "#140c1b";
+    const t = $("#toast"), ic = el("span", "av p"); t.style.borderColor = ""; ic.innerHTML = EVENTOS.karaoke.ic.replace('width="22" height="22"', 'width="16" height="16"'); ic.style.setProperty("--c", EVENTOS.karaoke.cor); ic.style.color = "#140c1b";
     t.replaceChildren(ic, el("span", "", texto)); t.hidden = false;
     t.onclick = () => { t.hidden = true; abrirEvento("karaoke"); };
     clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 7000);
@@ -2652,7 +2941,7 @@
         entra.disabled = true;
         try { await db.collection("karaoke").add({ autor: EU.uid, nome: EU.nome, musica: m, status: "fila", criado: agoraServidor() }); inp.value = ""; toast(EU.uid, "Tu tá na fila do karaokê!"); }
         catch (e) {
-          console.warn("[Trela] entrar na fila", e && e.code, e && e.message);
+          console.warn("[Na Tela] entrar na fila", e && e.code, e && e.message);
           erroToast(e && e.code === "permission-denied" ? "O banco recusou. Avisa a equipe: as regras novas do karaokê precisam ser publicadas." : "Não deu pra entrar na fila agora. Confere a internet.");
           entra.disabled = false;
         }
@@ -2732,7 +3021,7 @@
       const l = el("button", "aviso-l" + (a.lida ? "" : " nova")); l.type = "button";
       const t = el("span", "av-t");
       if (a.tipo === "sistema") {
-        t.append(el("b", "", a.titulo || "Trela"), el("span", "av-sub", a.texto || ""), el("small", "", horaDe(a.criado)));
+        t.append(el("b", "", a.titulo || "Na Tela"), el("span", "av-sub", a.texto || ""), el("small", "", horaDe(a.criado)));
         if (a.de) l.append(avatar(a.de), t);
         else { const ic = el("span", "av-ic"); ic.style.setProperty("--c", "var(--neon)"); ic.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC_SINO[a.sub] || IC_SINO.karaoke) + '</svg>'; l.append(ic, t); }
         l.onclick = () => { a.ref.update({ lida: true }).catch(() => {}); abrirAvisoSistema(a); };
@@ -2757,7 +3046,7 @@
     if (!an || !an.id) { primeiroAnuncio = false; return; }
     if (an.id === ultimoAnuncio) return;
     const recente = an.criado && an.criado.toMillis ? Date.now() - an.criado.toMillis() < 120000 : true;
-    const visto = guardado.ler("trela-anuncio-visto", "") === an.id;
+    const visto = guardado.ler("natela-anuncio-visto", "") === an.id;
     ultimoAnuncio = an.id;
     if ((primeiroAnuncio && !recente) || visto) { primeiroAnuncio = false; return; }
     primeiroAnuncio = false;
@@ -2765,7 +3054,7 @@
     setTimeout(() => mostrarVencedor(an), 4200);
   }
   function mostrarVencedor(an) {
-    guardado.salvar("trela-anuncio-visto", an.id);
+    guardado.salvar("natela-anuncio-visto", an.id);
     const velho = document.querySelector(".vence"); if (velho) velho.remove();
     const v = el("div", "vence"); v.setAttribute("role", "dialog"); v.setAttribute("aria-label", "Vencedor");
     const card = el("div", "card-v");
@@ -2804,7 +3093,7 @@
     const feedTop = $("#feedTitle").offsetTop - hs.scrollTop;
     $("#fade").classList.toggle("some", noFim);
     $("#mais").classList.toggle("some", noFim);
-    $("#maisTxt").textContent = feedTop > hs.clientHeight - 60 ? "Rolou hoje" + (S.posts.length ? " · " + S.posts.length : "") : "Tem mais";
+    $("#maisTxt").textContent = feedTop > hs.clientHeight - 60 ? "Rolou hoje" + (postsVisiveis().length ? " · " + postsVisiveis().length : "") : "Tem mais";
   }
   hs.addEventListener("scroll", checarMais, { passive: true });
   window.addEventListener("resize", checarMais);
@@ -2833,7 +3122,7 @@
     if (!r) return box.replaceChildren(el("div", "vazio-s", "Carregando…"));
     const mini = el("div", "post-mini"); mini.style.setProperty("--c", CORES[r.cor] || "var(--neon)");
     if (r.fotoId) { const i = imgFoto(r.fotoId, ""); i.className = ""; mini.append(i); }
-    const t = el("div"); t.append(el("small", "", r.tipo === "bar" ? "Recado do Trela" : r.nome));
+    const t = el("div"); t.append(el("small", "", r.tipo === "bar" ? "Recado do bar" : r.nome));
     if (r.texto) t.append(el("p", "", r.texto)); mini.append(t);
     const lista = comentarios.filter(c => !S.bloqueados.has(c.autor)).map(c => {
       const linha = el("div", "com");
@@ -2844,7 +3133,7 @@
     box.replaceChildren(mini, ...(lista.length ? lista : [el("div", "vazio-s", "Ninguém comentou ainda. Começa tu!")]));
   }
 
-  // @marcação: sugere amigos primeiro, depois quem está no Trela
+  // @marcação: sugere amigos primeiro, depois quem está no bar
   const ci = $("#comsInput");
   const escolhidos = new Map(); // tag minúscula -> uid
   function candidatos() {
@@ -2878,7 +3167,8 @@
     e.preventDefault();
     const texto = ci.value.trim(); if (!texto) return;
     const r = S.postsMap.get(postAberto) || postAbertoDados; if (!r) return;
-    if (Date.now() - ultimoComentario < 5000) { $("#comsAviso").textContent = "Espera uns segundinhos pra comentar de novo."; $("#comsAviso").hidden = false; return; }
+    const faltaC = Math.ceil((5000 - (Date.now() - ultimoComentario)) / 1000);
+    if (faltaC > 0) { $("#comsAviso").textContent = "Dá pra comentar de novo em " + faltaC + " s."; $("#comsAviso").hidden = false; return; }
     // Monta a lista de marcações: escolhidas na lista ou nomes conhecidos sem ambiguidade
     const mencoes = [];
     for (const m of texto.matchAll(/@([\p{L}\d_]+)/gu)) {
@@ -2904,7 +3194,7 @@
       // Avisa quem foi marcado
       mencoes.forEach(m => db.collection("avisos").doc(m.uid).collection("itens").add({ tipo: "mencao", de: EU.uid, deNome: EU.nome, postId: r.id, texto: alvoTexto, criado: agoraServidor(), lida: false })
         .then(ref => avisarCelular({ tipo: "aviso", dono: m.uid, id: ref.id })).catch(() => {}));
-    } catch (err) { $("#comsAviso").textContent = "Não deu pra enviar. Tenta de novo."; $("#comsAviso").hidden = false; }
+    } catch (err) { if (!ci.value) ci.value = texto; ultimoComentario = 0; $("#comsAviso").textContent = "Não deu pra enviar. Confere a internet e tenta de novo."; $("#comsAviso").hidden = false; }
   });
 
   // ================= GALERA =================
@@ -2954,6 +3244,31 @@
     if (S.amizades.has(uid)) await desfazerAmizade(uid);
   }
   const desbloquear = uid => db.doc("bloqueios/" + EU.uid + "_" + uid).delete().catch(() => {});
+  function confirmarBloqueio(uid) {
+    const nome = perfil(uid).nome;
+    folha([el("h4", "", "Bloquear " + nome + "?"),
+      el("p", "", nome + " não vai conseguir te mandar pedido de amizade, interesse nem drink, e some do teu Rolou hoje e do Quem tá no bar. " + nome + " não fica sabendo. Dá pra desbloquear depois no perfil."),
+      bt("Bloquear", "perigo", async () => {
+        fecharFolha(); await bloquear(uid);
+        toast(uid, nome + " foi bloqueado(a)."); if (telaAtual() === "tPerfil") renderPerfil(); redesenhar();
+      }),
+      bt("Cancelar", "", fecharFolha)]);
+  }
+  function denunciarPerfil(uid) {
+    const nome = perfil(uid).nome;
+    const motivo = el("textarea"); motivo.maxLength = 300; motivo.placeholder = "Conta pra equipe o que aconteceu (opcional)"; motivo.setAttribute("aria-label", "O que aconteceu");
+    motivo.style.cssText = "min-height:80px;resize:vertical";
+    const blq = el("label", "check-s"), cx = el("input"); cx.type = "checkbox"; cx.checked = true; blq.append(cx, " Bloquear " + nome + " também");
+    const env = bt("Mandar denúncia", "perigo", async () => {
+      env.disabled = true; env.textContent = "Mandando…";
+      try {
+        await db.collection("denuncias").add({ de: EU.uid, deNome: EU.nome, contra: uid, contraNome: String(nome).slice(0, 40), texto: ("Pelo perfil: " + (motivo.value.trim() || "sem detalhes")).slice(0, 500), criado: agoraServidor() });
+        if (cx.checked) await bloquear(uid);
+        folha([el("h4", "", "Denúncia enviada"), el("p", "", "A equipe do bar recebeu" + (cx.checked ? " e " + nome + " foi bloqueado(a) pra ti." : ".") + " Se for urgente, fala com alguém no balcão."), bt("Ok", "sim", () => { fecharFolha(); if (telaAtual() === "tPerfil") renderPerfil(); })]);
+      } catch (e) { env.disabled = false; env.textContent = "Mandar denúncia"; erroToast("Não deu pra denunciar agora. Tenta de novo."); }
+    });
+    folha([el("h4", "", "Denunciar " + nome + "?"), el("p", "", "Só a equipe do bar vê. " + nome + " não fica sabendo quem denunciou."), motivo, blq, env, bt("Cancelar", "", fecharFolha)]);
+  }
 
   function linhaPessoa(uid, sub, subCls, extra, ponto, aoTocar) {
     const row = el("div", "pessoa");
@@ -2981,7 +3296,7 @@
       }
       if (!amigos.length) {
         out.push(el("div", "secao", "Amigos"));
-        out.push(el("div", "vazio-s", "Nenhum amigo ainda. Vai em No Trela agora e adiciona a galera."));
+        out.push(el("div", "vazio-s", "Nenhum amigo ainda. Vai em No bar agora e adiciona a galera."));
       }
       // Conversas: só as que têm mensagem visível pra mim (apagar tira daqui)
       const comConversa = amigos.filter(p => ultimaVisivel(p.id))
@@ -3002,19 +3317,19 @@
       }
       if (amigos.length) out.push(el("p", "nota", "Toca no ⋯ pra apagar a conversa ou desfazer a amizade."));
     } else {
-      out.push(el("div", "secao", "Tão no Trela agora"));
+      out.push(el("div", "secao", "Tão no bar agora"));
       if (!agora.length) out.push(el("div", "vazio-s", "Ainda não chegou ninguém. Chama a galera!"));
       const nAbertos = agora.filter(abertoAgora).length;
       if (agora.length) {
         const f = el("div", "filtro-g");
         const b1 = el("button", filtroAbertos ? "" : "on", "Todos · " + agora.length); b1.type = "button"; b1.onclick = () => { filtroAbertos = false; renderGalera(); };
-        const b2 = el("button", filtroAbertos ? "on" : "", "Abertos pra conhecer gente · " + nAbertos); b2.type = "button"; b2.onclick = () => { filtroAbertos = true; renderGalera(); };
+        const b2 = el("button", filtroAbertos ? "on" : "", "Sinal verde · " + nAbertos); b2.type = "button"; b2.onclick = () => { filtroAbertos = true; renderGalera(); };
         f.append(b1, b2); out.push(f);
       }
       const lista = agora.filter(p => !filtroAbertos || abertoAgora(p)).sort((a, b) => abertoAgora(b) - abertoAgora(a));
-      if (filtroAbertos && !lista.length) out.push(el("div", "vazio-s", "Ninguém marcou que tá aberto ainda. Liga o teu no menu ≡!"));
-      lista.forEach(p => out.push(linhaPessoa(p.id, (abertoAgora(p) ? "Aberto pra conhecer gente · " : "") + (ehAmigo(p.id) ? "Teu amigo · " + (online(p) ? "online agora" : visto(p.ultimoAcesso).toLowerCase()) : online(p) ? "Online agora" : visto(p.ultimoAcesso)), abertoAgora(p) ? "aberto-t" : online(p) ? "on" : "", botaoRelacao(p.id, true), false, () => abrirPerfil(p.id))));
-      out.push(el("p", "nota", "Aparece aqui só quem está com o app do Trela aberto agora."));
+      if (filtroAbertos && !lista.length) out.push(el("div", "vazio-s", "Ninguém tá de sinal verde ainda. Acende o teu na sinaleira lá em cima, do lado do sino!"));
+      lista.forEach(p => out.push(linhaPessoa(p.id, (sinalDe(p) ? SINAIS[sinalDe(p)].nome + " · " : "") + (ehAmigo(p.id) ? "Teu amigo · " + (online(p) ? "online agora" : visto(p.ultimoAcesso).toLowerCase()) : online(p) ? "Online agora" : visto(p.ultimoAcesso)), abertoAgora(p) ? "aberto-t" : online(p) ? "on" : "", botaoRelacao(p.id, true), false, () => abrirPerfil(p.id))));
+      out.push(el("p", "nota", "Aparece aqui só quem está com o app do Na Tela aberto agora."));
     }
     $("#galeraScroll").replaceChildren(...out);
   }
@@ -3077,7 +3392,7 @@
       const foto = el("button", "perfil-eu-foto"); foto.type = "button"; foto.setAttribute("aria-label", "Editar perfil e foto");
       foto.append(avatar(EU.uid, "g")); foto.onclick = editarMeuPerfil;
       topo.append(foto, el("h4", "", EU.nome));
-      if (abertoAgora(EU)) topo.append(el("span", "tag-aberto", "Aberto pra conhecer gente"));
+      if (sinalDe(EU)) topo.append(tagSinal(EU));
       const n = postsPerfil ? postsPerfil.length : 0;
       topo.append(el("p", "", "Assim a galera vê teu perfil"));
       const acoes = el("div", "acoes-p"); acoes.append(bt("Editar perfil e foto", "sim", editarMeuPerfil)); topo.append(acoes);
@@ -3097,15 +3412,22 @@
       return;
     }
     const topo = el("div", "perfil-topo");
-    topo.append(avatar(p.id, "g"), el("h4", "", p.nome), el("p", online(p) ? "on" : "", online(p) ? "Online agora" : noBar(p) ? "No Trela hoje · " + visto(p.ultimoAcesso).toLowerCase() : visto(p.ultimoAcesso)));
+    topo.append(avatar(p.id, "g"), el("h4", "", p.nome), el("p", online(p) ? "on" : "", online(p) ? "Online agora" : noBar(p) ? "No bar hoje · " + visto(p.ultimoAcesso).toLowerCase() : visto(p.ultimoAcesso)));
     const acoes = el("div", "acoes-p"), rel = relacao(p.id);
     if (rel === "recebido") acoes.append(bt("Aceitar amizade", "sim", () => aceitarAmizade(p.id)), bt("Recusar", "", () => desfazerAmizade(p.id)));
     else if (rel === "enviado") acoes.append(bt("Pedido enviado", "", () => {}), bt("Cancelar pedido", "", () => desfazerAmizade(p.id)));
     else if (rel === "amigo") acoes.append(bt("Conversar", "sim", () => abrirChat(p.id)), bt("Desfazer amizade", "", () => confirmarDesfazer(p.id)));
     else { const b = botaoRelacao(p.id); b.className = b.className.replace("mini", "bt"); acoes.append(b); }
     topo.append(acoes);
-    if (abertoAgora(p)) topo.insertBefore(el("span", "tag-aberto", "Aberto pra conhecer gente"), acoes);
+    if (sinalDe(p)) topo.insertBefore(tagSinal(p), acoes);
     if (relacao(p.id) !== "bloqueado") topo.append(blocoSocial(p));
+    // Segurança: bloquear e denunciar direto do perfil (antes só dava pelo chat, e só com amigos)
+    if (relacao(p.id) !== "bloqueado") {
+      const seg = el("div", "seguranca-p");
+      const bl = el("button", "", "Bloquear"); bl.type = "button"; bl.onclick = () => confirmarBloqueio(p.id);
+      const dn = el("button", "", "Denunciar"); dn.type = "button"; dn.onclick = () => denunciarPerfil(p.id);
+      seg.append(bl, el("span", "", "·"), dn); topo.append(seg);
+    }
     const out = [topo];
     if (postsPerfil === null) out.push(el("div", "vazio-s", "Carregando posts…"));
     else if (!postsPerfil.length) out.push(el("div", "secao", "Ainda não postou nada"));
@@ -3121,21 +3443,21 @@
     $("#perfilScroll").replaceChildren(...out);
   }
 
-  // ================= QUEM TÁ NO TRELA =================
+  // ================= QUEM TÁ NO BAR =================
   // Todo mundo que abriu o app nesta noite (mesmo que tenha fechado). Online e quem está aberto vêm primeiro.
-  const hojeNoTrela = () => { const noite = inicioDaNoite().getTime(); return S.noBar.filter(p => p.id !== EU.uid && !S.bloqueados.has(p.id) && ms(p.ultimoAcesso) >= noite); };
+  const hojeNoBar = () => { const noite = inicioDaNoite().getTime(); return S.noBar.filter(p => p.id !== EU.uid && !S.bloqueados.has(p.id) && ms(p.ultimoAcesso) >= noite); };
   function listaQuem() {
-    return hojeNoTrela().filter(p => !filtroQuem || abertoAgora(p))
+    return hojeNoBar().filter(p => !filtroQuem || abertoAgora(p))
       .sort((a, b) => (online(b) - online(a)) || (abertoAgora(b) - abertoAgora(a)) || (ms(b.ultimoAcesso) - ms(a.ultimoAcesso)));
   }
   function atalhoQuem() {
     const b = $("#quemAtalho"); if (!b) return;
-    const gente = hojeNoTrela(); b.hidden = !gente.length; if (!gente.length) return;
+    const gente = hojeNoBar(); b.hidden = !gente.length; if (!gente.length) return;
     const on = gente.filter(online).length, ab = gente.filter(abertoAgora).length;
-    const chave = gente.map(p => p.id + (online(p) ? 1 : 0) + (abertoAgora(p) ? 1 : 0) + (p.fotoV ? ms(p.fotoV) : "")).join() + fotosPerfil.size;
+    const chave = gente.map(p => p.id + (online(p) ? 1 : 0) + (sinalDe(p) || "") + (p.fotoV ? ms(p.fotoV) : "")).join() + fotosPerfil.size;
     if (b.dataset.k === chave) return; b.dataset.k = chave;
     $("#quemPilha").replaceChildren(...gente.slice().sort((a, x) => (online(x) - online(a))).slice(0, 4).map(p => avatar(p.id)));
-    $("#quemAtalhoTxt").textContent = gente.length + (gente.length === 1 ? " pessoa abriu" : " pessoas abriram") + " o app hoje" + (on ? " · " + on + " online" : "") + (ab ? " · " + ab + " aberto" + (ab === 1 ? "" : "s") + " pra conhecer gente" : "") + (cardapioAtivo ? ". Marca interesse e paga um drink por aqui." : ". Marca interesse em alguém por aqui.");
+    $("#quemAtalhoTxt").textContent = gente.length + (gente.length === 1 ? " pessoa hoje" : " pessoas hoje") + (on ? " · " + on + " online" : "") + (ab ? " · " + ab + " de sinal verde" : "") + "";
   }
   $("#quemAtalho").onclick = () => abrirQuem();
   let filtroQuem = false, quemIdx = 0, quemAss = "";
@@ -3144,25 +3466,25 @@
     if (telaAtual() !== "tQuem") return;
     const lista = listaQuem();
     // só redesenha se mudou algo (senão o toque some no meio e o carrossel volta pro começo)
-    const ass = JSON.stringify([filtroQuem, lista.map(p => [p.id, online(p), abertoAgora(p), p.fotoV ? ms(p.fotoV) : 0, S.interesses.has(p.id), S.matches.has(p.id), interesseEmMim(p.id)]), S.drinksMandados.map(x => x.id + x.status), cardapio ? cardapio.length : -1, cardapioAtivo, fotosPerfil.size]);
+    const ass = JSON.stringify([filtroQuem, lista.map(p => [p.id, online(p), sinalDe(p), p.fotoV ? ms(p.fotoV) : 0, S.interesses.has(p.id), S.matches.has(p.id), interesseEmMim(p.id)]), S.drinksMandados.map(x => x.id + x.status), cardapio ? cardapio.length : -1, cardapioAtivo, fotosPerfil.size]);
     if (ass === quemAss) return; quemAss = ass;
     const box = $("#quemScroll"), out = [];
-    const todos = hojeNoTrela(), nAb = todos.filter(abertoAgora).length, nOn = todos.filter(online).length;
+    const todos = hojeNoBar(), nAb = todos.filter(abertoAgora).length, nOn = todos.filter(online).length;
     const topo = el("div", "quem-topo"); topo.append(el("p", "", todos.length + (todos.length === 1 ? " pessoa abriu" : " pessoas abriram") + " o app hoje" + (nOn ? " · " + nOn + " online" : "")));
     out.push(topo);
     const f = el("div", "filtro-g");
     const b1 = el("button", filtroQuem ? "" : "on", "Todos · " + todos.length); b1.type = "button"; b1.onclick = () => { filtroQuem = false; quemIdx = 0; renderQuem(); };
-    const b2 = el("button", filtroQuem ? "on" : "", "Abertos pra conhecer gente · " + nAb); b2.type = "button"; b2.onclick = () => { filtroQuem = true; quemIdx = 0; renderQuem(); };
+    const b2 = el("button", filtroQuem ? "on" : "", "Sinal verde · " + nAb); b2.type = "button"; b2.onclick = () => { filtroQuem = true; quemIdx = 0; renderQuem(); };
     f.append(b1, b2); out.push(f);
     if (!lista.length) {
-      out.push(el("div", "vazio-s", filtroQuem ? "Ninguém marcou que tá aberto ainda. Liga o teu no menu ≡!" : "Ainda não chegou ninguém hoje. Chama a galera!"));
+      out.push(el("div", "vazio-s", filtroQuem ? "Ninguém tá de sinal verde ainda. Acende o teu na sinaleira lá em cima, do lado do sino!" : "Ainda não chegou ninguém hoje. Chama a galera!"));
       box.replaceChildren(...out); return;
     }
     quemIdx = Math.min(quemIdx, lista.length - 1);
     const trilho = el("div", "quem-trilho");
     lista.forEach(p => {
       const c = el("article", "quem-card" + (abertoAgora(p) ? " aberto" : "")); c.dataset.id = p.id;
-      const ft = el("button", "quem-foto"); ft.type = "button"; ft.setAttribute("aria-label", "Ver o perfil de " + p.nome); ft.append(avatar(p.id, "g")); if (abertoAgora(p)) ft.append(el("span", "tag-aberto", "Aberto pra conhecer gente")); ft.onclick = () => abrirPerfil(p.id);
+      const ft = el("button", "quem-foto"); ft.type = "button"; ft.setAttribute("aria-label", "Ver o perfil de " + p.nome); ft.append(avatar(p.id, "g")); if (sinalDe(p)) ft.append(tagSinal(p)); ft.onclick = () => abrirPerfil(p.id);
       const nm = el("div", "quem-nome"); nm.append(el("b", "", p.nome), el("span", online(p) ? "on" : "", online(p) ? "Online agora" : (visto(p.ultimoAcesso) || "Esteve aqui hoje")));
       c.append(ft, nm);
       c.append(blocoSocial(p));
@@ -3230,7 +3552,7 @@
   async function criarMatch(outro) {
     const par = parDe(EU.uid, outro), membros = [EU.uid, outro].sort();
     try { await db.doc("matches/" + par).set({ membros, criado: agoraServidor() }); avisarCelular({ tipo: "match", id: par }); }
-    catch (e) { console.warn("[Trela] match", e && e.code); return; }
+    catch (e) { console.warn("[Na Tela] match", e && e.code); return; }
     // vira amizade pra poder conversar
     const a = S.amizades.get(outro);
     try {
@@ -3238,7 +3560,7 @@
       if (a && a.status === "pendente" && a.para === EU.uid) { await db.doc("amizades/" + par).update({ status: "aceita" }); return; }
       if (a) await db.doc("amizades/" + par).delete();
       await db.doc("amizades/" + par).set({ membros, de: EU.uid, para: outro, status: "aceita", criado: agoraServidor() });
-    } catch (e) { console.warn("[Trela] amizade do match", e && e.code); }
+    } catch (e) { console.warn("[Na Tela] amizade do match", e && e.code); }
   }
   async function desmarcarInteresse(p) {
     S.interesses.delete(p.id); redesenhar();
@@ -3455,7 +3777,7 @@
       await lote.commit();
       avisarCelular({ tipo: "mensagem", par, id: msgRef.id });
     } catch (e) {
-      console.warn("[Trela] foto no chat", e && e.code);
+      console.warn("[Na Tela] foto no chat", e && e.code);
       erroToast(e && e.code === "permission-denied" ? "Não deu pra mandar a foto: as regras novas do banco precisam ser publicadas." : "Não deu pra mandar a foto. Tenta de novo.");
     }
   }
@@ -3520,12 +3842,12 @@
       bt("Apagar conversa", "", () => apagarConversa(uid, nome)),
       bt("Desfazer amizade", "", () => confirmarDesfazer(uid, voltar)),
       bt("Bloquear", "perigo", async () => { fecharFolha(); await bloquear(uid); voltar(); }),
-      bt("Denunciar pra equipe do Trela", "perigo", async () => {
+      bt("Denunciar pra equipe do bar", "perigo", async () => {
         const ult = [...mensagens].reverse().find(m => m.de === uid);
         try {
           await db.collection("denuncias").add({ de: EU.uid, deNome: EU.nome, contra: uid, contraNome: nome, texto: ult ? ult.texto.slice(0, 500) : "", criado: agoraServidor() });
           await bloquear(uid);
-          folha([el("h4", "", "Denúncia enviada"), el("p", "", "A equipe do Trela recebeu e " + nome + " foi bloqueado(a) pra ti."), bt("Ok", "sim", () => { fecharFolha(); voltar(); })]);
+          folha([el("h4", "", "Denúncia enviada"), el("p", "", "A equipe do bar recebeu e " + nome + " foi bloqueado(a) pra ti."), bt("Ok", "sim", () => { fecharFolha(); voltar(); })]);
         } catch (err) { fecharFolha(); erroToast("Não deu pra denunciar agora. Tenta de novo."); }
       }),
       bt("Cancelar", "", fecharFolha)]);

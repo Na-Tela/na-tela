@@ -1,4 +1,4 @@
-// Configuração do projeto Firebase do Trela
+// Configuração do projeto Firebase do Oficial (trela-telao)
 // (Console do Firebase → Configurações do projeto → Seus apps → Web)
 // Pode ficar público: quem protege os dados são as regras do firestore.rules.
 window.FIREBASE_CONFIG = {
@@ -23,3 +23,11 @@ window.TEMPO_POR_RECADO = 8;
 // Notificações no celular: chave pública do Firebase (Configurações do projeto → Cloud Messaging →
 // Certificados push da Web). Vazia = a opção de notificação não aparece no app.
 window.VAPID_KEY = "BIh3VPifqcbnrCarsqcnMbQNF740GnGt0n9v2nQFcFt6lNlCjnSeHptk03AYBxpunoAqWhvD8RIJPyfkgQeTq0U";
+
+// Aberto em http:// (servidor local, ver testes/LEIA.md): emulador do Firebase, projeto falso demo-trela.
+// No site (https://) nada muda: é sempre o trela-telao.
+if (self.location.protocol === "http:") {
+  window.USAR_EMULADOR = true;
+  window.FIREBASE_CONFIG = { apiKey: "demo-chave", authDomain: self.location.hostname, projectId: "demo-trela", appId: "demo-app" };
+  window.VAPID_KEY = "";
+}

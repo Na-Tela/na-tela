@@ -9,7 +9,7 @@
 // Escrito sem recursos novos de JavaScript/CSS pra rodar em navegador de Smart TV.
 function portaEquipe(caixa, aoLiberar, aoSair, opcoes) {
   opcoes = opcoes || {};
-  const auth = appTrela.auth();
+  const auth = appNaTela.auth();
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const trocar = (...filhos) => { while (caixa.firstChild) caixa.removeChild(caixa.firstChild); filhos.forEach(f => caixa.appendChild(f)); };
   const estilo = document.createElement("style");

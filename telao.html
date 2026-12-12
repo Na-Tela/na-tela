@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Telão · Trela</title>
+<title>Telão · Na Tela</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="estilo.css?v=202611222327">
+<link rel="stylesheet" href="estilo.css?v=202612120030">
 <style>
   html,body{height:100%;overflow:hidden;background:#09060d;margin:0}
   /* --u = 1% da largura do telão (16:9). O JS ajusta; este é só o valor inicial. */
-  :root{--u:10px}
+  :root{--u:10px;--u:min(1vw,1.7778vh);--u:min(1vw,1.7778dvh)}   /* já nasce no tamanho certo, sem a tela pular */
   body{display:flex;align-items:center;justify-content:center}
   .tv{position:relative;width:calc(var(--u) * 100);height:calc(var(--u) * 56.25);overflow:hidden;cursor:none;flex:none}
   .glow{position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(60% 70% at 15% 10%,rgba(169,92,242,.28),transparent 60%),radial-gradient(50% 60% at 95% 100%,rgba(255,63,164,.22),transparent 60%)}
@@ -20,25 +20,25 @@
   .corfundo.on{opacity:.34}
   .topo{position:absolute;left:calc(var(--u) * 4);right:calc(var(--u) * 4);top:calc(var(--u) * 3.5);display:flex;justify-content:space-between;align-items:flex-start}
   .logo{font-size:calc(var(--u) * 6.5)}
-  .noite{text-align:right;font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.14em;font-size:calc(var(--u) * 1.25);color:var(--muted)}
+  .noite{text-align:right;font-family:var(--f-body);font-weight:600;text-transform:none;letter-spacing:.01em;font-size:calc(var(--u) * 1.5);color:var(--muted)}
   /* Termômetro da noite: sobe com recados, fotos, reações e comentários dos últimos 10 minutos */
   /* Coluna da direita: fila, termômetro e QR code, empilhados de baixo pra cima */
   .lado{position:absolute;right:calc(var(--u) * 4);bottom:calc(var(--u) * 4);width:calc(var(--u) * 18);display:flex;flex-direction:column;gap:calc(var(--u) * 1);z-index:3}
   /* Termômetro da noite: card em cima do QR code, com a barra deitada (enche da esquerda pra direita) */
-  .termo{display:flex;flex-direction:column;gap:calc(var(--u) * .9);background:rgba(23,18,31,.94);border:calc(var(--u) * .15) solid rgba(169,92,242,.6);border-radius:calc(var(--u) * 1.4);padding:calc(var(--u) * 1.3) calc(var(--u) * 1.4);box-shadow:0 0 calc(var(--u) * 2.4) rgba(169,92,242,.25)}
+  .termo{display:flex;flex-direction:column;gap:calc(var(--u) * .9);background:rgba(23,18,31,.94);border:calc(var(--u) * .15) solid rgba(169,92,242,.6);border-radius:calc(var(--u) * 1.4);padding:calc(var(--u) * 1.3) calc(var(--u) * 1.4);box-shadow:none}
   .termo-tx{gap:calc(var(--u) * .5)}
   .termo-tx small{font-size:calc(var(--u) * 1.05)}
   .termo-tx b{font-size:calc(var(--u) * 3.4);white-space:nowrap}
   .termo-tx span{font-size:calc(var(--u) * 1.1)}
   .termo-tb{position:relative;order:2;height:calc(var(--u) * 2.2);margin-left:calc(var(--u) * 1.2)}
   .termo-tubo{left:0;right:0;top:calc(var(--u) * .3);bottom:calc(var(--u) * .3)}
-  .termo-tubo i{top:0;width:var(--nivel,6%);background:linear-gradient(90deg,var(--lilas),var(--neon) 55%,var(--laranja));background-size:calc(var(--u) * 14) 100%;box-shadow:0 0 calc(var(--u) * 1.4) var(--neon)}
+  .termo-tubo i{top:0;width:var(--nivel,6%);background:linear-gradient(90deg,var(--lilas),var(--neon) 55%,var(--laranja));background-size:calc(var(--u) * 14) 100%;box-shadow:none}
   .termo-tubo::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--u) * 1.6),rgba(9,6,13,.55) calc(var(--u) * 1.6),rgba(9,6,13,.55) calc(var(--u) * 1.75))}
-  .termo-bulbo{position:absolute;left:calc(var(--u) * -1.2);top:0;width:calc(var(--u) * 2.2);height:calc(var(--u) * 2.2);border-radius:50%;background:var(--lilas);border:calc(var(--u) * .15) solid rgba(255,255,255,.35);box-sizing:border-box;box-shadow:0 0 calc(var(--u) * 1.6) var(--lilas)}
+  .termo-bulbo{position:absolute;left:calc(var(--u) * -1.2);top:0;width:calc(var(--u) * 2.2);height:calc(var(--u) * 2.2);border-radius:50%;background:var(--lilas);border:calc(var(--u) * .15) solid rgba(255,255,255,.35);box-sizing:border-box;box-shadow:none}
   .termo-tx span{order:3}
   /* ===== Termômetro em pé ===== */
   .termo{position:absolute;z-index:3;flex-direction:column!important;align-items:center;justify-content:flex-start;gap:calc(var(--u) * 1.1)!important;padding:calc(var(--u) * 1.4) calc(var(--u) * 1)!important;box-sizing:border-box}
-  .termo::before{content:"Termômetro";font-family:var(--f-mono);font-size:calc(var(--u) * 1.05);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .termo::before{content:"Termômetro";font-family:var(--f-body);font-weight:600;font-size:calc(var(--u) * 1.26);letter-spacing:.01em;text-transform:none;color:var(--muted)}
   .termo-tb{order:1!important;flex:1;width:calc(var(--u) * 4.4)!important;height:auto!important;margin:0!important;min-height:0}
   .termo-tubo{left:calc(var(--u) * 0.95)!important;right:calc(var(--u) * 0.95)!important;top:0!important;bottom:calc(var(--u) * 3.8)!important}
   .termo-tubo i{top:auto!important;right:0;width:auto!important;height:var(--nivel,6%);background:linear-gradient(0deg,var(--lilas),var(--neon) 50%,var(--laranja))!important;background-size:100% calc(var(--u) * 30)!important;background-position:bottom!important}
@@ -58,7 +58,7 @@
   .termo-tubo{position:absolute;border-radius:999px;background:rgba(255,255,255,.12);border:calc(var(--u) * .15) solid rgba(255,255,255,.35);overflow:hidden}
   .termo-tubo i{position:absolute;left:0;bottom:0;border-radius:999px;transition:width 1.2s ease,height 1.2s ease}
   .termo-tx{min-width:0;display:flex;flex-direction:column}
-  .termo-tx small{font-family:var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.2;white-space:nowrap}
+  .termo-tx small{font-family:var(--f-body);font-weight:600;letter-spacing:.01em;text-transform:none;color:var(--muted);line-height:1.2;white-space:nowrap}
   .termo-tx b{font-family:var(--f-display);font-weight:400;line-height:1;text-transform:uppercase;color:var(--ink);overflow:hidden}
   .termo-tx span{line-height:1.25;color:var(--muted)}
   .termo{transition:border-color .6s,box-shadow .6s}
@@ -70,7 +70,7 @@
   /* Ranking da noite e bingo */
   .rk-tv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u) * 1.4);width:100%}
   .rk-tv div{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:calc(var(--u) * 1.4);padding:calc(var(--u) * 1.4) calc(var(--u) * 1.8);min-width:0}
-  .rk-tv small{display:block;font-family:var(--f-mono);font-size:calc(var(--u) * 1.05);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+  .rk-tv small{display:block;font-family:var(--f-body);font-weight:600;font-size:calc(var(--u) * 1.26);letter-spacing:.01em;text-transform:none;color:var(--c)}
   .rk-tv b{display:block;font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:calc(var(--u) * 3.4);line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rk-tv span{display:block;font-size:calc(var(--u) * 1.3);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rk-tv em{font-style:normal;color:var(--ink);font-weight:700}
@@ -90,7 +90,7 @@
   .foto img{max-height:100%;max-width:100%;border-radius:calc(var(--u) * 1);border:calc(var(--u) * .5) solid var(--ink);transform:rotate(-2deg);box-shadow:0 calc(var(--u) * 1.5) calc(var(--u) * 4) rgba(0,0,0,.5)}
   .corpo > * + *{margin-top:calc(var(--u) * 1.4)}
   .corpo{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;max-height:100%}
-  .selo{align-self:flex-start;font-family:var(--f-mono);font-size:calc(var(--u) * 1.3);letter-spacing:.16em;text-transform:uppercase;background:var(--laranja);color:#1a0b05;padding:calc(var(--u) * .4) calc(var(--u) * 1.1);border-radius:99px}
+  .selo{align-self:flex-start;font-family:var(--f-body);font-weight:600;font-size:calc(var(--u) * 1.56);letter-spacing:.01em;text-transform:none;background:var(--laranja);color:#1a0b05;padding:calc(var(--u) * .4) calc(var(--u) * 1.1);border-radius:99px}
   .novo{background:var(--neon);color:#1d0612}
   .texto{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-height:1.02;font-size:calc(var(--u) * 5.4);text-wrap:balance;margin:0;overflow-wrap:anywhere;color:var(--c,var(--ink));text-shadow:0 0 calc(var(--u) * 1.2) rgba(0,0,0,.35)}
   .texto.longo{font-size:calc(var(--u) * 4)}
@@ -103,13 +103,13 @@
   @keyframes flash{0%{opacity:0}6%{opacity:1}22%{opacity:.85}100%{opacity:0}}
   .casa .foto{position:relative}
   .casa .foto img{border:0;border-radius:calc(var(--u) * .4);background:#f6efe6;padding:calc(var(--u) * 1.2) calc(var(--u) * 1.2) calc(var(--u) * 5);transform:rotate(-4deg);
-    box-shadow:0 0 0 calc(var(--u) * .25) rgba(255,63,164,.7),0 0 calc(var(--u) * 5) rgba(255,63,164,.55),0 calc(var(--u) * 2) calc(var(--u) * 5) rgba(0,0,0,.6)}
+    box-shadow:0 0 0 calc(var(--u) * .25) rgba(255,63,164,.7),0 calc(var(--u) * 2) calc(var(--u) * 5) rgba(0,0,0,.6)}
   .casa.nova .foto img{animation:polaroid 1.1s cubic-bezier(.2,1.3,.4,1) both,revela 2.6s ease-out .35s both}
   @keyframes polaroid{from{opacity:0;transform:translateY(calc(var(--u) * -12)) rotate(-18deg) scale(.7)}to{opacity:1;transform:rotate(-4deg)}}
   @keyframes revela{from{filter:brightness(2.2) saturate(0) blur(3px)}55%{filter:brightness(1.3) saturate(.6) blur(.5px)}to{filter:none}}
   .carimbo{position:absolute;right:calc(var(--u) * -1.5);bottom:calc(var(--u) * 1.4);z-index:2;font-family:var(--f-display);font-size:calc(var(--u) * 2.3);letter-spacing:.06em;text-transform:uppercase;line-height:1;
     color:#fff;background:var(--neon);padding:calc(var(--u) * .7) calc(var(--u) * 1.3);border-radius:calc(var(--u) * .6);transform:rotate(7deg);
-    box-shadow:0 0 calc(var(--u) * 2.5) var(--neon),0 0 0 calc(var(--u) * .25) #fff;display:flex;align-items:center;gap:calc(var(--u) * .7);white-space:nowrap}
+    box-shadow:0 0 0 calc(var(--u) * .25) #fff;display:flex;align-items:center;gap:calc(var(--u) * .7);white-space:nowrap}
   .carimbo svg{width:calc(var(--u) * 2.2);height:calc(var(--u) * 2.2)}
   .casa.nova .carimbo{animation:carimba .55s cubic-bezier(.2,1.6,.4,1) 1.1s both}
   @keyframes carimba{from{opacity:0;transform:rotate(-20deg) scale(3)}to{opacity:1;transform:rotate(7deg) scale(1)}}
@@ -118,7 +118,7 @@
   .brilhos i{position:absolute;width:calc(var(--u) * 1.1);height:calc(var(--u) * 1.1);background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:brilho 1.4s ease-out both}
   @keyframes brilho{0%{opacity:0;transform:scale(.2)}30%{opacity:1;transform:scale(1.4) rotate(45deg)}100%{opacity:0;transform:scale(.4) rotate(120deg)}}
   @media (prefers-reduced-motion:reduce){.flash.vai,.casa.nova .foto img,.casa.nova .carimbo,.brilhos i{animation:none!important;opacity:1}.flash.vai{opacity:0}}
-  .de{font-family:var(--f-mono);font-size:calc(var(--u) * 2);letter-spacing:.1em;text-transform:uppercase;color:var(--c,var(--neon));display:flex;align-items:center}
+  .de{font-family:var(--f-body);font-weight:600;font-size:calc(var(--u) * 2.4);letter-spacing:.01em;text-transform:none;color:var(--c,var(--neon));display:flex;align-items:center}
   .de:empty{display:none}
   .de .av{margin-right:calc(var(--u) * 1.1);flex:none;width:calc(var(--u) * 4.2);height:calc(var(--u) * 4.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 calc(var(--u) * 1.9)/1 var(--f-body);letter-spacing:0;color:#140c1b;background:var(--cor,var(--lilas)) center/cover no-repeat;box-shadow:0 0 0 calc(var(--u) * .3) var(--c,var(--neon))}
   .reacs span + span{margin-left:calc(var(--u) * 1.2)}
@@ -132,7 +132,7 @@
   .qr{position:relative;background:var(--ink);color:#0d0a12;border-radius:calc(var(--u) * 1.4);padding:calc(var(--u) * 1.4);text-align:center}
   .qr #qrcode img,.qr #qrcode canvas{width:100%!important;height:auto!important;display:block}
   .qr p{margin:calc(var(--u) * 1) 0 0;font-family:var(--f-display);font-size:calc(var(--u) * 1.7);line-height:1.05;text-transform:uppercase;text-wrap:balance}
-  .fila{font-family:var(--f-mono);font-size:calc(var(--u) * 1.2);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:right}
+  .fila{font-family:var(--f-body);font-weight:600;font-size:calc(var(--u) * 1.44);letter-spacing:.01em;text-transform:none;color:var(--muted);text-align:right}
   .fila b{margin-left:calc(var(--u) * .8);font-family:var(--f-display);font-weight:400;font-size:calc(var(--u) * 2.6);letter-spacing:0;color:var(--ink);line-height:1}
   .barra{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u) * .6);background:var(--line)}
   .barra i{display:block;height:100%;width:0;background:var(--neon)}
@@ -155,31 +155,36 @@
   .vivo{position:absolute;left:calc(var(--u) * 4);right:calc(var(--u) * 26);bottom:calc(var(--u) * 2.6);height:calc(var(--u) * 4.6);display:flex;align-items:center;background:rgba(255,255,255,.06);border:calc(var(--u) * .15) solid var(--c,var(--neon));border-radius:calc(var(--u) * 1.2);padding:0 calc(var(--u) * 1.4) 0 calc(var(--u) * .6);overflow:hidden}
   .vivo .vi-ic{flex:none;width:calc(var(--u) * 3.4);height:calc(var(--u) * 3.4);border-radius:calc(var(--u) * .8);display:flex;align-items:center;justify-content:center;background:var(--c,var(--neon));color:#140c1b;margin-right:calc(var(--u) * 1.2)}
   .vivo .vi-ic svg{width:calc(var(--u) * 2.2);height:calc(var(--u) * 2.2)}
-  .vivo .vi-rot{flex:none;font-family:var(--f-mono);font-size:calc(var(--u) * 1.15);letter-spacing:.16em;text-transform:uppercase;color:var(--c,var(--neon));margin-right:calc(var(--u) * 1.4)}
+  .vivo .vi-rot{flex:none;font-family:var(--f-body);font-weight:600;font-size:calc(var(--u) * 1.38);letter-spacing:.01em;text-transform:none;color:var(--c,var(--neon));margin-right:calc(var(--u) * 1.4)}
   .vivo .vi-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 calc(var(--u) * 1.9)/1.1 var(--f-body)}
   .vivo .vi-txt.troca{animation:viTroca .5s ease-out}
+  .vivo .vi-rolo{display:inline-block}
+  .vivo .vi-txt.rola{text-overflow:clip}
+  .vivo .vi-txt.rola .vi-rolo{animation:viRola var(--dur,6s) ease-in-out infinite alternate}
+  @keyframes viRola{0%,18%{transform:none}82%,100%{transform:translateX(var(--dx,0))}}
+  @media (prefers-reduced-motion:reduce){.vivo .vi-txt.rola .vi-rolo{animation:none}.vivo .vi-txt.rola{text-overflow:ellipsis}.vivo .vi-rolo{display:inline}}
   @keyframes viTroca{from{opacity:0;transform:translateY(calc(var(--u) * 1))}to{opacity:1;transform:none}}
-  .vivo .vi-cta{flex:none;font-family:var(--f-mono);font-size:calc(var(--u) * 1.05);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-left:calc(var(--u) * 1.4)}
+  .vivo .vi-cta{flex:none;font-family:var(--f-body);font-weight:600;font-size:calc(var(--u) * 1.26);letter-spacing:.01em;text-transform:none;color:var(--muted);margin-left:calc(var(--u) * 1.4)}
   .selo-ev{background:var(--c2,var(--neon));color:#140c1b}
 
   .evento{align-items:stretch}
   .palco.dica .dica-txt{font-size:calc(var(--u) * 3.4);line-height:1.25;max-width:90%}
   .ev-tv{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
   .ev-cab{display:flex;align-items:center}
-  .ev-cab .ev-ic{flex:none;width:calc(var(--u) * 5.6);height:calc(var(--u) * 5.6);border-radius:calc(var(--u) * 1.3);display:flex;align-items:center;justify-content:center;background:var(--c);color:#140c1b;margin-right:calc(var(--u) * 2);box-shadow:0 0 calc(var(--u) * 3) var(--c)}
+  .ev-cab .ev-ic{flex:none;width:calc(var(--u) * 5.6);height:calc(var(--u) * 5.6);border-radius:calc(var(--u) * 1.3);display:flex;align-items:center;justify-content:center;background:var(--c);color:#140c1b;margin-right:calc(var(--u) * 2);box-shadow:none}
   .ev-cab .ev-ic svg{width:calc(var(--u) * 3.4);height:calc(var(--u) * 3.4)}
-  .ev-cab small{display:block;font-family:var(--f-mono);font-size:calc(var(--u) * 1.4);letter-spacing:.18em;text-transform:uppercase;color:var(--c)}
+  .ev-cab small{display:block;font-family:var(--f-body);font-weight:600;font-size:calc(var(--u) * 1.68);letter-spacing:.01em;text-transform:none;color:var(--c)}
   .ev-cab h2{margin:calc(var(--u) * .4) 0 0;font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:calc(var(--u) * 4);line-height:1;color:var(--ink);overflow:hidden;max-height:calc(var(--u) * 8.2)}
   .ev-cab h2.longo{font-size:calc(var(--u) * 3)}
   .ev-cab > div{min-width:0}
   .ev-cab .premio{display:inline-block;margin-top:calc(var(--u) * .8);font:700 calc(var(--u) * 1.7)/1 var(--f-body);border:calc(var(--u) * .15) solid var(--c);border-radius:99px;padding:calc(var(--u) * .5) calc(var(--u) * 1.3)}
   .ev-corpo{margin-top:calc(var(--u) * 1.6)}
-  .ev-cta{margin:calc(var(--u) * 1.4) 0 0;font-family:var(--f-mono);font-size:calc(var(--u) * 1.3);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .ev-cta{margin:calc(var(--u) * 1.4) 0 0;font-family:var(--f-body);font-weight:600;font-size:calc(var(--u) * 1.56);letter-spacing:.01em;text-transform:none;color:var(--muted)}
   .ev-cta b{color:var(--ink)}
   .podio{display:flex;align-items:flex-end}
   .podio .lug{width:calc(var(--u) * 11);margin-right:calc(var(--u) * 2.2);text-align:center}
   .podio .lug .im{position:relative;width:calc(var(--u) * 11);height:calc(var(--u) * 11);border-radius:calc(var(--u) * 1.2);overflow:hidden;border:calc(var(--u) * .35) solid var(--ink);background:var(--panel)}
-  .podio .lug.p1 .im{width:calc(var(--u) * 13);height:calc(var(--u) * 13);border-color:var(--c);box-shadow:0 0 calc(var(--u) * 3) var(--c)}
+  .podio .lug.p1 .im{width:calc(var(--u) * 13);height:calc(var(--u) * 13);border-color:var(--c);box-shadow:none}
   .podio .lug.p1{width:calc(var(--u) * 13)}
   .podio .lug img{width:100%;height:100%;object-fit:cover;display:block}
   .podio .lug .pos{position:absolute;left:calc(var(--u) * .7);top:calc(var(--u) * .7);background:var(--c);color:#140c1b;font-family:var(--f-display);font-size:calc(var(--u) * 2.2);line-height:1;padding:calc(var(--u) * .35) calc(var(--u) * .8);border-radius:calc(var(--u) * .6)}
@@ -191,7 +196,7 @@
   .miniaturas{display:flex;margin-top:calc(var(--u) * 1.4)}
   .miniaturas img{width:calc(var(--u) * 7.5);height:calc(var(--u) * 7.5);object-fit:cover;border-radius:calc(var(--u) * .9);border:calc(var(--u) * .25) solid var(--ink);margin-right:calc(var(--u) * 1.2);transform:rotate(-2deg);background:var(--panel)}
   .miniaturas img:nth-child(even){transform:rotate(2deg)}
-  .ev-n{font-family:var(--f-mono);font-size:calc(var(--u) * 1.3);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:calc(var(--u) * 1.2)}
+  .ev-n{font-family:var(--f-body);font-weight:600;font-size:calc(var(--u) * 1.56);letter-spacing:.01em;text-transform:none;color:var(--muted);margin-top:calc(var(--u) * 1.2)}
   .barras-tv > div + div{margin-top:calc(var(--u) * 1.1)}
   .barras-tv > div{position:relative;height:calc(var(--u) * 4.2);border-radius:calc(var(--u) * 1);background:rgba(255,255,255,.06);overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--u) * 1.6);max-width:calc(var(--u) * 62)}
   .barras-tv i{position:absolute;left:0;top:0;bottom:0;background:var(--c);opacity:.45;transition:width .6s}
@@ -206,13 +211,13 @@
   .modo-concurso .glow{background:radial-gradient(60% 70% at 15% 10%,rgba(255,201,77,.30),transparent 60%),radial-gradient(50% 60% at 95% 100%,rgba(255,63,164,.22),transparent 60%)}
   .modo-concurso .barra i{background:var(--ouro)}
   .conc .conc-cab{display:flex;flex-direction:column}
-  .conc-aviso{align-self:flex-start;display:flex;align-items:center;background:var(--ouro);color:#2a1c00;font:700 calc(var(--u) * 1.35)/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;padding:calc(var(--u) * .55) calc(var(--u) * 1.2);border-radius:99px;animation:pisca 2s ease-in-out infinite}
+  .conc-aviso{align-self:flex-start;display:flex;align-items:center;background:var(--ouro);color:#2a1c00;font:600 calc(var(--u) * 1.62)/1 var(--f-body);letter-spacing:.01em;text-transform:none;padding:calc(var(--u) * .55) calc(var(--u) * 1.2);border-radius:99px;animation:pisca 2s ease-in-out infinite}
   .conc-aviso i{width:calc(var(--u) * .9);height:calc(var(--u) * .9);border-radius:50%;background:#2a1c00;margin-right:calc(var(--u) * .8)}
   @keyframes pisca{0%,100%{box-shadow:0 0 0 0 rgba(255,201,77,.6)}50%{box-shadow:0 0 0 calc(var(--u) * .8) rgba(255,201,77,0)}}
   .conc-tit{display:flex;align-items:center;margin-top:calc(var(--u) * 1.2)}
-  .conc-tit .ev-ic{flex:none;width:calc(var(--u) * 4.4);height:calc(var(--u) * 4.4);border-radius:calc(var(--u) * 1);display:flex;align-items:center;justify-content:center;background:var(--ouro);color:#2a1c00;margin-right:calc(var(--u) * 1.4);box-shadow:0 0 calc(var(--u) * 2.4) rgba(255,201,77,.7)}
+  .conc-tit .ev-ic{flex:none;width:calc(var(--u) * 4.4);height:calc(var(--u) * 4.4);border-radius:calc(var(--u) * 1);display:flex;align-items:center;justify-content:center;background:var(--ouro);color:#2a1c00;margin-right:calc(var(--u) * 1.4);box-shadow:none}
   .conc-tit .ev-ic svg{width:calc(var(--u) * 2.8);height:calc(var(--u) * 2.8)}
-  .conc-tit small{display:block;font-family:var(--f-mono);font-size:calc(var(--u) * 1.2);letter-spacing:.16em;text-transform:uppercase;color:var(--ouro)}
+  .conc-tit small{display:block;font-family:var(--f-body);font-weight:600;font-size:calc(var(--u) * 1.44);letter-spacing:.01em;text-transform:none;color:var(--ouro)}
   .conc-tit h2{margin:calc(var(--u) * .3) 0 0;font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:calc(var(--u) * 3.4);line-height:1;color:var(--ink)}
   .conc-tit .premio{margin-left:calc(var(--u) * 2);font:700 calc(var(--u) * 1.5)/1 var(--f-body);border:calc(var(--u) * .15) solid var(--ouro);color:var(--ouro);border-radius:99px;padding:calc(var(--u) * .5) calc(var(--u) * 1.2);white-space:nowrap}
   .grade4{display:flex;margin-top:calc(var(--u) * 2)}
@@ -224,7 +229,7 @@
   .g4 b{display:block;margin-top:calc(var(--u) * .9);font:700 calc(var(--u) * 1.7)/1.1 var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .g4 span{display:block;margin-top:calc(var(--u) * .3);font-family:var(--f-mono);font-size:calc(var(--u) * 1.25);letter-spacing:.08em;color:var(--ouro)}
   .conc .podio{margin-top:0}
-  .conc .podio .lug.p1 .im{border-color:var(--ouro);box-shadow:0 0 calc(var(--u) * 3) var(--ouro)}
+  .conc .podio .lug.p1 .im{border-color:var(--ouro);box-shadow:none}
   .conc .podio .lug .pos{background:var(--ouro);color:#2a1c00}
   .conc .podio .lug.p2 .pos,.conc .podio .lug.p3 .pos{background:var(--ink)}
   .conc .podio .lug span{color:var(--ouro)}
@@ -243,7 +248,7 @@
   @keyframes varre1{from{transform:rotate(28deg)}to{transform:rotate(-22deg)}}
   @keyframes varre2{from{transform:rotate(-28deg)}to{transform:rotate(22deg)}}
   .festa .susp{position:relative;text-align:center}
-  .festa .susp small{display:block;font-family:var(--f-mono);font-size:calc(var(--u) * 1.6);letter-spacing:.24em;text-transform:uppercase;color:var(--ouro)}
+  .festa .susp small{display:block;font-family:var(--f-body);font-weight:600;font-size:calc(var(--u) * 1.92);letter-spacing:.01em;text-transform:none;color:var(--ouro)}
   .festa .susp h2{margin:calc(var(--u) * 1.4) 0 0;font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:calc(var(--u) * 7.5);line-height:1;color:var(--ink);animation:tambor .5s ease-in-out infinite alternate}
   @keyframes tambor{from{transform:scale(1);opacity:.85}to{transform:scale(1.06);opacity:1}}
   .festa .pontos{margin-top:calc(var(--u) * 2.4);display:flex;justify-content:center}
@@ -268,7 +273,7 @@
   .festa .rev .tx > *{animation:sobeTx .7s ease-out both}
   .festa .rev .tx > *:nth-child(2){animation-delay:.25s}.festa .rev .tx > *:nth-child(3){animation-delay:.5s}.festa .rev .tx > *:nth-child(4){animation-delay:.75s}.festa .rev .tx > *:nth-child(5){animation-delay:1s}
   @keyframes sobeTx{from{opacity:0;transform:translateY(calc(var(--u) * 3))}to{opacity:1;transform:none}}
-  .festa .rev small{display:block;font-family:var(--f-mono);font-size:calc(var(--u) * 1.6);letter-spacing:.22em;text-transform:uppercase;color:var(--ouro)}
+  .festa .rev small{display:block;font-family:var(--f-body);font-weight:600;font-size:calc(var(--u) * 1.92);letter-spacing:.01em;text-transform:none;color:var(--ouro)}
   .festa .rev .ven{margin:calc(var(--u) * .8) 0 0;font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:calc(var(--u) * 3.4);line-height:1;color:var(--ink);letter-spacing:.04em}
   .festa .rev .nome{margin:calc(var(--u) * .6) 0 0;font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:calc(var(--u) * 10);line-height:.92;color:var(--ouro);overflow-wrap:anywhere;text-shadow:0 0 calc(var(--u) * 2) rgba(255,201,77,.45)}
   @supports ((-webkit-background-clip:text) or (background-clip:text)){
@@ -299,7 +304,7 @@
   .regra-tv{font-size:calc(var(--u) * 4.2)!important;line-height:1.02!important;color:var(--ink)!important;max-width:calc(var(--u) * 46)}
   .festa.giro{background:radial-gradient(60% 70% at 50% 45%,rgba(61,220,151,.25),transparent 70%),#050308}
   .giro-box{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
-  .giro-box small{font-family:var(--f-mono);font-size:calc(var(--u) * 1.5);letter-spacing:.22em;text-transform:uppercase;color:var(--ok)}
+  .giro-box small{font-family:var(--f-body);font-weight:600;font-size:calc(var(--u) * 1.8);letter-spacing:.01em;text-transform:none;color:var(--ok)}
   .roda-wrap{position:relative;width:calc(var(--u) * 30);height:calc(var(--u) * 30);margin-top:calc(var(--u) * 1.4);transition:width .8s,height .8s}
   .roda{width:100%;height:100%;transition:transform 5s cubic-bezier(.12,.75,.12,1);filter:drop-shadow(0 0 calc(var(--u) * 2) rgba(61,220,151,.45))}
   .ponteiro{position:absolute;left:50%;top:calc(var(--u) * -1.6);z-index:1;width:0;height:0;margin-left:calc(var(--u) * -1.6);border-left:calc(var(--u) * 1.6) solid transparent;border-right:calc(var(--u) * 1.6) solid transparent;border-top:calc(var(--u) * 3) solid var(--ink);filter:drop-shadow(0 calc(var(--u) * .3) calc(var(--u) * .5) rgba(0,0,0,.6))}
@@ -307,7 +312,7 @@
   .giro-box.revela .roda-wrap{width:calc(var(--u) * 14);height:calc(var(--u) * 14)}
   .giro-box.revela .giro-tit{font-size:calc(var(--u) * 5.6);animation:sobeTx .7s ease-out both}
   .giro-tit .nova{display:block;font-family:var(--f-mono);font-size:calc(var(--u) * 1.6);letter-spacing:.2em;color:var(--ok);margin-bottom:calc(var(--u) * 1)}
-  .cortina{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;overflow:auto;background:rgba(9,6,13,.92);z-index:5;cursor:default;padding:16px}
+  .cortina{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;overflow:auto;background:rgba(9,6,13,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:5;cursor:default;padding:16px}
   .cortina > div > * + *{margin-top:12px}
   .cortina > div{display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:440px;text-align:center}
   .cortina p{color:var(--muted);margin:0;font-size:14px}
@@ -335,6 +340,51 @@
     #ligar{font-size:34px;padding:22px}
   }
   .auto{font-size:14px;color:var(--muted)}
+
+  /* =====================================================================
+     Visual novo do telão, no espírito "Repouso Neon" da Na Tela:
+     fundo liso, ponto vermelho de "no ar" com relógio, e o recado assentado no centro.
+     ===================================================================== */
+  .tv{background:#09060d}
+  :root{--fita:#FFD23F;--grava:#E63B2E}
+  .logo{font-size:calc(var(--u) * 5.2)}
+  /* canto de cima à direita: "no ar" com o relógio, e o nome da noite embaixo */
+  .noite{display:flex;flex-direction:column;align-items:flex-end}
+  .noite .no-ar{display:flex;align-items:center;font-family:var(--f-mono);font-size:calc(var(--u) * 1.15);letter-spacing:.18em;color:var(--ink)}
+  .noite .no-ar i{width:calc(var(--u) * .9);height:calc(var(--u) * .9);border-radius:50%;background:var(--grava);margin-right:calc(var(--u) * .8);box-shadow:0 0 calc(var(--u) * .9) var(--grava);animation:noAr 2.4s ease-in-out infinite}
+  .noite .no-ar span{color:var(--muted);margin:0 calc(var(--u) * .7)}
+  .noite .no-ar time{font-variant-numeric:tabular-nums}
+  @keyframes noAr{0%,100%{opacity:1}50%{opacity:.35}}
+  .noite b{margin-top:calc(var(--u) * .5);font-size:calc(var(--u) * 3);max-width:calc(var(--u) * 40);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* recado: um fio neon na cor do recado separa o texto de quem mandou */
+  .palco .de{position:relative;padding-top:calc(var(--u) * 1.4)}
+  .palco .de::before{content:"";position:absolute;left:0;top:0;width:calc(var(--u) * 6);height:calc(var(--u) * .25);border-radius:9px;background:var(--c,var(--neon));box-shadow:none}
+  .texto{font-size:calc(var(--u) * 5.8);text-shadow:0 0 calc(var(--u) * 2.4) rgba(0,0,0,.45)}
+  .texto.vazio{color:rgba(246,239,230,.55)}
+  /* QR: cartão com cantos amarelos e chamada mais clara */
+  .qr{border-radius:calc(var(--u) * 1.2);box-shadow:0 0 0 calc(var(--u) * .25) rgba(255,210,63,.0),0 calc(var(--u) * 1.4) calc(var(--u) * 3.6) rgba(0,0,0,.55)}
+  .qr p{font-size:calc(var(--u) * 1.55)}
+  .qr p small{display:block;margin-top:calc(var(--u) * .5);font-family:var(--f-mono);font-size:calc(var(--u) * .95);letter-spacing:.12em;color:#6b5a7c}
+  /* termômetro: mais baixo e mais leve, alinhado com o QR embaixo */
+  .termo{top:calc(var(--u) * 16)!important;bottom:calc(var(--u) * 4)!important;background:rgba(23,18,31,.72)!important;border-color:rgba(169,92,242,.4)!important}
+  /* faixa ao vivo: mesma linha de base do QR e do termômetro */
+  .vivo{background:rgba(23,18,31,.8);bottom:calc(var(--u) * 4)}
+  .com-vivo .palco{bottom:calc(var(--u) * 10)}
+  .lennon-tv{bottom:calc(var(--u) * 2.3);right:calc(var(--u) * 5)}
+  .barra{height:calc(var(--u) * .45)}
+  .barra i{box-shadow:none}
+  /* tela de ligar: o contorno de foco do botão não encosta mais no texto de baixo */
+  #ligar{margin-bottom:10px}
+  #ligar + .auto{margin-top:18px}
+  @media (prefers-reduced-motion:reduce){.noite .no-ar i{animation:none}}
+
+  /* Menos cara de IA: sai a grade de cruzinhas e a moldura de cantos;
+     o fundo fica liso e o recado manda. */
+  .palco .de::before{box-shadow:none}
+  .noite b{text-transform:uppercase}
+  .noite .no-ar{font-family:var(--f-body);font-weight:600;letter-spacing:0;font-size:calc(var(--u) * 1.45)}
+  .qr p small{font-family:var(--f-body);font-weight:600;letter-spacing:0;text-transform:none;font-size:calc(var(--u) * 1.2);color:#5b4a6c}
+  .termo{box-shadow:none}
 </style>
 </head>
 <body>
@@ -343,8 +393,8 @@
   <div class="corfundo" id="corFundo" aria-hidden="true"></div>
   <div class="flash" id="flash" aria-hidden="true"></div>
   <div class="topo">
-    <div class="logo"><img src="logo.svg?v=3" alt="trela"></div>
-    <div class="noite">Hoje no Trela<b id="noite">Bem-vindos</b>
+    <div class="logo"><img src="logo.svg?v=4" alt="Na Tela"></div>
+    <div class="noite"><span class="no-ar"><i aria-hidden="true"></i>No ar<span aria-hidden="true">·</span><time id="relogio"></time></span><b id="noite">Bem-vindos</b>
     </div>
   </div>
   <div class="palco" id="palco"><div class="corpo"><p class="texto vazio">Manda o primeiro recado da noite</p></div></div>
@@ -354,7 +404,7 @@
     </div>
   <div class="lado">
     <div class="fila" id="fila" hidden>Na fila<b id="nFila">0</b></div>
-    <div class="qr"><div id="qrcode"></div><p>Escaneia e entra no Trela</p></div>
+    <div class="qr"><div id="qrcode"></div><p>Escaneia e manda teu recado<small>Aparece aqui na hora</small></p></div>
   </div>
   <div class="vivo" id="vivo" hidden><span class="vi-ic" id="viIc"></span><span class="vi-rot">Ao vivo</span><span class="vi-txt" id="viTxt"></span><span class="vi-cta" id="viCta">Participa pelo app</span></div>
   <div class="lennon-tv" data-marca-lennon="tv"></div>
@@ -369,7 +419,7 @@
 
 <div class="cortina" id="cortina">
   <div>
-    <div class="logo" style="font-size:72px"><img src="logo.svg?v=3" alt="trela"></div>
+    <div class="logo" style="font-size:72px"><img src="logo.svg?v=4" alt="Na Tela"></div>
     <div id="porta" style="display:flex;justify-content:center"></div>
     <button class="btn" id="ligar" hidden>Ligar o telão</button>
     <p class="auto" id="auto" hidden></p>
@@ -382,18 +432,18 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="config.js?v=202611222327"></script>
+<script src="config.js?v=202612120030"></script>
 <script>window.SESSAO_EQUIPE = true;</script>
-<script src="marca.js?v=202611222327"></script>
-<script src="comum.js?v=202611222327"></script>
-<script src="equipe.js?v=202611222327"></script>
+<script src="marca.js?v=202612120030"></script>
+<script src="comum.js?v=202612120030"></script>
+<script src="equipe.js?v=202612120030"></script>
 <script>
   // Escrito sem recursos novos de JavaScript pra rodar em navegador de Smart TV
   const $ = id => document.getElementById(id);
-  const auth = appTrela.auth();
+  const auth = appNaTela.auth();
   const DUR = window.TEMPO_POR_RECADO || 8;
-  const BAR_A_CADA = 4;  // um recado do Trela "repetir" a cada 4 recados da galera
-  const MAX_GALERA = 10; // só os 10 recados/fotos mais recentes da galera giram no telão (os do Trela não contam)
+  const BAR_A_CADA = 4;  // um recado do bar "repetir" a cada 4 recados da galera
+  const MAX_GALERA = 10; // só os 10 recados/fotos mais recentes da galera giram no telão (os do bar não contam)
   const mil = ts => (ts && ts.toMillis) ? ts.toMillis() : 0;
   const limpar = el => { while (el.firstChild) el.removeChild(el.firstChild); return el; };
   const junta = (a, b) => Object.assign({}, a, b);
@@ -452,7 +502,7 @@
 
   // ---------- Fila do telão ----------
   const itens = new Map();          // id -> dados
-  let prioridade = [], novos = [];  // recados do Trela entram em "prioridade", da galera em "novos"
+  let prioridade = [], novos = [];  // recados do bar entram em "prioridade", da galera em "novos"
   let atual = null, inicio = Date.now(), desdeBar = 0, barIdx = 0, rotIdx = 0, pararComs = null;
   let durAtual = DUR, desdeEv = 0, evIdx = 0;
   const EV_A_CADA = 3;          // uma tela de evento a cada 3 recados da galera
@@ -487,6 +537,12 @@
     return new Set(lista.slice(0, MAX_GALERA).map(r => r.id));
   }
 
+  // Relógio do canto (hora de Brasília do aparelho), atualiza a cada 20 s
+  (function () {
+    var r = $("relogio"); if (!r) return;
+    function bate() { var d = new Date(); r.textContent = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+    bate(); setInterval(bate, 20000);
+  })();
   function iniciar() {
     db.doc("config/geral").onSnapshot(s => { $("noite").textContent = (s.exists && s.data().noite) || "Bem-vindos"; }, () => {});
     iniciarEventos();
@@ -552,7 +608,7 @@
       publicarEstado();
       return;
     }
-    // Tela de evento: entra na roda (nunca na frente de recado novo ou do Trela)
+    // Tela de evento: entra na roda (nunca na frente de recado novo ou do bar)
     const evs = eventosAtivos();
     if (!eNovo && evs.length && (desdeEv >= EV_A_CADA || !temRoda())) {
       desdeEv = 0;
@@ -605,8 +661,8 @@
     palco.innerHTML = '<div class="foto" hidden><img alt=""></div><div class="corpo">' +
       '<span class="selo" hidden></span><p class="texto"></p><div class="de"></div><div class="reacs"></div><div class="coms"></div></div>';
     const selo = palco.querySelector(".selo");
-    if (bar) { selo.hidden = false; selo.textContent = "Recado do Trela"; }
-    else if (casa) { selo.hidden = false; selo.textContent = eNovo ? "Clique da equipe" : "Foto do Trela"; }
+    if (bar) { selo.hidden = false; selo.textContent = "Recado do bar"; }
+    else if (casa) { selo.hidden = false; selo.textContent = eNovo ? "Clique da equipe" : "Foto da casa"; }
     else if (r.acao && EVENTOS[r.acao]) {
       selo.hidden = false; selo.classList.add("selo-ev"); selo.style.setProperty("--c2", EVENTOS[r.acao].cor);
       const c = A[r.acao] || {};
@@ -618,7 +674,7 @@
     t.classList.toggle("longo", (r.texto || "").length > 60);
     t.classList.toggle("foto-leg", !!r.fotoId);
     const de = palco.querySelector(".de");
-    if (casa) de.textContent = "Foto da casa · Equipe do Trela";
+    if (casa) de.textContent = "Foto da casa · Equipe do bar";
     else if (!bar) {
       const av = document.createElement("span"); av.className = "av"; av.textContent = (r.nome || "?").charAt(0).toUpperCase();
       if (r.autor) {
@@ -629,7 +685,7 @@
     }
     if (casa) {
       const cb = document.createElement("span"); cb.className = "carimbo";
-      cb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto do Trela';
+      cb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto da casa';
       palco.querySelector(".foto").appendChild(cb);
       if (eNovo) efeitoFotoCasa(palco);
     }
@@ -836,8 +892,16 @@
     box.style.setProperty("--c", e.m.cor);
     $("viIc").innerHTML = e.m.ic;
     const t = $("viTxt");
-    if (e.k === "contagem") { const d = ateDe(e.c); t.innerHTML = escHtml(e.m.titulo(e.c)) + ' <span class="cont-tv">' + (d ? faltam(d) : "") + "</span>"; }
-    else t.textContent = (e.k === "roleta" ? "Regra da vez: " : e.m.rotulo + ": ") + e.m.titulo(e.c);
+    if (e.k === "contagem") { t.dataset.txt = ""; t.classList.remove("rola"); const d = ateDe(e.c); t.innerHTML = escHtml(e.m.titulo(e.c)) + ' <span class="cont-tv">' + (d ? faltam(d) : "") + "</span>"; }
+    else {
+      // Texto comprido não fica cortado com "…": ele desliza devagar pra mostrar o resto
+      const txt = (e.k === "roleta" ? "Regra da vez: " : e.m.rotulo + ": ") + e.m.titulo(e.c);
+      if (t.dataset.txt !== txt) {
+        t.dataset.txt = txt; t.classList.remove("rola");
+        const r = document.createElement("span"); r.className = "vi-rolo"; r.textContent = txt; t.replaceChildren(r);
+        requestAnimationFrame(() => { const dx = r.scrollWidth - t.clientWidth; if (dx > 4) { t.style.setProperty("--dx", -dx + "px"); t.style.setProperty("--dur", Math.max(4.5, dx / 70).toFixed(1) + "s"); t.classList.add("rola"); } });
+      }
+    }
     $("viCta").textContent = e.k === "contagem" ? "" : (evs.length > 1 ? (viAtual % evs.length + 1) + "/" + evs.length + " · " : "") + "Participa pelo app";
     if (trocar) { t.classList.remove("troca"); void t.offsetWidth; t.classList.add("troca"); }
   }
@@ -861,7 +925,7 @@
     fundoCor(null); palco.className = "palco entra evento dica";
     palco.style.setProperty("--c", d.cor);
     const ic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d.ic + "</svg>";
-    palco.innerHTML = '<div class="ev-tv"><div class="ev-cab"><span class="ev-ic">' + ic + '</span><div><small>Dica do app do Trela</small><h2' + (d.titulo.length > 30 ? ' class="longo"' : "") + ">" + escHtml(d.titulo) + "</h2></div></div>" +
+    palco.innerHTML = '<div class="ev-tv"><div class="ev-cab"><span class="ev-ic">' + ic + '</span><div><small>Dica do app do Na Tela</small><h2' + (d.titulo.length > 30 ? ' class="longo"' : "") + ">" + escHtml(d.titulo) + "</h2></div></div>" +
       '<div class="ev-corpo"><p class="ev-grande dica-txt">' + escHtml(d.texto) + '</p></div><p class="ev-cta">Ainda não tem o app? Aponta a câmera pro <b>QR code</b> aqui do lado</p></div>';
   }
   function atualizarEventoNaTela() {
@@ -1075,7 +1139,7 @@
     return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.5" fill="#09060d"/>' + fatias +
       '<circle cx="50" cy="50" r="9" fill="#09060d" stroke="#f6efe6" stroke-width="2"/></svg>';
   }
-  let roletaChave = null, giroIdx = 0;
+  let roletaChave = null;
   function vigiarRoleta() {
     const c = A.roleta;
     if (!c || !c.ativo) { roletaChave = null; return; }
@@ -1090,7 +1154,7 @@
     festaRodando = true; durAtual = 9999; inicio = Date.now();
     const tv = $("tv"), f = document.createElement("div");
     f.className = "festa giro"; f.id = "festa";
-    const n = 12, alvo = giroIdx++ % n;
+    const n = 12, alvo = r.slot % n;   // o celular para na mesma fatia
     // gira 6 voltas e para com uma fatia embaixo do ponteiro
     const graus = 360 * 6 + (360 - (alvo + 0.5) * (360 / n));
     f.innerHTML = '<div class="raios"></div><div class="giro-box"><small>Roleta de regras</small><div class="roda-wrap"><span class="ponteiro"></span>' +

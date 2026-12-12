@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0d0a12">
-<title>Cardápio · Trela</title>
+<title>Cardápio · Na Tela</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="estilo.css?v=202611222327">
+<link rel="stylesheet" href="estilo.css?v=202612120030">
 <style>
   body{min-height:100dvh;padding:28px 16px calc(32px + env(safe-area-inset-bottom));background:radial-gradient(70% 40% at 15% 0%,rgba(169,92,242,.22),transparent 70%),radial-gradient(60% 40% at 100% 100%,rgba(255,63,164,.18),transparent 70%),var(--bg)}
   .wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
   header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
   .logo{font-size:48px}
-  .logo small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-shadow:none;margin-top:8px}
+  .logo small{display:block;font-family:var(--f-body);font-weight:600;font-size:13px;letter-spacing:.01em;text-transform:none;color:var(--muted);text-shadow:none;margin-top:8px}
   .voltar{color:var(--lilas);font-weight:700;text-decoration:none;font-size:14px}
   #porta{display:flex;justify-content:center}
   h1{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(30px,6vw,44px);line-height:1;text-transform:uppercase}
@@ -57,7 +57,7 @@
   .preco-l{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
   .preco-l.sem-uni{grid-template-columns:110px minmax(0,1fr)}
   .preco-l b{font:700 13px/1.2 var(--f-body)}
-  .preco-cab{color:var(--muted);font:400 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
+  .preco-cab{color:var(--muted);font:600 13px/1 var(--f-body);letter-spacing:.01em;text-transform:none}
   .rs{position:relative}
   .rs::before{content:"R$";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none}
   .rs input{padding-left:38px;font-variant-numeric:tabular-nums}
@@ -74,8 +74,8 @@
   .prod p{margin:2px 0 6px;color:var(--muted);font-size:13px}
   .tabela{display:flex;flex-wrap:wrap;gap:6px}
   .tag{display:inline-flex;align-items:baseline;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:5px 9px;font-size:13px;font-variant-numeric:tabular-nums}
-  .tag small{color:var(--muted);font:700 10px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
-  .tag .uni{color:#ff7a2e;font-weight:700;text-shadow:0 0 6px rgba(255,90,31,.7)}
+  .tag small{color:var(--muted);font:600 12px/1 var(--f-body);letter-spacing:.01em;text-transform:none}
+  .tag .uni{color:#ff7a2e;font-weight:700;text-shadow:none}
   .prod-bts{display:flex;flex-direction:column;gap:6px}
   .vazio{color:var(--muted);text-align:center;padding:24px;border:1px dashed var(--line);border-radius:16px;margin:0}
   .topo-lista{display:flex;justify-content:space-between;align-items:baseline}
@@ -135,7 +135,7 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="logo"><img src="logo.svg?v=3" alt="trela"><small>Equipe · cardápio</small></div>
+    <div class="logo"><img src="logo.svg?v=4" alt="Na Tela"><small>Equipe · cardápio</small></div>
     <a class="voltar" href="bar">&lsaquo; Voltar pro painel</a>
   </header>
 
@@ -144,7 +144,7 @@
   <main id="tela" hidden>
   <div class="vista" id="vLista">
     <div>
-      <h1>Cardápio do <em>Trela</em></h1>
+      <h1>Cardápio do <em>bar</em></h1>
       <p class="sub">Assim a galera vê o cardápio. Pra cadastrar, toca em Cadastrar produto.</p>
     </div>
 
@@ -229,11 +229,11 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="config.js?v=202611222327"></script>
+<script src="config.js?v=202612120030"></script>
 <script>window.SESSAO_EQUIPE = true;</script>
-<script src="marca.js?v=202611222327"></script>
-<script src="comum.js?v=202611222327"></script>
-<script src="equipe.js?v=202611222327"></script>
+<script src="marca.js?v=202612120030"></script>
+<script src="comum.js?v=202612120030"></script>
+<script src="equipe.js?v=202612120030"></script>
 <script>
   // Cardápio: a equipe cadastra os produtos em /cardapio/{id}.
   // Preços em centavos: precos = { unico } ou { "500", "700" }; precosUni no mesmo formato quando tem universitário.
