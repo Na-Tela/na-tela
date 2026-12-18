@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>Gestão · Na Tela</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="estilo.css?v=202612182012">
+<link rel="stylesheet" href="estilo.css?v=202612182037">
 <style>
   body{padding:20px 16px 40px}
   .wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
@@ -381,6 +381,11 @@
   .sg-p{margin:3px 0 0;font-size:13.5px;color:var(--muted)}
   .sg-b{flex:none;border:0;border-radius:10px;padding:11px 16px;background:var(--laranja);color:#1a0b05;font:700 14px var(--f-body);cursor:pointer}
   @media (max-width:560px){.pv{width:120px}.sugestao{flex-direction:column;align-items:stretch}}
+
+  .brinde{display:flex;flex-direction:column;gap:6px}
+  .brinde-l{display:flex;gap:8px}
+  .brinde-l input{flex:1;padding:10px 12px;font-size:15px}
+  .brinde-l button{flex:none;border-radius:10px;padding:10px 14px;font:700 13px var(--f-body);cursor:pointer;border:0;background:var(--ok);color:#06210f}
 </style>
 </head>
 <body>
@@ -500,7 +505,7 @@
         <div class="combos-g">
           <button type="button" class="combo" data-liga="karaoke ranking"><b>Noite de karaokê</b><span>Karaokê e ranking de quem mais cantou</span><i style="--c:#7cc6fe"></i><i style="--c:#ffd166"></i></button>
           <button type="button" class="combo" data-liga="concurso bingo ranking"><b>Noite de fotos</b><span>Concurso, Missões da noite e ranking</span><i style="--c:var(--neon)"></i><i style="--c:#ff8fc2"></i><i style="--c:#ffd166"></i></button>
-          <button type="button" class="combo" data-liga="roleta mesa"><b>Mesa polêmica</b><span>Roleta da rodada e Quem da mesa?</span><i style="--c:#3ddc97"></i><i style="--c:#f4a3c8"></i></button>
+          <button type="button" class="combo" data-liga="roleta enquete"><b>Mesa polêmica</b><span>Roleta da rodada e uma polêmica sorteada no Galera decide</span><i style="--c:#3ddc97"></i><i style="--c:var(--lilas)"></i></button>
         </div>
         <p class="anunciado" id="comboMsg" role="status"></p>
       </div>
@@ -530,7 +535,7 @@
         </article>
 
         <!-- Desafio -->
-        <article class="acao" id="ac-desafio" hidden style="--c:var(--laranja)">
+        <article class="acao" id="ac-desafio" style="--c:var(--laranja)">
           <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></span><div><h3>Desafio da noite</h3><p class="acao-curto">Lança um desafio, a galera manda a foto e vocês escolhem quem levou.</p><p class="acao-como">Um desafio pra galera cumprir e mandar a foto. A equipe escolhe quem ganhou.</p><span class="estado" id="est-desafio">Desligado</span></div>
           <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-desafio" aria-label="Ligar Desafio da noite"><span></span></label></div>
           <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">Desafio da noite</span><span class="pv-g">Foto brindando com um desconhecido</span></div><p class="acao-bom">Bom pra quebrar o gelo</p></div>
@@ -586,12 +591,14 @@
             </div>
             <div><label for="rRegras">O que cai na roleta (uma por linha). Pode pôr brinde da casa</label><textarea id="rRegras" rows="8" maxlength="2000"></textarea></div>
           </div>
+          <div class="brinde"><label for="rBrinde">Brinde da casa (opcional)</label>
+            <div class="brinde-l"><input id="rBrinde" maxlength="90" placeholder="A mesa mais animada ganha uma rodada de shot"><button type="button" id="rBrindeBt">Pôr na roleta</button></div></div>
           <div class="acao-bts"><button type="button" id="rPadrao">Voltar pra lista sugerida</button></div>
           <p class="anunciado" id="rMsg" role="status"></p>
         </article>
 
         <!-- Quem da mesa? -->
-        <article class="acao" id="ac-mesa" style="--c:#f4a3c8">
+        <article class="acao" id="ac-mesa" style="--c:#f4a3c8" hidden>
           <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.5l5 2.5-5 2.5"/></svg></span><div><h3>Quem da mesa?</h3><p class="acao-curto">O telão pergunta “quem da mesa é mais provável de…”, a mesa conta até 3 e todo mundo aponta.</p><p class="acao-como">Não precisa de app nem de prêmio: a pergunta troca sozinha e a mesa se resolve. Quem levar mais dedos explica o porquê.</p><span class="estado" id="est-mesa">Desligado</span></div>
           <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-mesa" aria-label="Ligar Quem da mesa"><span></span></label></div>
           <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">Quem da mesa é mais provável de</span><span class="pv-g">…mandar mensagem pro ex hoje?</span></div><p class="acao-bom">Bom pra grupo de amigos e aniversário</p></div>
@@ -624,7 +631,7 @@
 
         <!-- Bingo de fotos -->
         <article class="acao" id="ac-bingo" style="--c:#ff8fc2">
-          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></svg></span><div><h3>Missões da noite</h3><p class="acao-curto">9 missões polêmicas de foto, tipo “foto com quem defende pizza com ketchup”. Quem cumprir todas aparece no telão.</p><p class="acao-como">Cada pessoa pega a cartela no app e cumpre as missões tirando foto. As fotos não vão pro telão: só a equipe vê aqui. Juntou o antigo Desafio e o Bingo de fotos.</p><span class="estado" id="est-bingo">Desligado</span></div>
+          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></svg></span><div><h3>Missões da noite</h3><p class="acao-curto">9 missões polêmicas de foto, tipo “foto com quem defende pizza com ketchup”. Quem cumprir todas aparece no telão.</p><p class="acao-como">Cada pessoa pega a cartela no app e cumpre as missões tirando foto. As fotos não vão pro telão: só a equipe vê aqui.</p><span class="estado" id="est-bingo">Desligado</span></div>
           <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-bingo" aria-label="Ligar Missões da noite"><span></span></label></div>
           <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">Missões da noite</span><span class="pv-q"><i class="ok"></i><i class="ok"></i><i></i><i class="ok"></i><i></i><i class="ok"></i><i></i><i class="ok"></i><i></i></span></div><p class="acao-bom">Bom pra fazer a galera circular e puxar papo</p></div>
           <button type="button" class="acao-abrir" data-abre="ac-bingo">Ver como funciona e ajustar</button>
@@ -726,11 +733,11 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="config.js?v=202612182012"></script>
+<script src="config.js?v=202612182037"></script>
 <script>window.SESSAO_EQUIPE = true;</script>
-<script src="marca.js?v=202612182012"></script>
-<script src="comum.js?v=202612182012"></script>
-<script src="equipe.js?v=202612182012"></script>
+<script src="marca.js?v=202612182037"></script>
+<script src="comum.js?v=202612182037"></script>
+<script src="equipe.js?v=202612182037"></script>
 <script>
   const $ = id => document.getElementById(id);
   const auth = appNaTela.auth();
@@ -742,6 +749,7 @@
   // Aba Noite: combos prontos ligam várias ações de uma vez; "Ver como funciona" abre o card desligado
   document.querySelectorAll(".combo").forEach(b => b.onclick = () => {
     const ks = b.getAttribute("data-liga").split(" "); let n = 0;
+    if (ks.indexOf("enquete") >= 0 && !$("lig-enquete").checked && !(A.enquete && A.enquete.pergunta)) $("eSortear").click();
     ks.forEach(k => { const c = $("lig-" + k); if (c && !c.checked) { c.checked = true; c.onchange && c.onchange({ target: c }); n++; } });
     b.classList.add("feito"); setTimeout(() => b.classList.remove("feito"), 1800);
     msg("comboMsg", n ? b.querySelector("b").textContent + " ligado. Ajusta os detalhes em Rolando agora." : "Esse combo já está todo ligado.");
@@ -750,7 +758,7 @@
   // Sugestão pra hoje: puxa a próxima ação que combina com o que o bar já usa
   const SUGESTOES = [
     ["ranking", ["karaoke"], "Combina com o karaokê: Ranking da noite", "Mostra no telão quem mais cantou. Liga sozinho à 1h, mas dá pra ligar agora."],
-    ["mesa", [], "Experimenta o Quem da mesa?", "O telão pergunta quem da mesa é mais provável de mandar mensagem pro ex hoje. Zero trabalho pra equipe."],
+    ["desafio", [], "Lança um Desafio da noite", "A galera cumpre, manda a foto e vocês escolhem quem levou. Ótimo pra quebrar o gelo."],
     ["enquete", [], "Deixa a Galera decidir", "Biscoito ou bolacha? Sorteia uma polêmica pronta e o bar se divide em dois times."],
     ["roleta", [], "Liga a Roleta da rodada", "Regra e polêmica pra mesa resolver, girando sozinha no telão."],
     ["bingo", [], "Solta as Missões da noite", "9 missões de foto que fazem a galera circular e puxar papo."],
@@ -990,7 +998,7 @@
 
   // =================== AÇÕES ESPECIAIS ===================
   // Tudo fica em config/acoes (a equipe liga/desliga e configura). O app e o telão leem de lá.
-  const ACOES = ["concurso", "enquete", "bingo", "roleta", "mesa", "karaoke", "ranking"];   // 18/12: contagem saiu; desafio juntou com o bingo (Missões)
+  const ACOES = ["concurso", "desafio", "enquete", "bingo", "roleta", "karaoke", "ranking"];   // 18/12: contagem saiu; "Quem da mesa?" escondido (lennon não curtiu)
   let bCartelas = [];        // cartelas do bingo da noite
   let A = {};                // config/acoes atual
   let postsNoite = [];       // posts da noite (pra concurso e desafio)
@@ -1031,6 +1039,13 @@
     const livre = id => document.activeElement !== $(id) && !pendentes.has(id);
     // Roleta
     $("rIntervalo").onchange = () => salvar("roleta", { intervalo: +$("rIntervalo").value });
+    // Brinde da casa: entra na lista da roleta como mais uma fatia
+    $("rBrindeBt").onclick = () => {
+      const t = $("rBrinde").value.trim(); if (!t) return msg("rMsg", "Escreve o brinde primeiro.", true);
+      const lista = regrasDaRoleta(A.roleta || {}).concat("Brinde da casa: " + t.replace(/^brinde( da casa)?:\s*/i, "")).slice(0, 40);
+      salvar("roleta", { regras: lista }); $("rRegras").value = lista.join("\n"); $("rBrinde").value = "";
+      msg("rMsg", "Brinde na roleta! Quando cair, aparece no telão.");
+    };
     // Quem da mesa?
     $("mIntervalo").onchange = () => salvar("mesa", { intervalo: +$("mIntervalo").value });
     $("mPerguntas").oninput = () => salvarDepois("mPerguntas", () => salvar("mesa", { perguntas: $("mPerguntas").value.split("\n").map(x => x.trim().replace(/\?+$/, "")).filter(Boolean).slice(0, 40) }));
@@ -1059,7 +1074,7 @@
     parar.push(ouvirNoite(() => ref.onSnapshot(comRankingAuto("balcao", d => {
       const noite = acoesDaNoite(d); A = noite.dados;
       if (A.contagem && A.contagem.ativo) ref.set({ contagem: { ativo: false } }, { merge: true }).catch(() => {});
-      if (A.desafio && A.desafio.ativo) ref.set({ desafio: { ativo: false } }, { merge: true }).catch(() => {});
+      if (A.mesa && A.mesa.ativo) ref.set({ mesa: { ativo: false } }, { merge: true }).catch(() => {});
       if (noite.velhas.length) ref.set(noite.velhas.reduce((o, k) => (o[k] = { ativo: false }, o), {}), { merge: true }).catch(() => {});
       ACOES.forEach(k => {
         const on = !!(A[k] && A[k].ativo);
