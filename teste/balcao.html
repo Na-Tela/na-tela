@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>Gestão · Na Tela</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="estilo.css?v=202612181947">
+<link rel="stylesheet" href="estilo.css?v=202612181950">
 <style>
   body{padding:20px 16px 40px}
   .wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
@@ -350,7 +350,7 @@
   .acao-abrir{align-self:flex-start;background:none;border:0;padding:0;color:var(--muted);font:600 13px var(--f-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
   .acao.ligada .acao-abrir{display:none}
   /* desligada e fechada: só o topo (ícone, nome, uma linha e a chave) */
-  .acao:not(.ligada):not(.aberta) > :not(.acao-topo):not(.acao-abrir),.acao:not(.ligada):not(.aberta) .acao-como,.acao:not(.ligada) .estado{display:none}
+  .acao:not(.ligada):not(.aberta) > :not(.acao-topo):not(.acao-abrir):not(.acao-prev),.acao:not(.ligada):not(.aberta) .acao-como,.acao:not(.ligada) .estado{display:none}
   .acao:not(.ligada).aberta .acao-abrir{display:none}
   .acao.ligada{grid-column:1 / -1}
   @media (max-width:900px){
@@ -358,6 +358,29 @@
     .acoes-grade{grid-template-columns:minmax(0,1fr)}
     .combo{padding:12px}
   }
+
+  /* Noite: prévia do que a galera vê + sugestão pra hoje */
+  .acao-prev{display:flex;align-items:center;gap:14px}
+  .acao.ligada .acao-prev{display:none}
+  .pv{flex:none;width:150px;aspect-ratio:16/9;border-radius:9px;background:#07050a;border:1px solid var(--line);padding:8px 9px;display:flex;flex-direction:column;justify-content:center;gap:3px;overflow:hidden;font-size:10px;line-height:1.25}
+  .pv-t{color:var(--c,var(--neon));font-weight:700;font-size:9.5px}
+  .pv-g{color:var(--ink);font:700 11.5px/1.2 "Inter Tight",var(--f-body)}
+  .pv-s{color:var(--muted)}
+  .pv-l{display:flex;justify-content:space-between;gap:6px;color:var(--ink)}.pv-l b{font-weight:600}.pv-l em{font-style:normal;color:var(--muted)}
+  .pv-b{position:relative;display:flex;justify-content:space-between;padding:2px 5px;border-radius:4px;overflow:hidden;color:var(--ink)}
+  .pv-b::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:color-mix(in srgb,var(--c) 35%,transparent)}
+  .pv-b b,.pv-b em{position:relative;font-style:normal;font-weight:600}
+  .pv-n{font:800 24px/1 "Inter Tight",var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums}
+  .pv-q{display:grid;grid-template-columns:repeat(3,14px);gap:3px}
+  .pv-q i{width:14px;height:14px;border-radius:3px;border:1px solid var(--line)}
+  .pv-q i.ok{background:var(--c);border-color:var(--c)}
+  .acao-bom{margin:0!important;font-size:13px!important;color:var(--muted)}
+  .sugestao{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid #4a3d5c;border-radius:14px;padding:14px 16px}
+  .sugestao > div{flex:1}
+  .sg-t{margin:0;font:700 16px/1.25 "Inter Tight",var(--f-body);color:var(--ink)}
+  .sg-p{margin:3px 0 0;font-size:13.5px;color:var(--muted)}
+  .sg-b{flex:none;border:0;border-radius:10px;padding:11px 16px;background:var(--laranja);color:#1a0b05;font:700 14px var(--f-body);cursor:pointer}
+  @media (max-width:560px){.pv{width:120px}.sugestao{flex-direction:column;align-items:stretch}}
 </style>
 </head>
 <body>
@@ -468,6 +491,10 @@
           <label class="chave" title="Ligar ou desligar todas"><input type="checkbox" id="lig-todas" aria-label="Ligar ou desligar todas as ações"><span></span></label>
         </div>
       </header>
+      <div class="sugestao" id="sugestao" hidden>
+        <div><p class="sg-t" id="sgT"></p><p class="sg-p" id="sgP"></p></div>
+        <button type="button" class="sg-b" id="sgB">Ligar agora</button>
+      </div>
       <div class="combos" aria-label="Combos prontos">
         <p class="combos-t">Combos prontos <span>um toque liga tudo junto</span></p>
         <div class="combos-g">
@@ -486,6 +513,7 @@
         <article class="acao" id="ac-concurso" style="--c:var(--neon)">
           <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h3>Concurso de fotos</h3><p class="acao-curto">A galera posta, curte e elege a melhor foto da noite.</p><p class="acao-como">Melhor foto, melhor fantasia… A galera marca a foto pra concorrer (1 por pessoa) e as curtidas decidem.</p><span class="estado" id="est-concurso">Desligado</span></div>
           <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-concurso" aria-label="Ligar Concurso de fotos"><span></span></label></div>
+          <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">Melhor fantasia</span><span class="pv-l"><b>1º Bruxa</b><em>6 curtidas</em></span><span class="pv-l"><b>2º Vampiro</b><em>4</em></span></div><p class="acao-bom">Bom pra noite temática e fantasia</p></div>
           <button type="button" class="acao-abrir" data-abre="ac-concurso">Ver como funciona e ajustar</button>
           <div class="campos">
             <div class="dupla">
@@ -506,6 +534,7 @@
         <article class="acao" id="ac-desafio" style="--c:var(--laranja)">
           <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></span><div><h3>Desafio da noite</h3><p class="acao-curto">Lança um desafio, a galera manda a foto e vocês escolhem quem levou.</p><p class="acao-como">Um desafio pra galera cumprir e mandar a foto. A equipe escolhe quem ganhou.</p><span class="estado" id="est-desafio">Desligado</span></div>
           <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-desafio" aria-label="Ligar Desafio da noite"><span></span></label></div>
+          <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">Desafio da noite</span><span class="pv-g">Foto brindando com um desconhecido</span></div><p class="acao-bom">Bom pra quebrar o gelo</p></div>
           <button type="button" class="acao-abrir" data-abre="ac-desafio">Ver como funciona e ajustar</button>
           <div class="campos">
             <div><label for="dTitulo">Desafio</label><input id="dTitulo" maxlength="60" placeholder="Foto brindando com alguém que tu não conhecia"></div>
@@ -522,6 +551,7 @@
         <article class="acao" id="ac-enquete" style="--c:var(--lilas)">
           <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><div><h3>Enquete</h3><p class="acao-curto">Uma pergunta, todo mundo vota pelo app e o resultado sai ao vivo.</p><p class="acao-como">Uma pergunta rápida pra galera votar no app. Resultado ao vivo.</p><span class="estado" id="est-enquete">Desligado</span></div>
           <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-enquete" aria-label="Ligar Enquete"><span></span></label></div>
+          <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">Qual o próximo ritmo?</span><span class="pv-b" style="--p:62%"><b>Pagode</b><em>62%</em></span><span class="pv-b" style="--p:38%"><b>Rock</b><em>38%</em></span></div><p class="acao-bom">Bom pra escolher a próxima música ou o drink da casa</p></div>
           <button type="button" class="acao-abrir" data-abre="ac-enquete">Ver como funciona e ajustar</button>
           <div class="campos">
             <div><label for="eQ">Pergunta</label><input id="eQ" maxlength="80" placeholder="Qual a próxima música?"></div>
@@ -545,6 +575,7 @@
         <article class="acao" id="ac-roleta" style="--c:var(--ok)">
           <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 5v16M4 13h16M6.3 7.3l11.4 11.4M17.7 7.3 6.3 18.7"/><path d="M10 2.5h4L12 5z" fill="currentColor"/></svg></span><div><h3>Roleta de regras</h3><p class="acao-curto">Gira sozinha no telão e sorteia uma regra pra noite. Só zoeira.</p><p class="acao-como">A roleta gira sozinha no telão e sorteia uma regra divertida pra noite. Sem prêmio, só zoeira. Passa por todas antes de repetir.</p><span class="estado" id="est-roleta">Desligado</span></div>
           <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-roleta" aria-label="Ligar Roleta de regras"><span></span></label></div>
+          <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">Regra da vez</span><span class="pv-g">Quem falar "trabalho" paga uma rodada</span></div><p class="acao-bom">Bom pra mesa grande e aniversário</p></div>
           <button type="button" class="acao-abrir" data-abre="ac-roleta">Ver como funciona e ajustar</button>
           <div class="regra-agora"><small>Regra da vez</small><b id="rAgora">—</b><span id="rFalta"></span></div>
           <div class="campos">
@@ -563,6 +594,7 @@
         <article class="acao" id="ac-karaoke" style="--c:#7cc6fe">
           <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></span><div><h3>Karaokê</h3><p class="acao-curto">A galera entra na fila pelo app e a vez passa sozinha.</p><p class="acao-como">A própria galera controla: entra na fila pelo app, quem canta toca em “Terminei” e a vez passa pro próximo. Aqui a equipe só acompanha e remove se precisar. Não aparece no telão.</p><span class="estado" id="est-karaoke">Desligado</span></div>
           <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-karaoke" aria-label="Ligar Karaokê"><span></span></label></div>
+          <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">No palco</span><span class="pv-g">Bia · Evidências</span><span class="pv-s">Próxima: Diego</span></div><p class="acao-bom">Bom pra noite de karaokê, claro</p></div>
           <button type="button" class="acao-abrir" data-abre="ac-karaoke">Ver como funciona e ajustar</button>
           <p class="sub-t">No palco</p>
           <div class="ranking" id="kPalco"></div>
@@ -575,6 +607,7 @@
         <article class="acao" id="ac-bingo" style="--c:#ff8fc2">
           <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></svg></span><div><h3>Bingo de fotos</h3><p class="acao-curto">Cartela com 9 missões de foto. Quem fechar aparece no telão.</p><p class="acao-como">Cada pessoa recebe uma cartela com 9 tarefas e cumpre cada uma tirando uma foto. Quem fechar aparece no telão. As fotos não vão pro telão: só a equipe vê aqui.</p><span class="estado" id="est-bingo">Desligado</span></div>
           <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-bingo" aria-label="Ligar Bingo de fotos"><span></span></label></div>
+          <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">Bingo de fotos</span><span class="pv-q"><i class="ok"></i><i class="ok"></i><i></i><i class="ok"></i><i></i><i class="ok"></i><i></i><i class="ok"></i><i></i></span></div><p class="acao-bom">Bom pra fazer a galera circular</p></div>
           <button type="button" class="acao-abrir" data-abre="ac-bingo">Ver como funciona e ajustar</button>
           <div class="campos">
             <div><label for="bTarefas">As 9 tarefas (uma por linha)</label><textarea id="bTarefas" rows="9" spellcheck="false"></textarea></div>
@@ -589,6 +622,7 @@
         <article class="acao" id="ac-ranking" style="--c:#ffc94d">
           <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8.5 20h7"/></svg></span><div><h3>Ranking da noite</h3><p class="acao-curto">Os destaques da noite no telão. Liga perto do fim.</p><p class="acao-como">Mostra no telão e no app o recado mais reagido, a foto mais curtida, quem mais cantou e quem mais mandou pro telão. Bom pra ligar perto do fim da noite.</p><span class="estado" id="est-ranking">Desligado</span></div>
           <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-ranking" aria-label="Ligar Ranking da noite"><span></span></label></div>
+          <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">Destaques da noite</span><span class="pv-l"><b>Quem mais cantou</b><em>Bia, 4</em></span><span class="pv-l"><b>Foto mais curtida</b><em>12</em></span></div><p class="acao-bom">Bom pra fechar a noite em alta</p></div>
           <button type="button" class="acao-abrir" data-abre="ac-ranking">Ver como funciona e ajustar</button>
           <p class="sub-t">Como está agora</p>
           <div class="ranking" id="rkLista"></div>
@@ -598,6 +632,7 @@
         <article class="acao" id="ac-contagem" style="--c:#ffd166">
           <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><div><h3>Contagem regressiva</h3><p class="acao-curto">Happy hour, rodada dobrada, show: o telão mostra quanto falta.</p><p class="acao-como">Happy hour, rodada dobrada, show… mostra quanto tempo falta no app e no telão.</p><span class="estado" id="est-contagem">Desligado</span></div>
           <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-contagem" aria-label="Ligar Contagem regressiva"><span></span></label></div>
+          <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">Happy hour acaba em</span><span class="pv-n">12:40</span></div><p class="acao-bom">Bom pra happy hour e rodada dobrada</p></div>
           <button type="button" class="acao-abrir" data-abre="ac-contagem">Ver como funciona e ajustar</button>
           <div class="campos">
             <div class="dupla">
@@ -686,11 +721,11 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="config.js?v=202612181947"></script>
+<script src="config.js?v=202612181950"></script>
 <script>window.SESSAO_EQUIPE = true;</script>
-<script src="marca.js?v=202612181947"></script>
-<script src="comum.js?v=202612181947"></script>
-<script src="equipe.js?v=202612181947"></script>
+<script src="marca.js?v=202612181950"></script>
+<script src="comum.js?v=202612181950"></script>
+<script src="equipe.js?v=202612181950"></script>
 <script>
   const $ = id => document.getElementById(id);
   const auth = appNaTela.auth();
@@ -706,6 +741,23 @@
     b.classList.add("feito"); setTimeout(() => b.classList.remove("feito"), 1800);
     msg("comboMsg", n ? b.querySelector("b").textContent + " ligado. Ajusta os detalhes em Rolando agora." : "Esse combo já está todo ligado.");
   });
+
+  // Sugestão pra hoje: puxa a próxima ação que combina com o que o bar já usa
+  const SUGESTOES = [
+    ["ranking", ["karaoke"], "Combina com o karaokê: Ranking da noite", "Mostra no telão quem mais cantou. A galera disputa a vez e canta mais."],
+    ["enquete", ["karaoke"], "Deixa a galera escolher o ritmo", "Uma enquete rápida: pagode ou rock? O resultado aparece ao vivo."],
+    ["roleta", [], "Experimenta a Roleta de regras", "Gira sozinha no telão e sorteia uma regra pra noite. Não dá trabalho nenhum pra equipe."],
+    ["desafio", [], "Lança um Desafio da noite", "A galera cumpre, manda a foto e vocês escolhem quem levou. Ótimo pra quebrar o gelo."],
+    ["concurso", [], "Faz um Concurso de fotos", "A galera posta, curte e elege a melhor foto da noite."],
+    ["contagem", [], "Põe uma Contagem regressiva", "Happy hour acabando vira motivo pra pedir mais uma rodada."]
+  ];
+  window.sugerirAcao = function (A) {
+    const on = k => !!(A[k] && A[k].ativo);
+    const sg = SUGESTOES.find(x => !on(x[0]) && x[1].every(on));
+    $("sugestao").hidden = !sg; if (!sg) return;
+    $("sgT").textContent = sg[2]; $("sgP").textContent = sg[3];
+    $("sgB").onclick = () => { const c = $("lig-" + sg[0]); c.checked = true; c.onchange({ target: c }); };
+  };
   document.querySelectorAll(".acao-abrir").forEach(b => b.onclick = () => $(b.getAttribute("data-abre")).classList.add("aberta"));
 
 
@@ -995,6 +1047,7 @@
       });
       const nOn = ACOES.filter(k => A[k] && A[k].ativo).length;
       $("acLigadas").textContent = nOn + " de " + ACOES.length + (nOn === 1 ? " ligada" : " ligadas");
+      sugerirAcao(A);
       $("acTitOn").hidden = !nOn; $("acTitOn").textContent = "Rolando agora · " + nOn;
       $("lig-todas").checked = nOn === ACOES.length;
       document.querySelector(".ac-todos").classList.toggle("ligada", nOn === ACOES.length);
