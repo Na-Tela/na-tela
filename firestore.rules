@@ -252,22 +252,13 @@ service cloud.firestore {
 
     match /telao/{id} {
       allow read: if logado();
+      // Pelo app, só recado. Foto (inclusive desafio e concurso) só entra pelo servidor (api/moderar.js),
+      // depois do filtro de imagem, ou pela equipe ao aprovar da fila. O servidor não passa por estas regras.
       allow create: if equipe()
         || (ativo()
-            && request.resource.data.keys().hasOnly(['tipo', 'autor', 'nome', 'texto', 'cor', 'criado', 'reacoes', 'fotoId', 'acao', 'vaga'])
-            // Ações especiais: foto marcada pro desafio ou pro concurso.
-            // No concurso, a foto só entra junto com a "vaga" da pessoa na noite (uma por pessoa).
-            && (!('acao' in request.resource.data)
-                || (request.resource.data.tipo == 'foto' && request.resource.data.acao == 'desafio')
-                || (request.resource.data.tipo == 'foto' && request.resource.data.acao == 'concurso'
-                    && request.resource.data.vaga is string
-                    && getAfter(/databases/$(database)/documents/concorrentes/$(request.resource.data.vaga)).data.post == id
-                    && getAfter(/databases/$(database)/documents/concorrentes/$(request.resource.data.vaga)).data.de == eu()))
-            // Recado: texto obrigatório. Foto: vai direto, com legenda opcional e a foto já salva em /fotos
-            && ((request.resource.data.tipo == 'recado' && textoOk(request.resource.data.texto, 2, 120) && !('fotoId' in request.resource.data))
-                || (request.resource.data.tipo == 'foto' && textoOk(request.resource.data.texto, 0, 80)
-                    && request.resource.data.fotoId is string
-                    && exists(/databases/$(database)/documents/fotos/$(request.resource.data.fotoId))))
+            && request.resource.data.keys().hasOnly(['tipo', 'autor', 'nome', 'texto', 'cor', 'criado', 'reacoes'])
+            && request.resource.data.autor == eu() && nomeOk(request.resource.data.nome)
+            && request.resource.data.tipo == 'recado' && textoOk(request.resource.data.texto, 2, 120)
             && corOk(request.resource.data.cor) && agora(request.resource.data)
             && request.resource.data.reacoes == {'fogo': 0, 'riso': 0, 'amor': 0}
             && !suspeito(request.resource.data.texto));
@@ -307,13 +298,7 @@ service cloud.firestore {
     // ---------- Concurso: uma "vaga" por pessoa por noite (id = noite_uid) ----------
     match /concorrentes/{vaga} {
       allow read: if logado();
-      allow create: if ativo()
-        && request.resource.data.keys().hasOnly(['post', 'noite', 'de', 'criado'])
-        && request.resource.data.de == eu()
-        && request.resource.data.noite is string && request.resource.data.noite.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
-        && vaga == request.resource.data.noite + '_' + eu()
-        && existsAfter(/databases/$(database)/documents/telao/$(request.resource.data.post))
-        && agora(request.resource.data);
+      // A vaga só é criada pelo servidor (api/moderar.js), junto com a foto do concurso.
       // Sem update: não dá pra trocar a foto que concorre. A equipe pode tirar.
       allow delete: if equipe();
     }
