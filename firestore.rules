@@ -21,11 +21,15 @@ service cloud.firestore {
     function agora(d) { return d.criado == request.time; }
     function corOk(c) { return c in ['neon', 'lilas', 'laranja', 'amarelo', 'verde', 'turquesa', 'azul', 'vermelho']; }
 
-    // Segunda barreira do filtro (a primeira fica na página)
+    // Segunda barreira do filtro (a primeira fica na página).
+    // Palavrão de desabafo passa em texto; ofensa, preconceito e termo sexual não. Nome de perfil é mais rígido.
     function suspeito(t) {
-      return t.lower().matches('(?s).*\\b(porra|caralh\\w*|merda|puta|puto|fdp|vsf|pqp|buceta|arromb\\w*|desgra\\w*|vagabund\\w*|viado|corno|foda|fodase|fuder|fudid\\w*|cuzao|piroca|vadia|piranha|macaco|retardad\\w*|otario|nazista)\\b.*')
+      return t.lower().matches('(?s).*\\b(fdp|vsf|tnc|buceta|arromb\\w*|desgra\\w*|vagabund\\w*|viado|bicha|corno|cuzao|piroca|vadia|piranha|macaco|retardad\\w*|otario|nazista)\\b.*')
         || t.lower().matches('(?s).*(https?://|www[.]|[.]com\\b).*')
         || t.matches('(?s).*[0-9]{8}.*');
+    }
+    function nomeSuspeito(t) {
+      return suspeito(t) || t.lower().matches('(?s).*\\b(porra|caralh\\w*|merda|puta|puto|foda|fodase|fuder|fudid\\w*|pqp)\\b.*');
     }
 
     function amizade(par) { return get(/databases/$(database)/documents/amizades/$(par)).data; }
@@ -73,7 +77,7 @@ service cloud.firestore {
         // Sinaleira da noite (só no /teste por enquanto): verde, amarelo ou vermelho, com a hora em que foi acesa
         && (request.resource.data.get('sinal', null) == null || request.resource.data.sinal in ['verde', 'amarelo', 'vermelho'])
         && (request.resource.data.get('sinalEm', null) == null || request.resource.data.sinalEm == request.time || request.resource.data.sinalEm == resource.data.get('sinalEm', null))
-        && nomeOk(request.resource.data.nome) && !suspeito(request.resource.data.nome)
+        && nomeOk(request.resource.data.nome) && !nomeSuspeito(request.resource.data.nome)
         && request.resource.data.ultimoAcesso == request.time;
       // Excluir a própria conta
       allow delete: if logado() && uid == eu();

@@ -59,8 +59,8 @@ function inicioDaNoiteMs(agora) {
 }
 const chaveNoite = agora => new Date(inicioDaNoiteMs(agora) - 3 * 3600 * 1000).toISOString().slice(0, 10);
 
-// Mesma segunda barreira do firestore.rules, pra legenda
-const suspeito = t => /\b(porra|caralh\w*|merda|puta|puto|fdp|vsf|pqp|buceta|arromb\w*|desgra\w*|vagabund\w*|viado|corno|foda|fodase|fuder|fudid\w*|cuzao|piroca|vadia|piranha|macaco|retardad\w*|otario|nazista)\b/i.test(t)
+// Mesma segunda barreira do firestore.rules, pra legenda (palavrão de desabafo passa; ofensa não)
+const suspeito = t => /\b(fdp|vsf|tnc|buceta|arromb\w*|desgra\w*|vagabund\w*|viado|bicha|corno|cuzao|piroca|vadia|piranha|macaco|retardad\w*|otario|nazista)\b/i.test(t)
   || /(https?:\/\/|www[.]|[.]com\b)/i.test(t) || /[0-9]{8}/.test(t);
 const CORES = ["neon", "lilas", "laranja", "amarelo", "verde", "turquesa", "azul", "vermelho"];
 const ms = t => (t && t.toMillis ? t.toMillis() : 0);

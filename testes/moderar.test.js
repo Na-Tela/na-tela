@@ -72,10 +72,17 @@ test("uma foto a cada 25 s por pessoa", async () => {
   assert.equal((await moderar(admin, db, uid, { fotoId: await foto(), cor: "neon" }, niveis(1))).status, 429);
 });
 
-test("legenda com palavrão vai pro balcão mesmo com foto limpa", async () => {
+test("legenda com ofensa vai pro balcão mesmo com foto limpa", async () => {
   const uid = await pessoa();
-  const r = await moderar(admin, db, uid, { fotoId: await foto(), texto: "que porra é essa", cor: "neon" }, niveis(1));
+  const r = await moderar(admin, db, uid, { fotoId: await foto(), texto: "olha o arrombado ali", cor: "neon" }, niveis(1));
   assert.equal(r.corpo.resultado, "fila");
+});
+
+test("legenda com palavrão de desabafo passa direto", async () => {
+  const uid = await pessoa();
+  await new Promise(r => setTimeout(r, 10));
+  const r = await moderar(admin, db, uid, { fotoId: await foto(), texto: "que porra de festa boa", cor: "neon" }, niveis(1));
+  assert.equal(r.corpo.resultado, "telao");
 });
 
 test("conta suspensa não manda", async () => {

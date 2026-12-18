@@ -81,3 +81,34 @@ test("equipe ainda põe foto aprovada da fila no telão", async () => {
   await db.doc("equipe/" + uid).set({ nome: "Equipe" });
   assert.equal(await criarComo(uid, "telao/" + id(), { tipo: "foto", autor: "alguem", nome: "Bia", texto: "", cor: "neon", reacoes: ZERO, fotoId: await foto() }), 200);
 });
+
+// ---------- Filtro de texto: palavrão de desabafo passa, ofensa não ----------
+const recado = (uid, texto) => criarComo(uid, "telao/" + id(), { tipo: "recado", autor: uid, nome: "Ana", texto, cor: "neon", reacoes: ZERO });
+
+test("recado com palavrão de desabafo entra no telão", async () => {
+  const uid = await pessoa();
+  assert.equal(await recado(uid, "que porra de festa boa"), 200);
+  assert.equal(await recado(uid, "caralho, que música"), 200);
+});
+
+test("recado com ofensa ou preconceito continua barrado", async () => {
+  const uid = await pessoa();
+  for (const t of ["o joão é um arrombado", "sai daqui viado", "fdp do dj", "macaco"]) assert.equal(await recado(uid, t), 403, t);
+});
+
+test("nome de perfil continua sem palavrão", async () => {
+  const uid = "n" + (++n) + "_" + Date.now();
+  // usuarios exige ultimoAcesso = hora do servidor; o criarComo só põe "criado", então manda os dois
+  const comHora = async nome => {
+    const r = await fetch(BASE.replace(/\/documents$/, "/documents:commit"), {
+      method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token(uid) },
+      body: JSON.stringify({ writes: [{
+        update: { name: BASE.slice(BASE.indexOf("projects/")) + "/usuarios/" + uid, fields: { nome: valor(nome), cor: valor("neon") } },
+        updateTransforms: [{ fieldPath: "criado", setToServerValue: "REQUEST_TIME" }, { fieldPath: "ultimoAcesso", setToServerValue: "REQUEST_TIME" }]
+      }] })
+    });
+    return r.status;
+  };
+  assert.equal(await comHora("Porra Louca"), 403);
+  assert.equal(await comHora("Ana Paula"), 200);
+});

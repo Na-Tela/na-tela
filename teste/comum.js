@@ -19,18 +19,23 @@ const REACOES_ZERO = { fogo: 0, riso: 0, amor: 0 };
 
 // ---------- Filtro de recados e comentários ----------
 // Limpo vai direto pro telão. Se cair em alguma regra abaixo, vai pra fila do balcão.
+// Palavrão de desabafo ("porra", "caralho", "que merda") passa: é bar.
+// Ofensa a alguém, preconceito, termo sexual explícito e droga continuam indo pra equipe.
+// Nome de perfil é mais rígido: nem palavrão passa (aparece no telão o tempo todo).
 // Pra acrescentar palavras, é só colocar nas listas (sem acento, minúsculo).
 
-// Palavras inteiras
+// Sempre barradas. Palavras inteiras:
 const FILTRO_PALAVRAS = [
-  "porra","caralho","krl","crl","merda","bosta","puta","puto","putaria","fdp","vsf","pqp","tnc",
-  "cu","cuzao","buceta","bct","piroca","foda","fodase","foder","fuder","fudeu","corno","chifrudo",
+  "fdp","vsf","tnc","cuzao","buceta","bct","piroca","corno","chifrudo",
   "viado","bicha","traveco","macaco","retardado","mongol","otario","babaca","idiota","imbecil",
   "vadia","vagabunda","vagabundo","piranha","rapariga","escrota","escroto","nojenta","nojento",
   "baleia","nazista","hitler","maconha","cocaina"
 ];
-// Começos de palavra (pega variações: arrombado, arrombada, arrombados...)
-const FILTRO_COMECOS = ["arromb","desgrac","vagabund","retardad","fodid","fudid","merd","caralh","putiss","filhadaput","filhodaput"];
+// Sempre barradas. Começos de palavra (pega variações: arrombado, arrombada, arrombados...)
+const FILTRO_COMECOS = ["arromb","desgrac","vagabund","retardad","filhadaput","filhodaput"];
+// Palavrão de desabafo: liberado em recado, legenda e comentário; barrado só no nome de perfil
+const PALAVROES = ["porra","caralho","krl","crl","merda","bosta","puta","puto","putaria","pqp","cu","foda","fodase","foder","fuder","fudeu"];
+const PALAVROES_COMECOS = ["merd","caralh","putiss","fodid","fudid"];
 
 function normalizar(texto) {
   return texto.toLowerCase()
@@ -54,14 +59,17 @@ function palavrasDe(texto) {
 const comprimir = p => p.replace(/([a-z])\1+/g, "$1");
 const PALAVRAS_C = new Set(FILTRO_PALAVRAS.map(comprimir));
 const COMECOS_C = FILTRO_COMECOS.map(comprimir);
+const PALAVROES_C = new Set(PALAVROES.map(comprimir));
+const PALAVROES_COMECOS_C = PALAVROES_COMECOS.map(comprimir);
 
-// Devolve o motivo se o texto for suspeito, ou "" se estiver limpo
-function motivoSuspeito(texto) {
+// Devolve o motivo se o texto for suspeito, ou "" se estiver limpo. nome = true: também barra palavrão.
+function motivoSuspeito(texto, nome) {
   if (!texto) return "";
   if (/(https?:\/\/|www\.|\b[\w-]+\.(com|net|org|br|ly|io|me|gg|link|site|xyz)\b)/i.test(texto)) return "Tem link";
   if (/(\d[\s.()-]*){8,}/.test(texto)) return "Parece telefone";
   const palavras = palavrasDe(texto);
-  if (palavras.some(p => PALAVRAS_C.has(p) || COMECOS_C.some(c => p.startsWith(c)))) return "Palavrão ou ofensa";
+  if (palavras.some(p => PALAVRAS_C.has(p) || COMECOS_C.some(c => p.startsWith(c)))) return "Ofensa";
+  if (nome && palavras.some(p => PALAVROES_C.has(p) || PALAVROES_COMECOS_C.some(c => p.startsWith(c)))) return "Palavrão";
   const letras = texto.replace(/[^A-Za-zÀ-ú]/g, "");
   if (letras.length >= 25 && letras === letras.toUpperCase()) return "Tudo em maiúsculas";
   return "";
