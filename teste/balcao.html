@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>Gestão · Na Tela</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="estilo.css?v=202612181950">
+<link rel="stylesheet" href="estilo.css?v=202612182003">
 <style>
   body{padding:20px 16px 40px}
   .wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
@@ -332,7 +332,7 @@
   .combos{display:flex;flex-direction:column;gap:10px}
   .combos-t{margin:0;font:600 15px/1.2 "Inter Tight",var(--f-body);color:var(--ink)}
   .combos-t span{font:400 13px var(--f-body);color:var(--muted);margin-left:6px}
-  .combos-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .combos-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .combo{position:relative;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px 6px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);cursor:pointer;font:inherit}
   .combo:hover{border-color:#4a3d5c}
   .combo b{flex:1 1 100%;font:700 16px/1.2 "Inter Tight",var(--f-body)}
@@ -499,7 +499,6 @@
         <p class="combos-t">Combos prontos <span>um toque liga tudo junto</span></p>
         <div class="combos-g">
           <button type="button" class="combo" data-liga="karaoke ranking"><b>Noite de karaokê</b><span>Karaokê e ranking de quem mais cantou</span><i style="--c:#7cc6fe"></i><i style="--c:#ffd166"></i></button>
-          <button type="button" class="combo" data-liga="roleta contagem"><b>Happy hour</b><span>Contagem até o fim do happy hour e roleta de regras</span><i style="--c:#3ddc97"></i><i style="--c:#ffd166"></i></button>
           <button type="button" class="combo" data-liga="concurso desafio ranking"><b>Noite de fotos</b><span>Concurso, desafio e ranking das mais curtidas</span><i style="--c:var(--neon)"></i><i style="--c:var(--laranja)"></i><i style="--c:#ffd166"></i></button>
           <button type="button" class="combo" data-liga="bingo roleta"><b>Noite de jogo</b><span>Bingo de fotos e roleta de regras</span><i style="--c:#7cc6fe"></i><i style="--c:#3ddc97"></i></button>
         </div>
@@ -628,22 +627,6 @@
           <div class="ranking" id="rkLista"></div>
         </article>
 
-        <!-- Contagem regressiva -->
-        <article class="acao" id="ac-contagem" style="--c:#ffd166">
-          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><div><h3>Contagem regressiva</h3><p class="acao-curto">Happy hour, rodada dobrada, show: o telão mostra quanto falta.</p><p class="acao-como">Happy hour, rodada dobrada, show… mostra quanto tempo falta no app e no telão.</p><span class="estado" id="est-contagem">Desligado</span></div>
-          <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-contagem" aria-label="Ligar Contagem regressiva"><span></span></label></div>
-          <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">Happy hour acaba em</span><span class="pv-n">12:40</span></div><p class="acao-bom">Bom pra happy hour e rodada dobrada</p></div>
-          <button type="button" class="acao-abrir" data-abre="ac-contagem">Ver como funciona e ajustar</button>
-          <div class="campos">
-            <div class="dupla">
-              <div><label for="tTitulo">O que acaba / começa</label><input id="tTitulo" maxlength="40" placeholder="Happy hour acaba em"></div>
-              <div><label for="tHora">Horário</label><input id="tHora" type="time" value="22:00"></div>
-            </div>
-          </div>
-          <div class="relogio" id="tRelogio">--:--</div>
-          <div class="acao-bts"><button type="button" id="tAvisar">Avisar no telão agora</button></div>
-          <p class="anunciado" id="tMsg" role="status"></p>
-        </article>
 
       </div>
     </section>
@@ -721,11 +704,11 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="config.js?v=202612181950"></script>
+<script src="config.js?v=202612182003"></script>
 <script>window.SESSAO_EQUIPE = true;</script>
-<script src="marca.js?v=202612181950"></script>
-<script src="comum.js?v=202612181950"></script>
-<script src="equipe.js?v=202612181950"></script>
+<script src="marca.js?v=202612182003"></script>
+<script src="comum.js?v=202612182003"></script>
+<script src="equipe.js?v=202612182003"></script>
 <script>
   const $ = id => document.getElementById(id);
   const auth = appNaTela.auth();
@@ -748,8 +731,7 @@
     ["enquete", ["karaoke"], "Deixa a galera escolher o ritmo", "Uma enquete rápida: pagode ou rock? O resultado aparece ao vivo."],
     ["roleta", [], "Experimenta a Roleta de regras", "Gira sozinha no telão e sorteia uma regra pra noite. Não dá trabalho nenhum pra equipe."],
     ["desafio", [], "Lança um Desafio da noite", "A galera cumpre, manda a foto e vocês escolhem quem levou. Ótimo pra quebrar o gelo."],
-    ["concurso", [], "Faz um Concurso de fotos", "A galera posta, curte e elege a melhor foto da noite."],
-    ["contagem", [], "Põe uma Contagem regressiva", "Happy hour acabando vira motivo pra pedir mais uma rodada."]
+    ["concurso", [], "Faz um Concurso de fotos", "A galera posta, curte e elege a melhor foto da noite."]
   ];
   window.sugerirAcao = function (A) {
     const on = k => !!(A[k] && A[k].ativo);
@@ -985,7 +967,7 @@
 
   // =================== AÇÕES ESPECIAIS ===================
   // Tudo fica em config/acoes (a equipe liga/desliga e configura). O app e o telão leem de lá.
-  const ACOES = ["concurso", "desafio", "enquete", "bingo", "roleta", "karaoke", "contagem", "ranking"];
+  const ACOES = ["concurso", "desafio", "enquete", "bingo", "roleta", "karaoke", "ranking"];   // contagem regressiva saiu em 18/12
   let bCartelas = [];        // cartelas do bingo da noite
   let A = {};                // config/acoes atual
   let postsNoite = [];       // posts da noite (pra concurso e desafio)
@@ -1001,7 +983,6 @@
         const d = { ativo: e.target.checked };
         if (e.target.checked) d.desde = agoraServidor();   // o app usa pra saber que é um evento novo
         if (k === "enquete" && e.target.checked && !(A.enquete && A.enquete.id)) d.id = novoId();
-        if (k === "contagem" && e.target.checked) d.ate = horarioAlvo();
         if (k === "concurso" && e.target.checked) d.encerrado = false;
         if (k === "roleta" && e.target.checked) { d.base = agoraServidor(); d.semente = Math.floor(Math.random() * 1e6); }
         salvar(k, d);
@@ -1009,7 +990,7 @@
     });
     // Campos de texto (salvam sozinhos enquanto digita)
     const CAMPOS = { cNome: ["concurso", "nome"], cPremio: ["concurso", "premio"], dTitulo: ["desafio", "titulo"], dRegras: ["desafio", "regras"],
-      dPremio: ["desafio", "premio"], eQ: ["enquete", "pergunta"], tTitulo: ["contagem", "titulo"] };
+      dPremio: ["desafio", "premio"], eQ: ["enquete", "pergunta"] };
     // Campos com alteração ainda não salva não são sobrescritos pelo que volta do banco
     const pendentes = new Set();
     const salvarDepois = (id, fn) => {
@@ -1030,7 +1011,6 @@
     $("rGirar").onclick = () => { salvar("roleta", { base: agoraServidor(), semente: Math.floor(Math.random() * 1e6) }); msg("rMsg", "Girou! O telão mostra a roleta girando."); };
     $("rPadrao").onclick = () => { salvar("roleta", { regras: REGRAS_PADRAO.slice() }); $("rRegras").value = REGRAS_PADRAO.join("\n"); };
     const relRoleta = setInterval(desenharRoleta, 1000); parar.push(() => clearInterval(relRoleta));
-    $("tHora").onchange = () => salvar("contagem", { hora: $("tHora").value, ate: horarioAlvo() });
     // Bingo: as 9 tarefas
     $("bTarefas").oninput = () => salvarDepois("bTarefas", () => salvar("bingo", { tarefas: $("bTarefas").value.split("\n").map(x => x.trim().slice(0, 60)).filter(Boolean).slice(0, 9) }));
     $("bPadrao").onclick = () => { salvar("bingo", { tarefas: BINGO_PADRAO.slice() }); $("bTarefas").value = BINGO_PADRAO.join("\n"); };
@@ -1038,6 +1018,7 @@
     // refaz às 6h: o que foi ligado na noite anterior desliga sozinho (e grava desligado no banco)
     parar.push(ouvirNoite(() => ref.onSnapshot(d => {
       const noite = acoesDaNoite(d); A = noite.dados;
+      if (A.contagem && A.contagem.ativo) ref.set({ contagem: { ativo: false } }, { merge: true }).catch(() => {});
       if (noite.velhas.length) ref.set(noite.velhas.reduce((o, k) => (o[k] = { ativo: false }, o), {}), { merge: true }).catch(() => {});
       ACOES.forEach(k => {
         const on = !!(A[k] && A[k].ativo);
@@ -1057,7 +1038,6 @@
       [0, 1, 2, 3].forEach(i => { if (livre("eO" + i)) $("eO" + i).value = ops[i] || ""; });
       if (document.activeElement !== $("rIntervalo")) $("rIntervalo").value = String((A.roleta && A.roleta.intervalo) || 20);
       if (livre("rRegras")) $("rRegras").value = regrasDaRoleta(A.roleta || {}).join("\n");
-      if (A.contagem && A.contagem.hora && document.activeElement !== $("tHora")) $("tHora").value = A.contagem.hora;
       if (livre("bTarefas")) $("bTarefas").value = tarefasDoBingo(A.bingo || {}).join("\n");
       ouvirVotos(); desenharConcurso(); desenharDesafio(); desenharKaraoke(); desenharRoleta(); desenharBingo(); desenharRanking();
     }, () => {})));
@@ -1095,7 +1075,6 @@
       if (e.target.checked) {
         ACOES.forEach(k => { if (!(A[k] && A[k].ativo)) tudo[k] = { ativo: true, desde: agoraServidor() }; });
         if (tudo.enquete && !(A.enquete && A.enquete.id)) tudo.enquete.id = novoId();
-        if (tudo.contagem) tudo.contagem.ate = horarioAlvo();
         if (tudo.concurso) tudo.concurso.encerrado = false;
         if (tudo.roleta) { tudo.roleta.base = agoraServidor(); tudo.roleta.semente = Math.floor(Math.random() * 1e6); }
       } else ACOES.forEach(k => tudo[k] = { ativo: false });
@@ -1116,11 +1095,6 @@
         detalhe: Math.round(lider.n * 100 / res.total) + "% dos votos (" + lider.n + " de " + res.total + ")" }, "eMsg");
     };
     $("eNova").onclick = () => salvar("enquete", { id: novoId(), desde: agoraServidor() });
-    $("tAvisar").onclick = () => {
-      const c = A.contagem || {}, ate = horarioAlvo();
-      anunciar((c.titulo || "Falta pouco!") + " " + String(ate.getHours()).padStart(2, "0") + ":" + String(ate.getMinutes()).padStart(2, "0") + " (faltam " + faltam(ate, true) + ")", "tMsg");
-    };
-    const rel = setInterval(desenharRelogio, 1000); parar.push(() => clearInterval(rel)); desenharRelogio();
   }
 
   const novoId = () => Date.now().toString(36);
@@ -1306,24 +1280,6 @@
     if (!r) { $("rAgora").textContent = "Coloca pelo menos uma regra"; $("rFalta").textContent = ""; return; }
     $("rAgora").textContent = r.texto;
     $("rFalta").textContent = c.ativo ? "Troca em " + faltaTexto(r.fim) : "Liga pra começar a girar";
-  }
-
-  // ---- Contagem regressiva ----
-  function horarioAlvo() {
-    const [h, m] = ($("tHora").value || "22:00").split(":").map(Number), d = new Date();
-    d.setHours(h, m, 0, 0);
-    if (d < Date.now() - 60000) d.setDate(d.getDate() + 1);   // já passou hoje: é amanhã (madrugada)
-    return d;
-  }
-  function faltam(ate, curto) {
-    const s = Math.max(0, Math.round((ate - Date.now()) / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
-    if (curto) return h ? h + "h" + String(m).padStart(2, "0") : m + " min";
-    return (h ? h + ":" + String(m).padStart(2, "0") : String(m)) + ":" + String(ss).padStart(2, "0");
-  }
-  function desenharRelogio() {
-    const c = A.contagem || {};
-    const ate = c.ativo && c.ate && c.ate.toDate ? c.ate.toDate() : horarioAlvo();
-    $("tRelogio").textContent = ate - Date.now() > 0 ? faltam(ate) : "Acabou!";
   }
 
   function verFoto(r) {
