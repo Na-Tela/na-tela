@@ -132,7 +132,7 @@ function dicasDoApp(temCardapio) { return DICAS_APP.filter(function (d) { return
 
 // Ações especiais: o que foi ligado antes da virada (6h) conta como desligado.
 // Assim nada fica ligado de uma noite pra outra, mesmo sem ninguém desligar.
-var ACOES_DA_NOITE = ["concurso", "desafio", "enquete", "roleta", "karaoke", "contagem", "jogo", "bingo", "ranking"];
+var ACOES_DA_NOITE = ["concurso", "desafio", "enquete", "roleta", "karaoke", "contagem", "jogo", "bingo", "ranking", "mesa"];
 function acoesDaNoite(d) {
   var dados = d.exists ? d.data({ serverTimestamps: "estimate" }) : {};
   var pendente = !!(d.metadata && d.metadata.hasPendingWrites), noite = inicioDaNoite().getTime(), velhas = [];
@@ -143,7 +143,40 @@ function acoesDaNoite(d) {
     if (ms(a.desde) >= noite) return;                 // ligado nesta noite
     dados[k] = Object.assign({}, a, { ativo: false }); velhas.push(k);
   });
+  // Ranking da noite liga sozinho no horário escolhido (padrão 1h), sem ninguém precisar lembrar
+  var rk = dados.ranking || {}, auto = rankingAutoDesde(rk);
+  if (!rk.ativo && auto) dados.ranking = Object.assign({}, rk, { ativo: true, automatico: true, desde: { toMillis: function () { return auto; } } });
   return { dados: dados, velhas: velhas };
+}
+// Horário (ms) em que o ranking ligou sozinho nesta noite, ou 0 se ainda não é hora / se a equipe desligou na mão
+var RANKING_AUTO_PADRAO = "01:00";
+function rankingAutoHorario(rk) {
+  var hora = rk && rk.auto !== undefined ? rk.auto : RANKING_AUTO_PADRAO;
+  if (!hora) return 0;
+  var p = String(hora).split(":"), h = +p[0], m = +p[1] || 0, t = new Date(inicioDaNoite());
+  t.setHours(h, m, 0, 0); if (h < 6) t.setDate(t.getDate() + 1);   // de madrugada: já é o dia seguinte
+  return t.getTime();
+}
+function rankingAutoDesde(rk) {
+  var t = rankingAutoHorario(rk);
+  if (!t || Date.now() < t) return 0;
+  if (ms(rk && rk.pausado) >= inicioDaNoite().getTime()) return 0;   // a equipe desligou nesta noite
+  return t;
+}
+// O ranking automático liga pelo relógio, sem mudar nada no banco: quem ouve config/acoes passa o
+// ouvinte por aqui pra ser chamado de novo quando der a hora (um por chave, o mais novo vale).
+var _reavaliarAcoes = {};
+setInterval(function () {
+  Object.keys(_reavaliarAcoes).forEach(function (k) {
+    var r = _reavaliarAcoes[k]; if (!r.d) return;
+    var on = !!(acoesDaNoite(r.d).dados.ranking || {}).ativo;
+    if (on !== r.on) r.fn(r.d);
+  });
+}, 30000);
+function comRankingAuto(chave, fn) {
+  var r = _reavaliarAcoes[chave] = { d: null, on: null, fn: null };
+  r.fn = function (d) { r.d = d; r.on = !!(acoesDaNoite(d).dados.ranking || {}).ativo; fn(d); };
+  return r.fn;
 }
 // Liga um "ouvinte" pra noite atual e troca sozinho de noite às 6h
 function ouvirNoite(montar) {
@@ -190,16 +223,18 @@ const horaDe = ts => ms(ts) ? new Date(ms(ts)).toLocaleTimeString("pt-BR", { hou
 // A regra da vez é calculada pelo relógio: todo mundo (app, balcão, telão) chega na mesma regra
 // sem ninguém precisar gravar nada a cada troca. "Girar agora" no balcão muda a base e a semente.
 var REGRAS_PADRAO = [
-  "Brinde coletivo: toda vez que tocar música dos anos 2000, a mesa levanta o copo",
-  "Proibido falar \u201ctipo\u201d. Quem falar conta uma piada pra mesa",
-  "Hora da selfie: manda uma foto da tua mesa pro telão",
-  "Pedido no balcão só vale com sotaque diferente",
-  "Quem for no banheiro volta com um elogio pra alguém da mesa ao lado",
-  "Dança obrigatória no refrão",
-  "Troca de lugar com alguém da tua mesa",
-  "Só vale falar cantando até a próxima regra",
-  "Manda um recado pro telão elogiando quem tá no balcão",
-  "Apresenta alguém da tua mesa pra mesa do lado"
+  "Polêmica: biscoito ou bolacha? A mesa tem 2 minutos pra chegar num acordo",
+  "Polêmica: gelo na cerveja pode? Quem defende explica pra mesa do lado",
+  "Polêmica: quem paga no primeiro encontro? Cada mesa decide e manda a resposta pro telão",
+  "Polêmica: áudio de mais de 1 minuto devia ser proibido? Votação de mão levantada",
+  "Polêmica: dividir a conta igual ou cada um paga o que consumiu?",
+  "Polêmica: responder mensagem na hora é educação ou desespero?",
+  "Polêmica: pizza com ketchup. A mesa tem que chegar num veredito",
+  "Proibido falar o nome do ex até a próxima girada. Quem falar conta uma história constrangedora",
+  "Manda um recado pro telão com a opinião mais impopular da tua mesa",
+  "Quem pegar o celular primeiro faz o próximo pedido no balcão",
+  "Brinde coletivo no refrão da próxima música",
+  "Troca de lugar com alguém da tua mesa"
 ];
 function aleatorioFixo(n) {   // mesmo número em qualquer aparelho
   var t = (n + 0x6D2B79F5) | 0;
@@ -238,16 +273,51 @@ function faltaTexto(fimMs) {
 // ---------- Bingo de fotos ----------
 // Cartela de 9 tarefas, cada uma cumprida com uma foto. A equipe pode trocar as tarefas no balcão.
 var BINGO_PADRAO = [
-  "Selfie com alguém de outra mesa",
-  "Foto do brinde da tua mesa",
-  "Foto com alguém da equipe do bar",
-  "Foto de um grupo de 5 ou mais",
-  "Foto com alguém com a mesma cor de roupa",
-  "Careta junto com um desconhecido",
-  "Foto com alguém que faz aniversário no teu mês",
-  "Foto com o telão aparecendo atrás",
-  "Foto dançando com alguém"
+  "Foto com alguém que defende pizza com ketchup",
+  "Selfie com alguém que torce pro rival do teu time",
+  "Foto da tua mesa votando: biscoito ou bolacha",
+  "Foto com alguém que já voltou com o ex",
+  "Foto com alguém que acha sertanejo melhor que rock",
+  "Foto com quem chegou mais atrasado no rolê",
+  "Foto com alguém que põe gelo na cerveja",
+  "Foto com alguém que acha abacaxi na pizza aceitável",
+  "Foto com alguém que nunca cantou no karaokê"
 ];
+// ---------- Galera decide: perguntas prontas (polêmicas de mesa de bar) ----------
+var PERGUNTAS_GALERA = [
+  ["Biscoito ou bolacha?", ["Biscoito", "Bolacha"]],
+  ["Gelo na cerveja pode?", ["Pode sim", "Nunca"]],
+  ["Pizza com ketchup é…", ["Liberdade", "Crime"]],
+  ["Quem paga no primeiro encontro?", ["Quem chamou", "Divide", "Cada um o seu"]],
+  ["Áudio de mais de 1 minuto é…", ["Normal", "Devia ser proibido"]],
+  ["Voltar com o ex…", ["Às vezes dá certo", "Jamais"]],
+  ["Dividir a conta…", ["Igual pra todo mundo", "Cada um o que consumiu"]],
+  ["Responder mensagem na hora é…", ["Educação", "Desespero"]],
+  ["Abacaxi na pizza?", ["Sim, por favor", "Nem pensar"]],
+  ["Qual a próxima música?", ["Sertanejo", "Pagode", "Rock", "Funk"]]
+];
+
+// ---------- Quem da mesa? (é mais provável de…) ----------
+// Troca sozinha pelo relógio, igual à roleta; a mesa conta até 3 e todo mundo aponta.
+var MESA_PADRAO = [
+  "mandar mensagem pro ex hoje",
+  "chorar no karaokê",
+  "ir embora sem se despedir",
+  "esquecer o celular no bar",
+  "virar amigo da mesa do lado",
+  "pedir só mais uma e ficar até fechar",
+  "dormir no Uber",
+  "postar story que vai se arrepender amanhã",
+  "chegar atrasado no próprio aniversário",
+  "virar o melhor amigo do garçom",
+  "começar uma discussão sobre futebol",
+  "cantar a letra inteira errada"
+];
+function perguntaDaMesa(c) {
+  var lista = c && c.perguntas && c.perguntas.length ? c.perguntas : MESA_PADRAO;
+  return regraDaRoleta({ regras: lista, intervalo: (c && c.intervalo) || 10, base: c && c.base, desde: c && c.desde, semente: (c && c.semente) || 3 });
+}
+
 function tarefasDoBingo(c) {
   var lista = (c && c.tarefas && c.tarefas.length ? c.tarefas : BINGO_PADRAO).map(function (t) { return String(t || "").trim(); }).filter(Boolean).slice(0, 9);
   for (var i = lista.length; i < 9; i++) lista.push(BINGO_PADRAO[i]);
