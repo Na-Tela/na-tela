@@ -23,7 +23,7 @@
 <meta property="og:image" content="https://trela-telao.vercel.app/icone-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&amp;display=swap">
-<link rel="stylesheet" href="estilo.css?v=202612120030">
+<link rel="stylesheet" href="estilo.css?v=202612181916">
 <style>
   /* ===== Abertura do Na Tela =====
      1) os cantos formam um quadrado com o ponto no meio  2) o quadro se abre e aparece "na tela"
@@ -984,9 +984,9 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
-<script src="config.js?v=202612120030"></script>
-<script src="marca.js?v=202612120030"></script>
-<script src="comum.js?v=202612120030"></script>
+<script src="config.js?v=202612181916"></script>
+<script src="marca.js?v=202612181916"></script>
+<script src="comum.js?v=202612181916"></script>
 <script>
   const $ = s => document.querySelector(s);
   const NOME_REACAO = { fogo: "Fogo", riso: "Risada", amor: "Amor" };
@@ -1427,7 +1427,7 @@
     if (!/^\S+@\S+\.\S+$/.test(email)) return erroLogin("Confere o e-mail.");
     if (senha.length < 6) return erroLogin("A senha precisa ter pelo menos 6 caracteres.");
     if (modoCriar && !nome) return erroLogin("Diz como a galera vai te chamar.");
-    if (modoCriar && motivoSuspeito(nome)) return erroLogin("Escolhe outro nome.");
+    if (modoCriar && motivoSuspeito(nome, true)) return erroLogin("Escolhe outro nome.");
     erroLogin(""); $("#btnEmail").disabled = true;
     try {
       if (modoCriar) { nomePendente = nome; const c = await auth.createUserWithEmailAndPassword(email, senha); await c.user.updateProfile({ displayName: nome }); }
@@ -1443,7 +1443,7 @@
       const b = bt("Continuar", "sim", () => {
         const n = inp.value.trim();
         if (!n) return inp.focus();
-        if (motivoSuspeito(n)) { aviso.textContent = "Escolhe outro nome."; aviso.style.color = "var(--laranja)"; return; }
+        if (motivoSuspeito(n, true)) { aviso.textContent = "Escolhe outro nome."; aviso.style.color = "var(--laranja)"; return; }
         fecharFolha(); ok(n);
       });
       inp.addEventListener("keydown", e => { if (e.key === "Enter") b.click(); });
@@ -1466,7 +1466,7 @@
       let nome, cor = corDe(u.uid);
       if (!s.exists) {
         nome = (nomePendente || u.displayName || "").trim().split(/\s+/).slice(0, 2).join(" ").slice(0, 20);
-        if (!nome || motivoSuspeito(nome)) nome = await pedirNome(nome);
+        if (!nome || motivoSuspeito(nome, true)) nome = await pedirNome(nome);
         await ref.set({ nome, cor, criado: agoraServidor(), ultimoAcesso: agoraServidor() });
       } else { nome = s.data().nome; cor = s.data().cor || cor; }
       EU = { uid: u.uid, nome, cor, fotoV: s.exists ? s.data().fotoV || null : null, aberto: s.exists ? s.data().aberto || null : null, sinal: s.exists ? s.data().sinal || null : null, sinalEm: s.exists ? s.data().sinalEm || null : null };
@@ -1792,7 +1792,7 @@
       bt("Salvar nome", "sim", async () => {
         const n = inp.value.trim();
         if (!n || n === EU.nome) return fecharFolha();
-        if (motivoSuspeito(n)) { aviso.textContent = "Escolhe outro nome."; aviso.style.color = "var(--laranja)"; return; }
+        if (motivoSuspeito(n, true)) { aviso.textContent = "Escolhe outro nome."; aviso.style.color = "var(--laranja)"; return; }
         EU.nome = n; marcarPresenca(); fecharFolha(); redesenhar();
       }),
       ...extras,
@@ -2638,7 +2638,7 @@
     const envia = bt(rotulo, "sim", async () => {
       if (!fotoEvento || fotoEvento.acao !== acao) return erroToast("Escolhe uma foto primeiro.");
       const texto = leg.value.trim();
-      if (motivoSuspeito(texto)) return erroToast("Tira palavrão, link ou telefone da legenda.");
+      if (motivoSuspeito(texto)) return erroToast("Tira ofensa, link ou telefone da legenda.");
       envia.disabled = true; envia.textContent = "Mandando…";
       let etapa = "foto";
       try {
@@ -3361,7 +3361,7 @@
       bt("Desfazer amizade", "perigo", async () => { fecharFolha(); await desfazerAmizade(uid); redesenhar(); if (depois) depois(); }),
       bt("Cancelar", "", fecharFolha)]);
   }
-  const ofensivoTexto = t => !!t && motivoSuspeito(t) === "Palavrão ou ofensa";
+  const ofensivoTexto = t => !!t && motivoSuspeito(t) === "Ofensa";
 
   // ================= PERFIL =================
   let perfilDe = null, postsPerfil = null;
