@@ -398,6 +398,62 @@ service cloud.firestore {
       allow delete: if logado() && eu() in resource.data.membros;
     }
 
+    // ---------- Bilhete secreto ----------
+    // Quem recebe não sabe quem mandou. O remetente fica num documento à parte (/remetentes),
+    // que só quem mandou e a equipe leem. Até 3 por pessoa por noite (a noite vira às 6h de Brasília).
+    function hoje() {
+      let t = request.time - duration.value(9, 'h');
+      return string(t.year()) + '-' + (t.month() < 10 ? '0' : '') + string(t.month()) + '-' + (t.day() < 10 ? '0' : '') + string(t.day());
+    }
+    function cotaAntes() {
+      let c = /databases/$(database)/documents/cotas/$(eu());
+      return exists(c) && get(c).data.noite == hoje() ? get(c).data.n : 0;
+    }
+    match /cotas/{uid} {
+      allow read: if logado() && uid == eu();
+      allow create, update: if ativo() && uid == eu()
+        && request.resource.data.keys().hasOnly(['noite', 'n'])
+        && request.resource.data.noite == hoje()
+        && request.resource.data.n == (resource != null && resource.data.noite == hoje() ? resource.data.n : 0) + 1
+        && request.resource.data.n <= 3;
+    }
+    match /bilhetes/{id} {
+      allow read: if equipe() || (logado() && resource.data.para == eu())
+        || (logado() && get(/databases/$(database)/documents/remetentes/$(id)).data.de == eu());
+      allow create: if ativo()
+        && request.resource.data.keys().hasOnly(['para', 'texto', 'criado', 'resposta', 'respondido', 'lido'])
+        && request.resource.data.para is string && request.resource.data.para != eu()
+        && textoOk(request.resource.data.texto, 1, 140) && !suspeito(request.resource.data.texto)
+        && request.resource.data.resposta == null && request.resource.data.respondido == null
+        && request.resource.data.lido == false
+        && getAfter(/databases/$(database)/documents/remetentes/$(id)).data.de == eu()
+        && getAfter(/databases/$(database)/documents/cotas/$(eu())).data.noite == hoje()
+        && getAfter(/databases/$(database)/documents/cotas/$(eu())).data.n == cotaAntes() + 1
+        && !bloqueado(eu(), request.resource.data.para)
+        && agora(request.resource.data);
+      // Quem recebe abre (lido) e pode responder uma vez só, também sem se identificar
+      allow update: if ativo() && resource.data.para == eu()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lido', 'resposta', 'respondido'])
+        && request.resource.data.lido == true
+        && ((request.resource.data.resposta == resource.data.resposta && request.resource.data.respondido == resource.data.respondido)
+            || (resource.data.resposta == null
+                && textoOk(request.resource.data.resposta, 1, 140) && !suspeito(request.resource.data.resposta)
+                && request.resource.data.respondido == request.time));
+      allow delete: if equipe();
+    }
+    match /remetentes/{id} {
+      allow read: if equipe() || (logado() && resource.data.de == eu());
+      allow create: if ativo()
+        && request.resource.data.keys().hasOnly(['de', 'deNome', 'para', 'paraNome', 'criado'])
+        && request.resource.data.de == eu() && nomeOk(request.resource.data.deNome)
+        && request.resource.data.paraNome is string && request.resource.data.paraNome.size() <= 20
+        && existsAfter(/databases/$(database)/documents/bilhetes/$(id))
+        && !exists(/databases/$(database)/documents/bilhetes/$(id))
+        && getAfter(/databases/$(database)/documents/bilhetes/$(id)).data.para == request.resource.data.para
+        && agora(request.resource.data);
+      allow delete: if equipe();
+    }
+
     // ---------- Te pago um drink ----------
     // Quem oferece cria; quem recebe aceita ou recusa; quem ofereceu pode cancelar enquanto espera;
     // a equipe vê os aceitos e marca entregue/cancelado.

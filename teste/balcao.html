@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>Gestão · Na Tela</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="estilo.css?v=202612182037">
+<link rel="stylesheet" href="estilo.css?v=202612182106">
 <style>
   body{padding:20px 16px 40px}
   .wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
@@ -733,11 +733,11 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="config.js?v=202612182037"></script>
+<script src="config.js?v=202612182106"></script>
 <script>window.SESSAO_EQUIPE = true;</script>
-<script src="marca.js?v=202612182037"></script>
-<script src="comum.js?v=202612182037"></script>
-<script src="equipe.js?v=202612182037"></script>
+<script src="marca.js?v=202612182106"></script>
+<script src="comum.js?v=202612182106"></script>
+<script src="equipe.js?v=202612182106"></script>
 <script>
   const $ = id => document.getElementById(id);
   const auth = appNaTela.auth();
@@ -965,6 +965,32 @@
       }));
       a.append(botao(post ? "Manter a foto" : "Arquivar", "", () => doc.ref.delete()));
       c.append(a); return c;
+    }
+    // Bilhete secreto: a equipe vê quem mandou pra quem, o bilhete e a resposta
+    if (String(d.contra || "").indexOf("bilhete:") === 0) {
+      const bid = d.contra.slice(8);
+      const c = el("div", "card alerta"); c.style.setProperty("--c", "var(--laranja)");
+      const quem = el("div", "alvo", "Bilhete secreto · " + d.deNome + " denunciou");
+      const corpo = el("div", "bl-den"), a = el("div", "acoes");
+      c.append(quem, corpo);
+      const meta = el("div", "meta"); meta.append(el("span", "tipo", "Denúncia de bilhete"), el("span", "", horaDe(d.criado))); c.append(meta, a);
+      a.append(botao("Arquivar", "", () => doc.ref.delete()));
+      Promise.all([db.doc("remetentes/" + bid).get(), db.doc("bilhetes/" + bid).get()]).then(([r, b]) => {
+        const rem = r.exists ? r.data() : null, bil = b.exists ? b.data() : null;
+        if (!rem) { corpo.append(el("p", "", d.texto ? "“" + d.texto + "”" : "(o bilhete já foi apagado)")); return; }
+        quem.textContent = "Bilhete secreto · de " + rem.deNome + " pra " + rem.paraNome + " · " + d.deNome + " denunciou";
+        corpo.append(el("p", "", rem.deNome + " escreveu: “" + (bil ? bil.texto : String(d.texto).replace(/^Bilhete: /, "").split("\nResposta:")[0]) + "”"));
+        const resp = bil ? bil.resposta : null;
+        if (resp) corpo.append(el("p", "", rem.paraNome + " respondeu: “" + resp + "”"));
+        // Quem denunciou foi quem mandou? Então o problema é a resposta de quem recebeu.
+        const alvo = d.de === rem.de ? { uid: rem.para, nome: rem.paraNome } : { uid: rem.de, nome: rem.deNome };
+        a.prepend(botao("Suspender " + alvo.nome, "perigo", async () => {
+          const lote = db.batch();
+          lote.set(db.doc("suspensos/" + alvo.uid), { nome: alvo.nome, motivo: String(d.texto || "").slice(0, 200), criado: agoraServidor() });
+          lote.delete(doc.ref); await lote.commit();
+        }));
+      }).catch(() => corpo.append(el("p", "", d.texto ? "“" + d.texto + "”" : "(sem mensagem)")));
+      return c;
     }
     const c = el("div", "card alerta"); c.style.setProperty("--c", "var(--laranja)");
     const doPerfil = String(d.texto || "").indexOf("Pelo perfil:") === 0;
