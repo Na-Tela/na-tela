@@ -24,7 +24,7 @@
 <meta property="og:image" content="https://trela-telao.vercel.app/teste/icone-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&amp;display=swap">
-<link rel="stylesheet" href="estilo.css?v=202612182106">
+<link rel="stylesheet" href="estilo.css?v=202612191233">
 <style>
   /* ===== Abertura do Na Tela =====
      1) os cantos formam um quadrado com o ponto no meio  2) o quadro se abre e aparece "na tela"
@@ -756,7 +756,7 @@
   .sinal-op.atual{border-color:var(--sc);background:#1d1822}
   .quem-card.aberto{border-color:#3ddc97}
   /* ---------- Bilhete secreto ---------- */
-  .bt-bilhete{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:999px;padding:12px;border:1px solid var(--line);background:none;color:var(--ink);font:700 14px/1.1 var(--f-body);cursor:pointer}
+  .bt-bilhete{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:999px;padding:12px;border:1.5px solid var(--fita);background:none;color:var(--ink);font:700 14px/1.1 var(--f-body);cursor:pointer}
   .bt-bilhete svg{width:18px;height:18px;flex:none;color:var(--fita)}
   .bt-bilhete small{font-weight:500;color:var(--muted)}
   .bl-campo{width:100%;min-height:96px;resize:none;background:#f4ead8;color:#2a1f14;border:0;border-radius:10px;padding:14px 14px 12px;font:500 17px/1.45 var(--f-body);text-align:left}
@@ -781,6 +781,19 @@
   .bl-item em{flex:none;font-style:normal;font-size:12px;color:var(--muted)}
   .bl-item.novo em{color:var(--fita)}
 
+  .bl-atalho{display:flex;align-items:center;gap:14px;width:100%;border:1px solid var(--line);border-radius:18px;padding:13px 16px;background:var(--panel);color:var(--ink);cursor:pointer;text-align:left;margin-bottom:4px}
+  .bl-atalho > div{flex:1;min-width:0}
+  .bl-atalho b{display:block;font:700 15px/1.2 var(--f-body)}
+  .bl-atalho span:not(.mini-env){display:block;margin-top:2px;font-size:13px;line-height:1.3;color:var(--muted)}
+  .bl-atalho > i{font-style:normal;font-size:22px;color:var(--muted)}
+  .bl-atalho.novo{border-color:var(--fita)}
+  .bl-atalho.novo b{color:var(--fita)}
+  .bl-atalho.novo .mini-env{animation:miniBoia 2.6s ease-in-out infinite}
+  .mini-env{position:relative;flex:none;width:44px;height:30px;border-radius:4px;background:#f1e4cc;overflow:hidden}
+  .mini-env::before{content:"";position:absolute;inset:0;background:#e2cfac;clip-path:polygon(0 0,100% 0,50% 62%)}
+  .mini-env::after{content:"";position:absolute;left:50%;top:62%;width:11px;height:11px;margin:-6px 0 0 -5.5px;border-radius:50%;background:var(--grava)}
+  @keyframes miniBoia{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(3px) rotate(3deg)}}
+  @media (prefers-reduced-motion:reduce){.bl-atalho.novo .mini-env{animation:none}}
   /* A carta chegando: desce do alto, fica flutuando e só sai quando a pessoa abre */
   .carta-voo{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden}
   .carta-voo::before{content:"";position:absolute;inset:0;background:rgba(5,3,8,.55);animation:aparece .6s ease-out both}
@@ -893,6 +906,7 @@
     </button>
     <div class="rolagem" id="homeScroll">
       <button type="button" class="quem-atalho" id="quemAtalho" hidden><span class="pilha" id="quemPilha"></span><div><b>Quem tá no bar</b><span id="quemAtalhoTxt"></span></div><i aria-hidden="true">›</i></button>
+      <button type="button" class="bl-atalho" id="blAtalho" hidden><span class="mini-env" aria-hidden="true"></span><div><b id="blAtalhoTit">Bilhete secreto</b><span id="blAtalhoTxt"></span></div><i aria-hidden="true">›</i></button>
       <form id="sendForm" novalidate style="display:flex;flex-direction:column;gap:12px">
         <h2>Manda pro <em>telão</em></h2>
         <div class="abas" role="tablist">
@@ -1061,9 +1075,9 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
-<script src="config.js?v=202612182106"></script>
-<script src="marca.js?v=202612182106"></script>
-<script src="comum.js?v=202612182106"></script>
+<script src="config.js?v=202612191233"></script>
+<script src="marca.js?v=202612191233"></script>
+<script src="comum.js?v=202612191233"></script>
 <script>
   const $ = s => document.querySelector(s);
   const NOME_REACAO = { fogo: "Fogo", riso: "Risada", amor: "Amor" };
@@ -3336,7 +3350,7 @@
     const nev = eventosAtivos().length, novos = eventosAtivos().filter(eventoNovo).length;
     $("#gvEventos").hidden = !nev; $("#gvEventos").textContent = nev;
     $("#gvJogoN").hidden = !S.convitesJogo.length; $("#gvJogoN").textContent = S.convitesJogo.length;
-    const nb = bilhetesNovos(); $("#gvBilhetesN").hidden = !nb; $("#gvBilhetesN").textContent = nb;
+    const nb = bilhetesNovos(); atalhoBilhete(nb); $("#gvBilhetesN").hidden = !nb; $("#gvBilhetesN").textContent = nb;
     $("#pontoMenu").hidden = !novos && !S.convitesJogo.length && !nb;
   }
 
@@ -3569,6 +3583,7 @@
   }
   function atalhoQuem() {
     const b = $("#quemAtalho"); if (!b) return;
+    atalhoBilhete(bilhetesNovos());
     const gente = hojeNoBar(); b.hidden = !gente.length; if (!gente.length) return;
     const on = gente.filter(online).length, ab = gente.filter(abertoAgora).length;
     const chave = gente.map(p => p.id + (online(p) ? 1 : 0) + (sinalDe(p) || "") + (p.fotoV ? ms(p.fotoV) : "")).join() + fotosPerfil.size;
@@ -3749,6 +3764,20 @@
     setTimeout(() => campo.focus(), 250);
   }
 
+  // Atalho na tela inicial: chama pra mandar, e avisa quando chegou bilhete
+  function atalhoBilhete(nb) {
+    const b = $("#blAtalho"); if (!b || !EU) return;
+    const temGente = hojeNoBar().length > 0;
+    b.hidden = !nb && !temGente && !S.bilhetesRecebidos.length && !S.bilhetesMandados.length;
+    b.classList.toggle("novo", nb > 0);
+    const resta = BILHETES_POR_NOITE - bilhetesUsados();
+    $("#blAtalhoTit").textContent = nb ? (nb === 1 ? "Chegou um bilhete pra ti" : "Chegaram " + nb + " bilhetes pra ti") : "Bilhete secreto";
+    $("#blAtalhoTxt").textContent = nb ? "Toca pra ler" : resta > 0 ? "Manda pra alguém do bar sem dizer que foi tu · " + resta + " de " + BILHETES_POR_NOITE + " hoje" : "Tu já mandou os " + BILHETES_POR_NOITE + " de hoje · ver respostas";
+  }
+  $("#blAtalho").onclick = () => {
+    if (bilhetesNovos() || BILHETES_POR_NOITE - bilhetesUsados() <= 0 || !hojeNoBar().length) { abrirBilhetes(); return; }
+    abrirQuem(); setTimeout(() => toast(EU.uid, "Escolhe alguém e toca em Bilhete secreto."), 300);
+  };
   // A carta chegando: uma de cada vez, e só quando não tem outra folha aberta
   let cartaNaTela = null, cartaEspera = null;
   function proximaCarta() {
