@@ -24,7 +24,7 @@
 <meta property="og:image" content="https://trela-telao.vercel.app/teste/icone-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&amp;display=swap">
-<link rel="stylesheet" href="estilo.css?v=202612191322">
+<link rel="stylesheet" href="estilo.css?v=202612191240">
 <style>
   /* ===== Abertura do Na Tela =====
      1) os cantos formam um quadrado com o ponto no meio  2) o quadro se abre e aparece "na tela"
@@ -1075,9 +1075,9 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
-<script src="config.js?v=202612191322"></script>
-<script src="marca.js?v=202612191322"></script>
-<script src="comum.js?v=202612191322"></script>
+<script src="config.js?v=202612191240"></script>
+<script src="marca.js?v=202612191240"></script>
+<script src="comum.js?v=202612191240"></script>
 <script>
   const $ = s => document.querySelector(s);
   const NOME_REACAO = { fogo: "Fogo", riso: "Risada", amor: "Amor" };
@@ -3725,7 +3725,7 @@
   }
   // ---- Bilhete secreto ----
   // Quem recebe não sabe quem mandou. O remetente fica guardado à parte (/remetentes), que só quem mandou e a equipe leem.
-  const BILHETES_POR_NOITE = 5;
+  const BILHETES_POR_NOITE = 3;
   const IC_ENVELOPE = '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>';
   // Mesma conta das regras do banco: a noite vira às 6h de Brasília (9h UTC)
   function noiteBilhete() { const t = new Date(Date.now() - 9 * 3600e3); return t.getUTCFullYear() + "-" + String(t.getUTCMonth() + 1).padStart(2, "0") + "-" + String(t.getUTCDate()).padStart(2, "0"); }
