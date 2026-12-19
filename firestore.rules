@@ -400,7 +400,7 @@ service cloud.firestore {
 
     // ---------- Bilhete secreto ----------
     // Quem recebe não sabe quem mandou. O remetente fica num documento à parte (/remetentes),
-    // que só quem mandou e a equipe leem. Até 3 por pessoa por noite (a noite vira às 6h de Brasília).
+    // que só quem mandou e a equipe leem. Até 5 por pessoa por noite (a noite vira às 6h de Brasília).
     function hoje() {
       let t = request.time - duration.value(9, 'h');
       return string(t.year()) + '-' + (t.month() < 10 ? '0' : '') + string(t.month()) + '-' + (t.day() < 10 ? '0' : '') + string(t.day());
@@ -415,7 +415,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['noite', 'n'])
         && request.resource.data.noite == hoje()
         && request.resource.data.n == (resource != null && resource.data.noite == hoje() ? resource.data.n : 0) + 1
-        && request.resource.data.n <= 3;
+        && request.resource.data.n <= 5;
     }
     match /bilhetes/{id} {
       allow read: if equipe() || (logado() && resource.data.para == eu())

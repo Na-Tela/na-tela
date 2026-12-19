@@ -1,6 +1,6 @@
 // Testes do firestore.rules no bilhete secreto (emulador do Firebase, nada toca o banco real).
 // Quem recebe não descobre quem mandou; só quem mandou e a equipe leem o remetente;
-// até 3 por noite; uma resposta só; filtro de ofensa vale no bilhete e na resposta.
+// até 5 por noite; uma resposta só; filtro de ofensa vale no bilhete e na resposta.
 // Rodar:  npm run testar
 process.env.FIRESTORE_EMULATOR_HOST = process.env.FIRESTORE_EMULATOR_HOST || "127.0.0.1:8080";
 const test = require("node:test");
@@ -79,10 +79,10 @@ test("não dá pra pôr o bilhete no nome de outra pessoa", async () => {
   assert.equal(await lote(de, bilhete(de, para, 1, undefined, undefined, { de: outro }).escritas), 403);
 });
 
-test("no máximo 3 por noite, e a cota não volta pra trás", async () => {
+test("no máximo 5 por noite, e a cota não volta pra trás", async () => {
   const de = await pessoa(), para = await pessoa();
-  for (let i = 1; i <= 3; i++) assert.equal(await lote(de, bilhete(de, para, i).escritas), 200, "bilhete " + i);
-  assert.equal(await lote(de, bilhete(de, para, 4).escritas), 403);
+  for (let i = 1; i <= 5; i++) assert.equal(await lote(de, bilhete(de, para, i).escritas), 200, "bilhete " + i);
+  assert.equal(await lote(de, bilhete(de, para, 6).escritas), 403);
   assert.equal(await lote(de, bilhete(de, para, 1).escritas), 403);
   assert.equal(await lote(de, bilhete(de, para, 1, undefined, undefined, { noite: "2020-01-01" }).escritas), 403);
 });
