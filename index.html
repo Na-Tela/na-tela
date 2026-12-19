@@ -23,7 +23,7 @@
 <meta property="og:image" content="https://trela-telao.vercel.app/icone-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&amp;display=swap">
-<link rel="stylesheet" href="estilo.css?v=202612181916">
+<link rel="stylesheet" href="estilo.css?v=202612191501">
 <style>
   /* ===== Abertura do Na Tela =====
      1) os cantos formam um quadrado com o ponto no meio  2) o quadro se abre e aparece "na tela"
@@ -754,6 +754,93 @@
   .sinal-op.s-verde{--sc:#3ddc97}.sinal-op.s-amarelo{--sc:#ffc94d}.sinal-op.s-vermelho{--sc:#ff4d5e}
   .sinal-op.atual{border-color:var(--sc);background:#1d1822}
   .quem-card.aberto{border-color:#3ddc97}
+  /* ---------- Bilhete secreto ---------- */
+  .bt-bilhete{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:999px;padding:12px;border:1.5px solid var(--fita);background:none;color:var(--ink);font:700 14px/1.1 var(--f-body);cursor:pointer}
+  .bt-bilhete svg{width:18px;height:18px;flex:none;color:var(--fita)}
+  .bt-bilhete small{font-weight:500;color:var(--muted)}
+  .bl-campo{width:100%;min-height:96px;resize:none;background:#f4ead8;color:#2a1f14;border:0;border-radius:10px;padding:14px 14px 12px;font:500 17px/1.45 var(--f-body);text-align:left}
+  .bl-campo::placeholder{color:#8a7a66}
+  .bl-conta{align-self:flex-end;font:500 12px/1 var(--f-mono);color:var(--muted);margin-top:-6px}
+  .bl-papel{position:relative;width:100%;background:#f4ead8;color:#2a1f14;border-radius:10px;padding:18px 18px 14px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:blPapel .5s cubic-bezier(.2,.9,.3,1.1)}
+  .bl-papel::before,.bl-papel::after{content:"";position:absolute;width:16px;height:16px;border:3px solid var(--fita)}
+  .bl-papel::before{top:8px;left:8px;border-right:0;border-bottom:0}
+  .bl-papel::after{bottom:8px;right:8px;border-left:0;border-top:0}
+  .bl-papel p{margin:0;color:#2a1f14;font:500 19px/1.45 var(--f-body);white-space:pre-wrap;overflow-wrap:anywhere}
+  .bl-papel .bl-de{display:block;margin-top:10px;text-align:right;font:400 22px/1 var(--f-logo);color:#6b4b2e}
+  .bl-papel .bl-rotulo{display:block;margin-bottom:8px;font:700 12px/1 var(--f-body);color:#8a6a48}
+  .bl-papel.resposta{margin-top:-4px;transform:rotate(-1deg)}
+  .bl-papel.meu{opacity:.75;transform:rotate(1deg) scale(.96)}
+  @keyframes blPapel{from{transform:translateY(30px) rotate(-2deg);opacity:0}to{opacity:1}}
+  .bl-lista{width:100%;display:flex;flex-direction:column;gap:8px;text-align:left;max-height:52vh;overflow-y:auto}
+  .bl-lista h5{margin:8px 0 0;font:700 13px/1 var(--f-body);color:var(--muted)}
+  .bl-item{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:11px 12px;text-align:left;font:500 14px/1.3 var(--f-body);cursor:pointer}
+  .bl-item svg{flex:none;width:20px;height:20px;color:var(--muted)}
+  .bl-item.novo svg{color:var(--fita)}
+  .bl-item span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bl-item em{flex:none;font-style:normal;font-size:12px;color:var(--muted)}
+  .bl-item.novo em{color:var(--fita)}
+
+  .bl-atalho{display:flex;align-items:center;gap:14px;width:100%;border:1px solid var(--line);border-radius:18px;padding:13px 16px;background:var(--panel);color:var(--ink);cursor:pointer;text-align:left;margin-bottom:4px}
+  .bl-atalho > div{flex:1;min-width:0}
+  .bl-atalho b{display:block;font:700 15px/1.2 var(--f-body)}
+  .bl-atalho span:not(.mini-env){display:block;margin-top:2px;font-size:13px;line-height:1.3;color:var(--muted)}
+  .bl-atalho > i{font-style:normal;font-size:22px;color:var(--muted)}
+  .bl-atalho.novo{border-color:var(--fita)}
+  .bl-atalho.novo b{color:var(--fita)}
+  .bl-atalho.novo .mini-env{animation:miniBoia 2.6s ease-in-out infinite}
+  .mini-env{position:relative;flex:none;width:44px;height:30px;border-radius:4px;background:#f1e4cc;overflow:hidden}
+  .mini-env::before{content:"";position:absolute;inset:0;background:#e2cfac;clip-path:polygon(0 0,100% 0,50% 62%)}
+  .mini-env::after{content:"";position:absolute;left:50%;top:62%;width:11px;height:11px;margin:-6px 0 0 -5.5px;border-radius:50%;background:var(--grava)}
+  @keyframes miniBoia{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(3px) rotate(3deg)}}
+  @media (prefers-reduced-motion:reduce){.bl-atalho.novo .mini-env{animation:none}}
+  /* A carta chegando: desce do alto, fica flutuando e só sai quando a pessoa abre */
+  .carta-voo{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden}
+  .carta-voo::before{content:"";position:absolute;inset:0;background:rgba(5,3,8,.55);animation:aparece .6s ease-out both}
+  .carta-trilho{position:absolute;left:50%;top:26%;width:232px;margin-left:-116px;animation:cartaDesce 2.4s cubic-bezier(.25,.7,.25,1) both}
+  .carta-boia{animation:cartaBoia 4.2s ease-in-out 2.2s infinite}
+  .carta{pointer-events:auto;position:relative;display:block;width:232px;height:152px;padding:0;border:0;background:none;cursor:pointer;perspective:700px;-webkit-tap-highlight-color:transparent;outline:none}
+  .carta:focus-visible .env{box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 3px var(--lilas)}
+  .carta .env{position:absolute;inset:0;border-radius:8px;background:#f1e4cc;box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.06)}
+  .carta .env::before{content:"";position:absolute;inset:0;border-radius:8px;background:#e9d9bc;clip-path:polygon(0 100%,50% 46%,100% 100%)}
+  .carta .canto{position:absolute;width:18px;height:18px;border:3.5px solid var(--fita);z-index:3}
+  .carta .canto.a{left:10px;bottom:10px;border-right:0;border-top:0}
+  .carta .canto.b{right:10px;bottom:10px;border-left:0;border-top:0}
+  .carta .papel{position:absolute;left:14px;right:14px;top:10px;height:120px;border-radius:4px;background:#fbf6ec;z-index:1;transition:transform .55s cubic-bezier(.3,.8,.3,1) .25s}
+  .carta .papel i{position:absolute;left:16px;right:30px;height:3px;border-radius:2px;background:#e3d6c0}
+  .carta .papel i:nth-child(1){top:22px}.carta .papel i:nth-child(2){top:34px;right:50px}.carta .papel i:nth-child(3){top:46px;right:70px}
+  .carta .frente{position:absolute;inset:0;border-radius:8px;background:#f1e4cc;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2}
+  .carta .frente::before{content:"";position:absolute;inset:0;background:#e6d5b6;clip-path:polygon(0 100%,50% 60%,100% 100%)}
+  .carta .aba{position:absolute;left:0;right:0;top:0;height:100px;transform-origin:50% 0;z-index:4;transition:transform .45s cubic-bezier(.4,0,.2,1),z-index 0s .2s}
+  .carta .aba::before{content:"";position:absolute;inset:0;background:#e9d8b9;clip-path:polygon(0 0,100% 0,50% 100%);border-radius:8px 8px 0 0}
+  .carta .selo{position:absolute;left:50%;top:100px;width:34px;height:34px;margin:-21px 0 0 -17px;border-radius:50%;background:var(--grava);z-index:5;box-shadow:0 2px 0 #b52a20,0 0 0 5px rgba(230,59,46,.16);transition:transform .25s ease-in,opacity .25s ease-in}
+  .carta-legenda{margin-top:22px;text-align:center;color:var(--ink);pointer-events:none}
+  .carta-legenda b{display:block;font:700 16px/1.25 var(--f-body)}
+  .carta-legenda span{display:block;margin-top:4px;font:500 13px/1.2 var(--f-body);color:var(--muted)}
+  .carta-sombra{position:absolute;left:50%;top:170px;width:170px;height:16px;margin-left:-85px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(8px);animation:cartaSombra 4.2s ease-in-out 2.2s infinite}
+  .carta-voo.abrindo .selo{transform:scale(0);opacity:0}
+  .carta-voo.abrindo .aba{transform:rotateX(180deg);z-index:0}
+  .carta-voo.abrindo .papel{transform:translateY(-86px)}
+  .carta-voo.abrindo .carta-boia{animation:none}
+  .carta-voo.abrindo .carta-legenda{opacity:0;transition:opacity .2s}
+  .carta-voo.saindo .carta-trilho{animation:cartaSai .45s cubic-bezier(.5,0,.75,0) forwards}
+  .carta-voo.saindo::before{animation:none;opacity:1}
+  @keyframes cartaDesce{
+    0%{transform:translate(-30px,-70vh) rotate(-14deg);opacity:0}
+    12%{opacity:1}
+    35%{transform:translate(26px,-38vh) rotate(9deg)}
+    60%{transform:translate(-14px,-12vh) rotate(-5deg)}
+    82%{transform:translate(6px,-2vh) rotate(2deg)}
+    100%{transform:none}
+  }
+  @keyframes cartaBoia{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(12px) rotate(1.5deg)}}
+  @keyframes cartaSombra{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.86);opacity:.6}}
+  @keyframes cartaSai{to{transform:translateY(40vh) scale(.9);opacity:0}}
+  @media (prefers-reduced-motion:reduce){
+    .carta-trilho{animation:aparece .3s ease-out both}
+    .carta-boia,.carta-sombra{animation:none}
+    .carta .aba,.carta .papel,.carta .selo{transition:none}
+    .bl-papel{animation:none}
+  }
 </style>
 </head>
 <body>
@@ -818,6 +905,7 @@
     </button>
     <div class="rolagem" id="homeScroll">
       <button type="button" class="quem-atalho" id="quemAtalho" hidden><span class="pilha" id="quemPilha"></span><div><b>Quem tá no bar</b><span id="quemAtalhoTxt"></span></div><i aria-hidden="true">›</i></button>
+      <button type="button" class="bl-atalho" id="blAtalho" hidden><span class="mini-env" aria-hidden="true"></span><div><b id="blAtalhoTit">Bilhete secreto</b><span id="blAtalhoTxt"></span></div><i aria-hidden="true">›</i></button>
       <form id="sendForm" novalidate style="display:flex;flex-direction:column;gap:12px">
         <h2>Manda pro <em>telão</em></h2>
         <div class="abas" role="tablist">
@@ -971,6 +1059,7 @@
     <button type="button" class="gv-item" data-ir="quem"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c2.6.2 4.6 1.8 5.1 4.8"/></svg><span>Quem tá no bar</span></button>
     <button type="button" class="gv-item" data-ir="cardapio" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6M9 10.5h4"/></svg><span>Cardápio</span></button>
     <button type="button" class="gv-item" data-ir="agenda" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda do bar</span><em class="gv-n" id="gvAgendaN" hidden></em></button>
+    <button type="button" class="gv-item" data-ir="bilhetes"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>Bilhetes secretos</span><em class="gv-n" id="gvBilhetesN" hidden></em></button>
     <a class="gv-item gv-jogo" id="gvJogo" href="encara.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="11" height="15" rx="2" transform="rotate(-10 8.5 13.5)"/><rect x="10" y="3" width="11" height="15" rx="2"/><path d="M15.5 8.2c-1-1.2-2.8-.3-2.3 1.1.4 1 2.3 2.4 2.3 2.4s1.9-1.4 2.3-2.4c.5-1.4-1.3-2.3-2.3-1.1z"/></svg><span>Encara ou Bebe</span><em class="gv-n" id="gvJogoN" hidden></em><em class="gv-tag">jogo</em></a>
     <button type="button" class="gv-item gv-sair" id="gvSair"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg><span>Sair da conta</span></button>
     <p class="gv-rodape">Na Tela</p>
@@ -978,15 +1067,16 @@
 
   <div class="veu" id="veu" hidden><div class="folha" id="folha"></div></div>
   <div class="toast" id="toast" hidden role="status"></div>
+  <div class="carta-voo" id="cartaVoo" hidden></div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
-<script src="config.js?v=202612181916"></script>
-<script src="marca.js?v=202612181916"></script>
-<script src="comum.js?v=202612181916"></script>
+<script src="config.js?v=202612191501"></script>
+<script src="marca.js?v=202612191501"></script>
+<script src="comum.js?v=202612191501"></script>
 <script>
   const $ = s => document.querySelector(s);
   const NOME_REACAO = { fogo: "Fogo", riso: "Risada", amor: "Amor" };
@@ -1016,6 +1106,7 @@
     interesses: new Set(), // "Tenho interesse": em quem EU marquei nesta noite (a pessoa é avisada pelo servidor)
     matches: new Set(),    // com quem deu match nesta noite
     drinksRecebidos: [], drinksMandados: [],
+    bilhetesRecebidos: [], bilhetesMandados: [], cotaBilhete: null,   // bilhete secreto
     bloqueados: new Set(),
     noBar: []              // perfis que abriram o app nesta noite (pelo menos as últimas 3 h)
   };
@@ -1580,7 +1671,7 @@
     let primeiraConfig = true, pararPostsAcao = null, pararVotos = null, votosDe = null, pararBingo = null;
     parar.push(() => { if (pararBingo) pararBingo(); pararBingo = null; });
     // refaz às 6h: o que foi ligado na noite anterior conta como desligado
-    parar.push(ouvirNoite(() => db.doc("config/acoes").onSnapshot(d => {
+    parar.push(ouvirNoite(() => db.doc("config/acoes").onSnapshot(comRankingAuto("app", d => {
       const antes = S.acoes; S.acoes = acoesDaNoite(d).dados;
       // avisa na hora quando a equipe liga algo novo
       if (!primeiraConfig) eventosAtivos().filter(e => !(antes[e.k] && antes[e.k].ativo) || chaveEvento(e.k, e.c) !== chaveEvento(e.k, antes[e.k] || {}))
@@ -1608,7 +1699,7 @@
         }, () => {});
       }
       redesenhar();
-    }, () => {})));
+    }), () => {})));
     parar.push(() => { if (pararPostsAcao) pararPostsAcao(); if (pararVotos) pararVotos(); pararPostsAcao = pararVotos = null; votosDe = null; });
     parar.push(db.collection("curtidas").where("de", "==", uid).onSnapshot(q => { q.docs.forEach(x => S.curti.add(x.data().post)); redesenhar(); }, () => {}));
     parar.push(ouvirNoite(() => db.doc("concorrentes/" + chaveNoite() + "_" + uid).onSnapshot(x => { S.jaConcorri = x.exists; redesenhar(); }, () => {})));
@@ -1694,6 +1785,40 @@
       });
       redesenhar();
     }, () => {}));
+
+    // Bilhete secreto: o que chegou pra mim, o que eu mandei (e a resposta) e quantos ainda posso mandar hoje.
+    // Se a escuta cair (sem rede, regra do banco ainda não publicada...), tenta de novo sozinha:
+    // antes ela morria calada e o bilhete só aparecia depois de fechar e abrir o app.
+    const ouvirTeimoso = (nome, montar) => {
+      let des = null, t = null, vivo = true;
+      const ligar = () => { clearTimeout(t); if (!vivo || des) return; des = montar(e => { console.warn("[Na Tela] " + nome, e && e.code); if (des) des(); des = null; if (vivo) t = setTimeout(ligar, 15000); }); };
+      const aoVoltar = () => { if (document.visibilityState === "visible") ligar(); };
+      document.addEventListener("visibilitychange", aoVoltar);
+      ligar();
+      return () => { vivo = false; clearTimeout(t); document.removeEventListener("visibilitychange", aoVoltar); if (des) des(); des = null; };
+    };
+    parar.push(ouvirTeimoso("bilhetes recebidos", erro => db.collection("bilhetes").where("para", "==", uid).onSnapshot(q => {
+      const noite = inicioDaNoite().getTime();
+      S.bilhetesRecebidos = q.docs.map(d => ({ id: d.id, ...d.data() })).filter(x => !x.criado || ms(x.criado) >= noite).sort((a, b) => ms(b.criado) - ms(a.criado));
+      verCartas(); renderBadge();
+    }, erro)));
+    const bilheteOuvido = new Map();
+    parar.push(() => { bilheteOuvido.forEach(f => f()); bilheteOuvido.clear(); });
+    parar.push(ouvirTeimoso("bilhetes mandados", erro => db.collection("remetentes").where("de", "==", uid).onSnapshot(q => {
+      const noite = inicioDaNoite().getTime();
+      const meus = q.docs.map(d => ({ id: d.id, ...d.data() })).filter(x => !x.criado || ms(x.criado) >= noite);
+      S.bilhetesMandados = meus.map(r => Object.assign(S.bilhetesMandados.find(x => x.id === r.id) || {}, r)).sort((a, b) => ms(b.criado) - ms(a.criado));
+      meus.forEach(r => {
+        if (bilheteOuvido.has(r.id)) return;
+        bilheteOuvido.set(r.id, ouvirTeimoso("bilhete " + r.id, erro2 => db.doc("bilhetes/" + r.id).onSnapshot(d => {
+          const m = S.bilhetesMandados.find(x => x.id === r.id); if (!m || !d.exists) return;
+          Object.assign(m, { texto: d.data().texto, resposta: d.data().resposta, respondido: d.data().respondido, lido: d.data().lido });
+          verCartas(); renderBadge();
+        }, erro2)));
+      });
+      renderBadge();
+    }, erro)));
+    parar.push(ouvirTeimoso("cota de bilhetes", erro => db.doc("cotas/" + uid).onSnapshot(d => { S.cotaBilhete = d.exists ? d.data() : null; renderBadge(); }, erro)));
 
     // Convites pro Encara ou Bebe: aparece na tela na hora, e fica contado no menu
     const convitesVistos = new Set();
@@ -2098,20 +2223,22 @@
       titulo: c => c.nome || "Concurso de fotos", resumo: c => "Manda tua foto pra concorrer e curte as da galera" },
     desafio: { cor: "var(--laranja)", rotulo: "Desafio", ic: SVG('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>'),
       titulo: c => c.titulo || "Desafio da noite", resumo: c => c.premio ? "Prêmio: " + c.premio : "Cumpre o desafio e manda a foto" },
-    enquete: { cor: "var(--lilas)", rotulo: "Enquete", ic: SVG('<path d="M5 20V10M12 20V4M19 20v-7"/>'),
-      titulo: c => c.pergunta || "Enquete", resumo: c => "Toca pra votar" },
-    roleta: { cor: "var(--ok)", rotulo: "Roleta", ic: SVG('<circle cx="12" cy="13" r="8"/><path d="M12 5v16M4 13h16M6.3 7.3l11.4 11.4M17.7 7.3 6.3 18.7"/><path d="M10 2.5h4L12 5z" fill="currentColor"/>'),
-      titulo: c => { const r = regraDaRoleta(c); return r ? r.texto : "Roleta de regras"; }, resumo: c => { const r = regraDaRoleta(c); return r ? "Nova regra em " + faltaTexto(r.fim) : ""; } },
+    enquete: { cor: "var(--lilas)", rotulo: "Galera decide", ic: SVG('<path d="M5 20V10M12 20V4M19 20v-7"/>'),
+      titulo: c => c.pergunta || "Galera decide", resumo: c => "Toca e escolhe teu lado" },
+    roleta: { cor: "var(--ok)", rotulo: "Roleta da rodada", ic: SVG('<circle cx="12" cy="13" r="8"/><path d="M12 5v16M4 13h16M6.3 7.3l11.4 11.4M17.7 7.3 6.3 18.7"/><path d="M10 2.5h4L12 5z" fill="currentColor"/>'),
+      titulo: c => { const r = regraDaRoleta(c); return r ? r.texto : "Roleta da rodada"; }, resumo: c => { const r = regraDaRoleta(c); return r ? "Gira de novo em " + faltaTexto(r.fim) : ""; } },
+    mesa: { cor: "#f4a3c8", rotulo: "Quem da mesa?", ic: SVG('<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.5l5 2.5-5 2.5"/>'),
+      titulo: c => { const r = perguntaDaMesa(c); return r ? "Quem é mais provável de " + r.texto + "?" : "Quem da mesa?"; }, resumo: c => "Conta até 3 e todo mundo aponta" },
     karaoke: { cor: "#7cc6fe", rotulo: "Karaokê", ic: SVG('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>'),
       titulo: c => karaokeAgora() ? "Cantando: " + karaokeAgora().nome : "Karaokê aberto", resumo: c => karaokeProximo() ? "Próximo: " + karaokeProximo().nome : "Entra na fila e escolhe tua música" },
     contagem: { cor: "#ffd166", rotulo: "Contagem", ic: SVG('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'),
       titulo: c => c.titulo || "Falta pouco", resumo: c => "" },
-    bingo: { cor: "#ff8fc2", rotulo: "Bingo de fotos", ic: SVG('<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/>'),
-      titulo: c => "Fecha a cartela com 9 fotos", resumo: c => { const m = minhaCartela(); return m && m.fechou ? "Tu fechou a cartela!" : (m ? (m.n || 0) + " de 9 fotos" : "9 fotos pra fechar a cartela"); } },
+    bingo: { cor: "#ff8fc2", rotulo: "Missões da noite", ic: SVG('<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/>'),
+      titulo: c => "9 missões, cada uma é uma foto", resumo: c => { const m = minhaCartela(); return m && m.fechou ? "Tu fechou a cartela!" : (m ? (m.n || 0) + " de 9 fotos" : "9 fotos pra fechar a cartela"); } },
     ranking: { cor: "#ffc94d", rotulo: "Ranking da noite", ic: SVG('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8.5 20h7"/>'),
       titulo: c => "Quem mais bombou hoje", resumo: c => "Recado, foto e karaokê: muda ao vivo" }
   };
-  const ORDEM_EV = ["concurso", "desafio", "enquete", "bingo", "roleta", "contagem", "karaoke", "ranking"];
+  const ORDEM_EV = ["concurso", "desafio", "enquete", "bingo", "roleta", "mesa", "contagem", "karaoke", "ranking"];
   const chaveNoite = () => { const d = inicioDaNoite(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   const chaveEvento = (k, c) => k + ":" + (ms(c.desde) || 0) + (k === "enquete" ? ":" + (c.id || "") : "");
   let eventosVistos = guardado.ler("natela-eventos-vistos", {});
@@ -2126,7 +2253,7 @@
   }
   // Atualiza todos os relógios da tela a cada segundo
   setInterval(() => {
-    document.querySelectorAll(".roleta-falta").forEach(x => x.textContent = "Nova regra em " + faltaTexto(+x.dataset.fim));
+    document.querySelectorAll(".roleta-falta").forEach(x => x.textContent = (x.dataset.pre || "Gira de novo em ") + faltaTexto(+x.dataset.fim));
     vigiarRoleta();
     const d = ate(S.acoes.contagem); if (!d) return;
     document.querySelectorAll(".cont-relogio").forEach(x => x.textContent = faltam(d));
@@ -2154,7 +2281,7 @@
   function avisarRegra(r, espera) {
     setTimeout(() => {
       const t = $("#toast"), ic = el("span", "av p"); t.style.borderColor = ""; ic.innerHTML = EVENTOS.roleta.ic.replace('width="22" height="22"', 'width="16" height="16"'); ic.style.setProperty("--c", EVENTOS.roleta.cor); ic.style.color = "#140c1b";
-      t.replaceChildren(ic, el("span", "", "Nova regra: " + r.texto)); t.hidden = false;
+      t.replaceChildren(ic, el("span", "", "Caiu na roleta: " + r.texto)); t.hidden = false;
       t.onclick = () => { t.hidden = true; abrirEvento("roleta"); };
       clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 7000);
       redesenhar();
@@ -2177,11 +2304,11 @@
     const n = 12, alvo = r.slot % n;                       // o telão para na mesma fatia
     const graus = 360 * 6 + (360 - (alvo + 0.5) * (360 / n));
     const falta = Math.max(calmo ? 0 : 1200, r.inicio + GIRO_REVELA - Date.now());   // revela junto com o telão
-    const v = el("div", "giro-app"); v.setAttribute("role", "dialog"); v.setAttribute("aria-label", "Roleta de regras");
+    const v = el("div", "giro-app"); v.setAttribute("role", "dialog"); v.setAttribute("aria-label", "Roleta da rodada");
     const card = el("div", "card-g"), wrap = el("div", "roda-wrap"), roda = el("div", "roda");
     roda.innerHTML = rodaSvg(n); wrap.append(el("span", "ponteiro"), roda);
-    const tit = el("h2", "tit-g", "Girando…"), nova = el("span", "nova-g", "Nova regra, vale até a próxima girada");
-    card.append(el("small", "", "Roleta de regras"), wrap, nova, tit, bt("Bora!", "sim", () => v.remove()));
+    const tit = el("h2", "tit-g", "Girando…"), nova = el("span", "nova-g", "Caiu na roleta, vale até a próxima girada");
+    card.append(el("small", "", "Roleta da rodada"), wrap, nova, tit, bt("Bora!", "sim", () => v.remove()));
     v.append(card); document.body.append(v);
     if (!calmo) {
       roda.style.transition = "transform " + (falta / 1000).toFixed(2) + "s cubic-bezier(.12,.75,.12,1)";
@@ -2462,6 +2589,7 @@
     if (d === "eventos") abrirEventos();
     else if (d === "cardapio") abrirCardapio();
     else if (d === "agenda") abrirAgenda();
+    else if (d === "bilhetes") abrirBilhetes();
     else if (d === "quem") abrirQuem();
     else if (d === "avisos") $("#btnSino").click();
     else if (d === "galera") abrirGalera();
@@ -2486,7 +2614,7 @@
     const k0 = e && e.k;
     const assinatura = JSON.stringify([eventoAberto, e ? e.c : null, karaokeEditando, fotoEvento ? fotoEvento.acao + fotoEvento.data.length : null,
       S.jaConcorri, S.meuVoto, k0 === "enquete" ? S.votos : 0, k0 === "karaoke" ? [S.karaoke, S.karaokeErro] : 0,
-      k0 === "roleta" ? (regraDaRoleta(e.c) || {}).slot : 0,
+      k0 === "roleta" ? (regraDaRoleta(e.c) || {}).slot : 0, k0 === "mesa" ? (perguntaDaMesa(e.c) || {}).slot : 0,
       k0 === "bingo" ? [S.bingos.map(b => [b.id, b.n, ms(b.fechou), b.fotos]), bingoEnviando] : 0,
       k0 === "ranking" ? rankingDaNoite(S.posts, S.karaoke, null).map(x => [x.k, x.nome, x.n]) : 0,
       (k0 === "concurso" || k0 === "desafio") ? [S.postsAcao.map(p => [p.id, p.nome, p.texto, (p.reacoes || {}).amor]), Array.from(S.curti)] : 0]);
@@ -2528,13 +2656,24 @@
     if (k === "roleta") {
       const r = regraDaRoleta(c);
       const card = el("div", "roleta-card");
-      card.append(el("small", "", "Regra da vez"), el("p", "roleta-regra", r ? r.texto : "Sem regras ainda"));
-      if (r) { const f = el("span", "roleta-falta"); f.dataset.fim = r.fim; f.textContent = "Nova regra em " + faltaTexto(r.fim); card.append(f); }
+      card.append(el("small", "", "Na roleta agora"), el("p", "roleta-regra", r ? r.texto : "Nada na roleta ainda"));
+      if (r) { const f = el("span", "roleta-falta"); f.dataset.fim = r.fim; f.textContent = "Gira de novo em " + faltaTexto(r.fim); card.append(f); }
       out.push(card);
       out.push(pBloco("Como funciona", passos([
         "A roleta gira sozinha no telão a cada " + ((c.intervalo || 20)) + " minutos e sorteia uma regra pra todo mundo.",
-        "Vale até a próxima girada. Não tem prêmio: é só pra zoeira.",
+        "Vale até a próxima girada. Às vezes é regra, às vezes é polêmica pra mesa resolver.",
         "Ela passa por todas as regras antes de repetir. A próxima é surpresa!"])));
+    }
+    if (k === "mesa") {
+      const r = perguntaDaMesa(c);
+      const card = el("div", "roleta-card");
+      card.append(el("small", "", "Quem da mesa é mais provável de"), el("p", "roleta-regra", r ? r.texto + "?" : ""));
+      if (r) { const f = el("span", "roleta-falta"); f.dataset.fim = r.fim; f.dataset.pre = "Próxima em "; f.textContent = "Próxima em " + faltaTexto(r.fim); card.append(f); }
+      out.push(card);
+      out.push(pBloco("Como funciona", passos([
+        "A pergunta aparece no telão e aqui.",
+        "A mesa conta até 3 e todo mundo aponta pra quem acha que é.",
+        "Quem levar mais dedos explica o porquê. A pergunta troca sozinha a cada " + (c.intervalo || 10) + " minutos."])));
     }
     if (k === "karaoke") out.push(blocoKaraoke());
     if (k === "bingo") out.push(...blocosBingo(c));
@@ -2556,7 +2695,7 @@
   function blocosBingo(c) {
     const tarefas = tarefasDoBingo(c), minha = minhaCartela(), fotos = (minha && minha.fotos) || {}, n = Object.keys(fotos).length;
     const out = [];
-    if (minha && minha.fechou) out.push(pBloco("", el("p", "ev-ok bingo-ok", "BINGO! Tu fechou a cartela. Teu nome aparece no telão.")));
+    if (minha && minha.fechou) out.push(pBloco("", el("p", "ev-ok bingo-ok", "Missões cumpridas! Tu fechou a cartela. Teu nome aparece no telão.")));
     const grade = el("div", "bingo-grade");
     tarefas.forEach((t, i) => {
       const cel = el("button", "bingo-cel" + (fotos[i] ? " feita" : "")); cel.type = "button";
@@ -2565,8 +2704,8 @@
       cel.onclick = () => fotoDoBingo(i, t, !!fotos[i]);
       grade.append(cel);
     });
-    out.push(pBloco("Tua cartela · " + n + " de 9", grade, el("p", "ev-mut", "Toca numa tarefa pra tirar a foto. Pede antes pra quem vai aparecer. As fotos não vão pro telão: só a equipe vê.")));
-    out.push(pBloco("Como funciona", passos(["Cada quadrado é uma tarefa. Cumpre e tira a foto ali mesmo.", "Fechou os 9? É bingo: teu nome aparece no telão.", "Quem fechar primeiro fica no topo do ranking."])));
+    out.push(pBloco("Tua cartela · " + n + " de 9", grade, el("p", "ev-mut", "Toca numa missão pra tirar a foto. Pede antes pra quem vai aparecer. As fotos não vão pro telão: só a equipe vê.")));
+    out.push(pBloco("Como funciona", passos(["Cada quadrado é uma missão. Cumpre e tira a foto ali mesmo.", "Cumpriu as 9? Teu nome aparece no telão.", "Quem fechar primeiro fica no topo do ranking."])));
     const rk = rankingBingo(S.bingos).filter(b => (b.n || 0) > 0).slice(0, 10);
     const lista = pBloco("Quem tá jogando" + (rk.length ? " · " + rk.length : ""));
     if (!rk.length) lista.append(el("div", "vazio-s", "Ninguém começou ainda. Sai na frente!"));
@@ -2589,7 +2728,7 @@
         const dados = { de: EU.uid, nome: EU.nome, noite: chaveNoite(), fotos, n, atualizado: agoraServidor(),
           criado: (minha && minha.criado) || agoraServidor(), fechou: (minha && minha.fechou) || (n >= 9 ? agoraServidor() : null) };
         await db.doc("bingos/" + chaveNoite() + "_" + EU.uid).set(dados);
-        if (n >= 9 && !(minha && minha.fechou)) { vibrar([120, 60, 120, 60, 200]); toast(EU.uid, "BINGO! Tu fechou a cartela!"); }
+        if (n >= 9 && !(minha && minha.fechou)) { vibrar([120, 60, 120, 60, 200]); toast(EU.uid, "Missões cumpridas! Tu fechou a cartela!"); }
         else toast(EU.uid, "Foto marcada! " + n + " de 9.");
       } catch (e) {
         console.warn("[Na Tela] bingo", e && e.code);
@@ -3220,7 +3359,8 @@
     const nev = eventosAtivos().length, novos = eventosAtivos().filter(eventoNovo).length;
     $("#gvEventos").hidden = !nev; $("#gvEventos").textContent = nev;
     $("#gvJogoN").hidden = !S.convitesJogo.length; $("#gvJogoN").textContent = S.convitesJogo.length;
-    $("#pontoMenu").hidden = !novos && !S.convitesJogo.length;
+    const nb = bilhetesNovos(); atalhoBilhete(nb); $("#gvBilhetesN").hidden = !nb; $("#gvBilhetesN").textContent = nb;
+    $("#pontoMenu").hidden = !novos && !S.convitesJogo.length && !nb;
   }
 
   function botaoRelacao(uid, compacto) {
@@ -3452,6 +3592,7 @@
   }
   function atalhoQuem() {
     const b = $("#quemAtalho"); if (!b) return;
+    atalhoBilhete(bilhetesNovos());
     const gente = hojeNoBar(); b.hidden = !gente.length; if (!gente.length) return;
     const on = gente.filter(online).length, ab = gente.filter(abertoAgora).length;
     const chave = gente.map(p => p.id + (online(p) ? 1 : 0) + (sinalDe(p) || "") + (p.fotoV ? ms(p.fotoV) : "")).join() + fotosPerfil.size;
@@ -3522,6 +3663,8 @@
     c.onclick = () => deuMatch ? abrirChat(p.id) : marcado ? desmarcarInteresse(p) : marcarInteresse(p);
     box.append(c);
     box.append(el("p", "nota-s", deuMatch ? "Vocês dois marcaram. Bora puxar assunto!" : marcado ? p.nome + " recebeu o aviso. Se marcar de volta, dá match. Toca de novo pra desmarcar." : temPorMim ? "Marca de volta que dá match na hora." : p.nome + " recebe um aviso de que tu tem interesse. Se marcar de volta, dá match."));
+    // Bilhete secreto (a pessoa não sabe quem mandou)
+    box.append(botaoBilhete(p));
     // Te pago um drink (some enquanto o cardápio estiver vazio)
     if (!cardapioPronto()) return box;
     const meu = S.drinksMandados.filter(x => x.para === p.id).sort((a, b) => ms(b.criado) - ms(a.criado))[0];
@@ -3579,6 +3722,172 @@
     folha(itens);
     vibrar([80, 60, 80])
   }
+  // ---- Bilhete secreto ----
+  // Quem recebe não sabe quem mandou. O remetente fica guardado à parte (/remetentes), que só quem mandou e a equipe leem.
+  const BILHETES_POR_NOITE = 3;
+  const IC_ENVELOPE = '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>';
+  // Mesma conta das regras do banco: a noite vira às 6h de Brasília (9h UTC)
+  function noiteBilhete() { const t = new Date(Date.now() - 9 * 3600e3); return t.getUTCFullYear() + "-" + String(t.getUTCMonth() + 1).padStart(2, "0") + "-" + String(t.getUTCDate()).padStart(2, "0"); }
+  const bilhetesUsados = () => S.cotaBilhete && S.cotaBilhete.noite === noiteBilhete() ? S.cotaBilhete.n || 0 : 0;
+  let respostasVistas = guardado.ler("natela-respostas-vistas", []);
+  const respostaNova = m => m.resposta && !respostasVistas.includes(m.id);
+  const bilhetesNovos = () => S.bilhetesRecebidos.filter(b => !b.lido).length + S.bilhetesMandados.filter(respostaNova).length;
+
+  function botaoBilhete(p) {
+    const b = el("button", "bt-bilhete"); b.type = "button"; b.innerHTML = SV(IC_ENVELOPE);
+    const mandei = S.bilhetesMandados.filter(x => x.para === p.id);
+    b.append("Bilhete secreto");
+    if (mandei.length) { const sm = el("small", "", mandei.some(x => x.resposta) ? " · respondeu" : " · enviado"); b.append(sm); }
+    b.onclick = () => escreverBilhete(p);
+    return b;
+  }
+  function escreverBilhete(p) {
+    const usados = bilhetesUsados(), resta = BILHETES_POR_NOITE - usados;
+    if (resta <= 0) { erroToast("Tu já mandou " + BILHETES_POR_NOITE + " bilhetes hoje. Amanhã tem mais."); return; }
+    const campo = el("textarea", "bl-campo"); campo.maxLength = 140; campo.placeholder = "Escreve o que tu não teria coragem de falar…"; campo.setAttribute("aria-label", "Bilhete pra " + p.nome);
+    const conta = el("span", "bl-conta", "0/140");
+    campo.oninput = () => { conta.textContent = campo.value.length + "/140"; };
+    const env = bt("Mandar bilhete", "sim", async () => {
+      const texto = campo.value.trim();
+      if (!texto) { campo.focus(); return; }
+      const motivo = motivoSuspeito(texto);
+      if (motivo) { erroToast("Esse bilhete não passou no filtro (" + motivo.toLowerCase() + "). Escreve sem ofensa, link ou telefone."); return; }
+      env.disabled = true; env.textContent = "Mandando…";
+      // Lê a conta da noite direto do servidor: a da memória pode estar velha e o banco recusaria o envio
+      let usadosAgora = usados;
+      try { const c = await db.doc("cotas/" + EU.uid).get({ source: "server" }); S.cotaBilhete = c.exists ? c.data() : null; usadosAgora = bilhetesUsados(); } catch (e) {}
+      if (usadosAgora >= BILHETES_POR_NOITE) { env.disabled = false; env.textContent = "Mandar bilhete"; erroToast("Tu já mandou " + BILHETES_POR_NOITE + " bilhetes hoje. Amanhã tem mais."); return; }
+      const ref = db.collection("bilhetes").doc(), lote = db.batch();
+      lote.set(ref, { para: p.id, texto, criado: agoraServidor(), resposta: null, respondido: null, lido: false });
+      lote.set(db.doc("remetentes/" + ref.id), { de: EU.uid, deNome: EU.nome, para: p.id, paraNome: String(p.nome).slice(0, 20), criado: agoraServidor() });
+      lote.set(db.doc("cotas/" + EU.uid), { noite: noiteBilhete(), n: usadosAgora + 1 });
+      try {
+        await lote.commit();
+        folha([el("h4", "", "Bilhete entregue"), el("p", "", p.nome + " vai ver uma carta chegando no celular, sem saber que foi tu. Se responder, a resposta chega aqui pra ti."), bt("Ok", "sim", fecharFolha)]);
+      } catch (e) {
+        env.disabled = false; env.textContent = "Mandar bilhete";
+        console.warn("[Na Tela] bilhete", e && e.code, e && e.message);
+        erroToast(e && e.code === "permission-denied" ? "O bilhete não foi. Pode ser que " + p.nome + " tenha te bloqueado, ou o texto tem algo que o filtro barra." : "O bilhete não foi (sem conexão?). Tenta de novo.");
+      }
+    });
+    folha([el("h4", "", "Bilhete secreto pra " + p.nome),
+      el("p", "", p.nome + " não vai saber que foi tu. Só a equipe do bar consegue ver quem mandou, caso alguém denuncie."),
+      campo, conta,
+      el("p", "nota-s", resta === 1 ? "Último bilhete de hoje." : "Tu ainda pode mandar " + resta + " hoje."),
+      env, bt("Cancelar", "", fecharFolha)]);
+    setTimeout(() => campo.focus(), 250);
+  }
+
+  // Atalho na tela inicial: chama pra mandar, e avisa quando chegou bilhete
+  function atalhoBilhete(nb) {
+    const b = $("#blAtalho"); if (!b || !EU) return;
+    const temGente = hojeNoBar().length > 0;
+    b.hidden = !nb && !temGente && !S.bilhetesRecebidos.length && !S.bilhetesMandados.length;
+    b.classList.toggle("novo", nb > 0);
+    const resta = BILHETES_POR_NOITE - bilhetesUsados();
+    $("#blAtalhoTit").textContent = nb ? (nb === 1 ? "Chegou um bilhete pra ti" : "Chegaram " + nb + " bilhetes pra ti") : "Bilhete secreto";
+    $("#blAtalhoTxt").textContent = nb ? "Toca pra ler" : resta > 0 ? "Manda pra alguém do bar sem dizer que foi tu · " + resta + " de " + BILHETES_POR_NOITE + " hoje" : "Tu já mandou os " + BILHETES_POR_NOITE + " de hoje · ver respostas";
+  }
+  $("#blAtalho").onclick = () => {
+    if (bilhetesNovos() || BILHETES_POR_NOITE - bilhetesUsados() <= 0 || !hojeNoBar().length) { abrirBilhetes(); return; }
+    abrirQuem(); setTimeout(() => toast(EU.uid, "Escolhe alguém e toca em Bilhete secreto."), 300);
+  };
+  // A carta chegando: uma de cada vez, e só quando não tem outra folha aberta
+  let cartaNaTela = null, cartaEspera = null;
+  function proximaCarta() {
+    const b = S.bilhetesRecebidos.slice().reverse().find(x => !x.lido);
+    if (b) return { tipo: "bilhete", id: b.id };
+    const m = S.bilhetesMandados.find(respostaNova);
+    if (m) return { tipo: "resposta", id: m.id };
+    return null;
+  }
+  function verCartas() {
+    if (cartaNaTela || !EU) return;
+    const c = proximaCarta(); if (!c) return;
+    if (!$("#veu").hidden || menuAberto()) { clearTimeout(cartaEspera); cartaEspera = setTimeout(verCartas, 2500); return; }
+    mostrarCarta(c);
+  }
+  function mostrarCarta(c) {
+    cartaNaTela = c;
+    const voo = $("#cartaVoo"); voo.className = "carta-voo";
+    const trilho = el("div", "carta-trilho"), boia = el("div", "carta-boia"), carta = el("button", "carta"); carta.type = "button";
+    carta.setAttribute("aria-label", c.tipo === "resposta" ? "Abrir a resposta do teu bilhete" : "Abrir bilhete secreto");
+    carta.innerHTML = '<span class="env"></span><span class="papel"><i></i><i></i><i></i></span><span class="frente"></span><span class="canto a"></span><span class="canto b"></span><span class="aba"></span><span class="selo"></span>';
+    const leg = el("div", "carta-legenda"); leg.append(el("b", "", c.tipo === "resposta" ? "Responderam teu bilhete" : "Chegou um bilhete secreto"), el("span", "", "Toca pra abrir"));
+    boia.append(el("div", "carta-sombra"), carta, leg); trilho.append(boia); voo.replaceChildren(trilho); voo.hidden = false;
+    vibrar([40, 80, 40]);
+    const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    carta.onclick = () => {
+      carta.onclick = null; voo.classList.add("abrindo");
+      setTimeout(() => {
+        voo.classList.add("saindo");
+        setTimeout(() => { voo.hidden = true; voo.replaceChildren(); cartaNaTela = null; c.tipo === "resposta" ? lerResposta(c.id) : lerBilhete(c.id); }, reduzido ? 0 : 380);
+      }, reduzido ? 0 : 900);
+    };
+  }
+
+  function papel(texto, rotulo, assinatura, cls) {
+    const p = el("div", "bl-papel" + (cls ? " " + cls : ""));
+    if (rotulo) p.append(el("span", "bl-rotulo", rotulo));
+    p.append(el("p", "", texto));
+    if (assinatura) p.append(el("span", "bl-de", assinatura));
+    return p;
+  }
+  function lerBilhete(id) {
+    const b = S.bilhetesRecebidos.find(x => x.id === id); if (!b) return;
+    if (!b.lido) { b.lido = true; db.doc("bilhetes/" + id).update({ lido: true }).catch(() => {}); renderBadge(); }
+    const itens = [papel(b.texto, "Bilhete secreto", "alguém do bar")];
+    if (b.resposta) itens.push(papel(b.resposta, "Tua resposta", "", "resposta"), el("p", "nota-s", "Tu já respondeu esse bilhete."));
+    else {
+      const campo = el("textarea", "bl-campo"); campo.maxLength = 140; campo.placeholder = "Responde em segredo… dá pra marcar de se encontrar"; campo.setAttribute("aria-label", "Resposta ao bilhete");
+      const env = bt("Mandar resposta", "sim", async () => {
+        const texto = campo.value.trim(); if (!texto) { campo.focus(); return; }
+        const motivo = motivoSuspeito(texto);
+        if (motivo) { erroToast("Essa resposta não passou no filtro (" + motivo.toLowerCase() + "). Escreve sem ofensa, link ou telefone."); return; }
+        env.disabled = true; env.textContent = "Mandando…";
+        try { await db.doc("bilhetes/" + id).update({ lido: true, resposta: texto, respondido: agoraServidor() }); toast(EU.uid, "Resposta enviada. Só quem mandou o bilhete vai ler."); fecharFolha(); }
+        catch (e) { env.disabled = false; env.textContent = "Mandar resposta"; erroToast("Não deu pra responder agora. Tenta de novo."); }
+      });
+      itens.push(campo, el("p", "nota-s", "Tu pode responder uma vez. Quem mandou lê a tua resposta."), env);
+    }
+    itens.push(bt("Fechar", "", fecharFolha), Object.assign(bt("Denunciar bilhete", "perigo", () => denunciarBilhete(b, "recebido")), { style: "border:0;padding:6px" }));
+    folha(itens);
+  }
+  function lerResposta(id) {
+    const m = S.bilhetesMandados.find(x => x.id === id); if (!m) return;
+    if (!respostasVistas.includes(id)) { respostasVistas = respostasVistas.concat(id).slice(-50); guardado.salvar("natela-respostas-vistas", respostasVistas); renderBadge(); }
+    const itens = [papel(m.texto || "", "Teu bilhete pra " + m.paraNome, "", "meu")];
+    if (m.resposta) itens.push(papel(m.resposta, m.paraNome + " respondeu", m.paraNome, "resposta"));
+    else itens.push(el("p", "nota-s", m.lido ? m.paraNome + " já abriu. Ainda sem resposta." : m.paraNome + " ainda não abriu."));
+    itens.push(bt("Fechar", "", fecharFolha));
+    if (m.resposta) itens.push(Object.assign(bt("Denunciar resposta", "perigo", () => denunciarBilhete(m, "mandado")), { style: "border:0;padding:6px" }));
+    folha(itens);
+  }
+  function abrirBilhetes() {
+    const lista = el("div", "bl-lista");
+    const linha = (svg, txt, extra, novo, f) => { const b = el("button", "bl-item" + (novo ? " novo" : "")); b.type = "button"; b.innerHTML = SVG(svg, 20); b.append(el("span", "", txt), el("em", "", extra)); b.onclick = f; return b; };
+    lista.append(el("h5", "", "Chegaram pra ti"));
+    if (!S.bilhetesRecebidos.length) lista.append(el("p", "nota-s", "Nenhum bilhete hoje ainda."));
+    S.bilhetesRecebidos.forEach(b => lista.append(linha(IC_ENVELOPE, b.texto, !b.lido ? "novo" : b.resposta ? "respondido" : "aberto", !b.lido, () => lerBilhete(b.id))));
+    lista.append(el("h5", "", "Tu mandou"));
+    if (!S.bilhetesMandados.length) lista.append(el("p", "nota-s", "Abre o perfil de alguém no bar e toca em Bilhete secreto."));
+    S.bilhetesMandados.forEach(m => lista.append(linha(IC_ENVELOPE, "Pra " + m.paraNome + (m.texto ? ": " + m.texto : ""), m.resposta ? (respostaNova(m) ? "resposta nova" : "respondeu") : m.lido ? "abriu" : "enviado", respostaNova(m), () => lerResposta(m.id))));
+    const resta = BILHETES_POR_NOITE - bilhetesUsados();
+    folha([el("h4", "", "Bilhetes secretos"), lista, el("p", "nota-s", resta > 0 ? "Tu ainda pode mandar " + resta + " hoje." : "Tu já mandou os " + BILHETES_POR_NOITE + " de hoje."), bt("Fechar", "", fecharFolha)]);
+  }
+  function denunciarBilhete(b, lado) {
+    const env = bt("Mandar denúncia", "perigo", async () => {
+      env.disabled = true; env.textContent = "Mandando…";
+      const texto = ("Bilhete: " + (b.texto || "") + (b.resposta ? "\nResposta: " + b.resposta : "")).slice(0, 500);
+      try {
+        await db.collection("denuncias").add({ de: EU.uid, deNome: EU.nome, contra: "bilhete:" + b.id, contraNome: lado === "recebido" ? "Bilhete secreto" : "Resposta de bilhete", texto, criado: agoraServidor() });
+        folha([el("h4", "", "Denúncia enviada"), el("p", "", "A equipe do bar vê o bilhete, a resposta e quem mandou. Se for urgente, fala com alguém no balcão."), bt("Ok", "sim", fecharFolha)]);
+      } catch (e) { env.disabled = false; env.textContent = "Mandar denúncia"; erroToast("Não deu pra denunciar agora. Tenta de novo."); }
+    });
+    folha([el("h4", "", lado === "recebido" ? "Denunciar esse bilhete?" : "Denunciar essa resposta?"),
+      el("p", "", "A equipe do bar recebe o texto e consegue ver quem mandou. Ninguém fica sabendo que foi tu que denunciou."), env, bt("Cancelar", "", fecharFolha)]);
+  }
+
   // ---- Te pago um drink ----
   function escolherDrink(p) {
     const jaRecusou = S.drinksMandados.some(x => x.para === p.id && x.status === "recusado");

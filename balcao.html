@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Balcão · Na Tela</title>
+<title>Gestão · Na Tela</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="estilo.css?v=202612181916">
+<link rel="stylesheet" href="estilo.css?v=202612191501">
 <style>
   body{padding:20px 16px 40px}
   .wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
@@ -238,6 +238,153 @@
   .card.alerta{border-color:rgba(255,90,31,.6)}
   .vazio,.vazio-p{border:0;padding:6px 0;text-align:left}
   h3{font-weight:600}
+
+  /* ===== Gestão (molde de 18/12) =====
+     Uma estrutura só: Agora (o que espera a equipe), Telão (mandar e ver o que está no ar), Noite (ações) e Casa (cardápio, reservas, agenda, TVs).
+     Computador: menu lateral. Celular: abas presas embaixo. Uma vista por vez, sem a página de 6.000 px. */
+  body{padding:0}
+  .wrap{max-width:none;margin:0;gap:0;display:block}
+  .wrap > .lennon-pe{padding:0 16px 24px}
+  #porta{max-width:420px;margin:0 auto;padding:40px 16px}
+  #porta:empty{display:none}
+  .g-nav{display:flex;flex-direction:column;gap:2px}
+  .g-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .g-nav a{color:var(--muted);text-decoration:none;font:500 15px/1.2 var(--f-body)}
+  .g-nav a[data-v]{position:relative;display:flex;align-items:center;gap:10px;border-radius:10px}
+  .g-nav a.on{color:var(--ink)}
+  .g-nav em{font-style:normal;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#E63B2E;color:#fff;font:700 12px/1 var(--f-body)}
+  .g-nav em:empty{display:none}
+  .g-nav small{font-size:12px;color:var(--muted);margin-left:auto}
+  .g-logo{display:block;height:30px;width:auto;margin:0 10px 22px}
+  .g-sep{margin:16px 12px 4px;font-size:12px;color:var(--muted)}
+  .g-link{display:block;padding:8px 12px;border-radius:9px;background:none;border:0;text-align:left;cursor:pointer;color:var(--muted);font:500 14px/1.2 var(--f-body);width:100%}
+  .g-link:hover,.g-nav a[data-v]:hover{color:var(--ink)}
+  .g-rodape{margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+  .g-cab{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .g-cab h1{margin:0;font:700 26px/1.1 "Inter Tight",var(--f-body);letter-spacing:-.01em}
+  .g-cab p{margin:3px 0 0;color:var(--muted);font-size:14px}
+  .g-logo-cel{display:none;height:24px;width:auto}
+  .painel{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+  .painel .topo,.painel .cols{display:contents}
+  .painel > *,.painel .topo > *,.painel .cols > *{order:0}
+  .painel [data-em]{display:none}
+  .painel[data-v="agora"] [data-em~="agora"],.painel[data-v="telao"] [data-em~="telao"],.painel[data-v="noite"] [data-em~="noite"],.painel[data-v="casa"] [data-em~="casa"]{display:flex}
+  .painel[data-v="agora"] .o-fila,.painel[data-v="agora"] .o-den,.painel[data-v="telao"] .o-telao,.painel[data-v="agora"] .o-telao{display:block}
+  .painel [data-em][hidden]{display:none!important}
+  .o-fila,.o-den,.o-telao{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .o-fila h3,.o-den h3,.o-telao h3{font:600 16px/1.2 "Inter Tight",var(--f-body);color:var(--ink);margin-bottom:12px}
+  .o-fila h3::before,.o-den h3::before{display:none}
+  .g-casa{flex-direction:column;gap:10px}
+  .g-casa a,.g-casa button{display:flex;flex-direction:column;gap:3px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;text-align:left;font:inherit;cursor:pointer}
+  .g-casa b{font-weight:600;font-size:16px}
+  .g-casa span{font-size:13px;color:var(--muted)}
+  .g-casa .g-sair{background:none;color:var(--muted)}
+  /* sem caixa alta, sem degradê nos cards (regras de visual) */
+  .bloco h2,.acoes-esp > header h2{font:700 19px/1.2 "Inter Tight",var(--f-body);text-transform:none;letter-spacing:-.01em;color:var(--ink)}
+  .casa{border-color:var(--line);background:var(--panel)}
+  .casa h2,.drinks h2{color:var(--ink)}
+  .drinks{background:var(--panel);border-color:var(--line)}
+  .bloco.recado-bar{border-color:var(--line)}
+  .casa-bts .tirar,.casa-env .mandar{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .btn.laranja{font-size:15px;padding:11px 18px}
+  #avisoBt{font-size:15px;padding:11px 18px;width:auto}
+  .cols{background:none!important;border:0!important;padding:0!important}
+  .btn.laranja,#avisoBt{font-family:var(--f-body);font-weight:700;text-transform:none;letter-spacing:0}
+  /* o título da vista já diz "Noite": o da seção fica só pra leitor de tela */
+  #tituloAcoes{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  @media (min-width:901px){
+    .wrap{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+    .wrap > #porta{grid-column:1 / -1}
+    .wrap > .lennon-pe{grid-column:2}
+    .g-nav{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:22px 12px}
+    .g-nav a[data-v]{padding:10px 12px}
+    .g-nav a[data-v] svg{display:none}
+    .g-nav a.on{background:var(--panel)}
+    .g-nav em{margin-left:auto}
+    .g-main{padding:24px 28px 40px;max-width:1240px;width:100%}
+    /* Agora no computador: o que espera a equipe à esquerda, o que está no telão à direita */
+    .painel[data-v="agora"],.painel[data-v="telao"]{grid-template-columns:minmax(0,1fr) minmax(0,380px)}
+    .painel[data-v="agora"] > *, .painel[data-v="agora"] .topo > *, .painel[data-v="agora"] .cols > *,
+    .painel[data-v="telao"] > *, .painel[data-v="telao"] .topo > *, .painel[data-v="telao"] .cols > *{grid-column:1}
+    .painel .o-telao{grid-column:2!important;grid-row:1 / span 6;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto}
+    .painel[data-v="noite"],.painel[data-v="casa"]{max-width:1000px}
+    .g-casa{display:none}
+    .painel[data-v="casa"] .g-casa{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:900px){
+    .g-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;flex-direction:row;justify-content:space-around;gap:0;padding:8px 4px calc(10px + env(safe-area-inset-bottom));background:rgba(13,10,18,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+    .g-logo,.g-pc,.g-nav small{display:none}
+    .g-nav a[data-v]{flex:1;flex-direction:column;gap:3px;font-size:12px;padding:4px 0;color:var(--muted)}
+    .g-nav a.on{color:var(--ink)}
+    .g-nav em{position:absolute;top:-2px;left:calc(50% + 6px);transform:scale(.9)}
+    .g-main{padding:16px 14px calc(96px + env(safe-area-inset-bottom))}
+    .g-cab{flex-direction:column;align-items:flex-start;gap:12px}
+    .g-logo-cel{display:block}
+    .g-cab h1{font-size:24px}
+    .wrap > .lennon-pe{padding-bottom:100px}
+  }
+
+  /* ===== Aba Noite (18/12): combos prontos, o que está rolando em cima, o resto compacto ===== */
+  .ac-todos{display:none!important}
+  .acoes-esp > header p{max-width:560px}
+  .combos{display:flex;flex-direction:column;gap:10px}
+  .combos-t{margin:0;font:600 15px/1.2 "Inter Tight",var(--f-body);color:var(--ink)}
+  .combos-t span{font:400 13px var(--f-body);color:var(--muted);margin-left:6px}
+  .combos-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .combo{position:relative;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px 6px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);cursor:pointer;font:inherit}
+  .combo:hover{border-color:#4a3d5c}
+  .combo b{flex:1 1 100%;font:700 16px/1.2 "Inter Tight",var(--f-body)}
+  .combo span{flex:1 1 100%;font-size:13px;color:var(--muted);line-height:1.35;margin-bottom:6px}
+  .combo i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+  .combo.feito{border-color:var(--ok)}
+  .acoes-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ac-tit{grid-column:1 / -1;margin:10px 0 -2px;font:600 15px/1.2 "Inter Tight",var(--f-body);color:var(--ink)}
+  .ac-tit-on{order:-2}.acao.ligada{order:-1}.ac-tit-off{order:0}.acao{order:1}
+  .ac-tit-on[hidden]{display:none}
+  .acao-topo .ic{width:46px;height:46px;border-radius:12px;background:color-mix(in srgb,var(--c,var(--neon)) 16%,transparent)}
+  .acao-topo h3{font:700 17px/1.2 "Inter Tight",var(--f-body)}
+  .acao-curto{font-size:14px!important;color:var(--ink)!important;opacity:.85;margin-top:4px!important;line-height:1.4}
+  .acao-como{margin-top:6px!important}
+  .acao-abrir{align-self:flex-start;background:none;border:0;padding:0;color:var(--muted);font:600 13px var(--f-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .acao.ligada .acao-abrir{display:none}
+  /* desligada e fechada: só o topo (ícone, nome, uma linha e a chave) */
+  .acao:not(.ligada):not(.aberta) > :not(.acao-topo):not(.acao-abrir):not(.acao-prev),.acao:not(.ligada):not(.aberta) .acao-como,.acao:not(.ligada) .estado{display:none}
+  .acao:not(.ligada).aberta .acao-abrir{display:none}
+  .acao.ligada{grid-column:1 / -1}
+  @media (max-width:900px){
+    .combos-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .acoes-grade{grid-template-columns:minmax(0,1fr)}
+    .combo{padding:12px}
+  }
+
+  /* Noite: prévia do que a galera vê + sugestão pra hoje */
+  .acao-prev{display:flex;align-items:center;gap:14px}
+  .acao.ligada .acao-prev{display:none}
+  .pv{flex:none;width:150px;aspect-ratio:16/9;border-radius:9px;background:#07050a;border:1px solid var(--line);padding:8px 9px;display:flex;flex-direction:column;justify-content:center;gap:3px;overflow:hidden;font-size:10px;line-height:1.25}
+  .pv-t{color:var(--c,var(--neon));font-weight:700;font-size:9.5px}
+  .pv-g{color:var(--ink);font:700 11.5px/1.2 "Inter Tight",var(--f-body)}
+  .pv-s{color:var(--muted)}
+  .pv-l{display:flex;justify-content:space-between;gap:6px;color:var(--ink)}.pv-l b{font-weight:600}.pv-l em{font-style:normal;color:var(--muted)}
+  .pv-b{position:relative;display:flex;justify-content:space-between;padding:2px 5px;border-radius:4px;overflow:hidden;color:var(--ink)}
+  .pv-b::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:color-mix(in srgb,var(--c) 35%,transparent)}
+  .pv-b b,.pv-b em{position:relative;font-style:normal;font-weight:600}
+  .pv-n{font:800 24px/1 "Inter Tight",var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums}
+  .pv-q{display:grid;grid-template-columns:repeat(3,14px);gap:3px}
+  .pv-q i{width:14px;height:14px;border-radius:3px;border:1px solid var(--line)}
+  .pv-q i.ok{background:var(--c);border-color:var(--c)}
+  .acao-bom{margin:0!important;font-size:13px!important;color:var(--muted)}
+  .sugestao{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid #4a3d5c;border-radius:14px;padding:14px 16px}
+  .sugestao > div{flex:1}
+  .sg-t{margin:0;font:700 16px/1.25 "Inter Tight",var(--f-body);color:var(--ink)}
+  .sg-p{margin:3px 0 0;font-size:13.5px;color:var(--muted)}
+  .sg-b{flex:none;border:0;border-radius:10px;padding:11px 16px;background:var(--laranja);color:#1a0b05;font:700 14px var(--f-body);cursor:pointer}
+  @media (max-width:560px){.pv{width:120px}.sugestao{flex-direction:column;align-items:stretch}}
+
+  .brinde{display:flex;flex-direction:column;gap:6px}
+  .brinde-l{display:flex;gap:8px}
+  .brinde-l input{flex:1;padding:10px 12px;font-size:15px}
+  .brinde-l button{flex:none;border-radius:10px;padding:10px 14px;font:700 13px var(--f-body);cursor:pointer;border:0;background:var(--ok);color:#06210f}
 </style>
 </head>
 <body>
@@ -259,28 +406,34 @@
 })();
 </script>
 <div class="wrap">
-  <header>
-    <div class="logo"><img src="logo.svg?v=4" alt="Na Tela"><small>Balcão · recados do telão</small></div>
-    <div style="display:flex;gap:8px"><a class="ghost" href="bar" style="text-decoration:none">‹ Menu</a><button class="ghost" id="sair" hidden>Sair</button></div>
-  </header>
+  <!-- Gestão (molde de 18/12): Agora, Telão, Noite e Casa. No computador vira menu lateral; no celular, abas embaixo. -->
+  <nav class="g-nav" id="gNav" aria-label="Gestão" hidden>
+    <img class="g-logo" src="logo.svg?v=4" alt="Na Tela">
+    <a href="#agora" data-v="agora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg><span>Agora</span><em id="gN-agora"></em></a>
+    <a href="#telao" data-v="telao"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg><span>Telão</span></a>
+    <a href="#noite" data-v="noite"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>Noite</span><small id="gN-noite"></small></a>
+    <a href="#casa" data-v="casa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10l8-6 8 6v10H4z"/></svg><span>Casa</span></a>
+    <div class="g-pc">
+      <p class="g-sep">A casa</p>
+      <a href="cardapio" class="g-link">Cardápio</a>
+      <a href="reservas" class="g-link">Reservas</a>
+      <a href="agenda" class="g-link">Agenda</a>
+      <a href="bar#tituloTv" class="g-link">Conectar uma TV</a>
+      <div class="g-rodape"><a href="./" target="_blank" rel="noopener" class="g-link">Ver o app da galera ↗</a><button type="button" class="g-link" id="sair" hidden>Sair</button></div>
+    </div>
+  </nav>
 
   <div id="porta"></div>
 
-  <div class="painel" id="painel" hidden>
-    <!-- Atalhos: a página é comprida (no celular passa de 6.000 px). Os números mostram o que está esperando a equipe. -->
-    <nav class="atalhos" id="atalhos" aria-label="Ir para">
-      <a href="#secFila" data-n="nFila">Pra decidir<em></em></a>
-      <a href="#secDen" data-n="nDen">Denúncias<em></em></a>
-      <a href="#drinksBox" data-n="drinksN" data-se="drinksBox" hidden>Drinks<em></em></a>
-      <a href="#secAcoes" data-n="acLigadas">Ações<em></em></a>
-      <a href="#formBar">Recado</a>
-      <a href="#blocoCasa">Foto da casa</a>
-      <a href="#formAviso">Aviso</a>
-      <a href="#secTelao">No telão</a>
-    </nav>
+  <div class="g-main">
+  <header class="g-cab" id="gCab" hidden>
+    <img class="g-logo-cel" src="logo.svg?v=4" alt="Na Tela">
+    <div><h1 id="gTitulo">Agora</h1><p id="gNoite">Noite de hoje</p></div>
+  </header>
+  <div class="painel" id="painel" data-v="agora" hidden>
     <div class="topo">
-      <form class="bloco recado-bar o-recado" id="formBar" novalidate>
-        <h2>Recado do bar</h2>
+      <form class="bloco recado-bar o-recado" data-em="telao" id="formBar" novalidate>
+        <h2>Recado no telão</h2>
         <p>Entra na frente de todos os recados da galera.</p>
         <div><label for="textoBar">Recado</label><input id="textoBar" maxlength="120" placeholder="Rodada dupla de chopp até às 22h!"></div>
         <div class="linha">
@@ -288,14 +441,14 @@
           <button class="btn laranja" type="submit">Mandar pro telão</button>
         </div>
       </form>
-      <div class="bloco o-noite">
+      <div class="bloco o-noite" data-em="telao">
         <label for="noite">Noite que aparece no telão</label>
         <input id="noite" maxlength="28" placeholder="Quarta de Karaokê">
         <p>Recados, fotos e comentários limpos vão direto pro telão. Aqui cai só o que o filtro achou suspeito e as denúncias de conversa.</p>
       </div>
     </div>
 
-    <section class="bloco casa o-casa" id="blocoCasa">
+    <section class="bloco casa o-casa" data-em="telao" id="blocoCasa">
       <h2>Foto da casa</h2>
       <p>Tira a foto da galera e manda direto pro telão, com o selo "Foto da casa" e um efeito de flash. Pede antes pra quem vai aparecer: quem estiver na foto pode pedir pra tirar pelo app.</p>
       <input id="casaCam" type="file" accept="image/*" capture="environment" hidden>
@@ -316,7 +469,7 @@
       <span class="anunciado" id="casaMsg" role="status"></span>
     </section>
 
-    <form class="bloco o-aviso" id="formAviso" novalidate>
+    <form class="bloco o-aviso" data-em="telao" id="formAviso" novalidate>
       <h2>Aviso pra galera</h2>
       <p>Chega no celular de quem abriu o app nesta noite: abre uma janela no app, fica no sino e vira notificação pra quem ativou. Não aparece no telão.</p>
       <div><label for="textoAviso">Aviso</label><input id="textoAviso" maxlength="140" placeholder="Última chamada no balcão em 15 minutos"></div>
@@ -327,27 +480,44 @@
     </form>
 
 
-    <section class="bloco drinks o-drinks" id="drinksBox" aria-labelledby="tituloDrinks" hidden>
+    <section class="bloco drinks o-drinks" data-em="agora" id="drinksBox" aria-labelledby="tituloDrinks" hidden>
       <div class="h-linha"><h2 id="tituloDrinks">Te pago um drink</h2><span id="drinksN"></span></div>
       <p>Alguém ofereceu um drink pelo app e a pessoa aceitou. Quem ofereceu vem pagar e levar.</p>
       <div id="drinksLista" style="display:flex;flex-direction:column;gap:8px"></div>
       <p class="anunciado" id="drinksMsg" role="status"></p>
     </section>
 
-    <section class="acoes-esp o-acoes" id="secAcoes" aria-labelledby="tituloAcoes">
+    <section class="acoes-esp o-acoes" data-em="noite" id="secAcoes" aria-labelledby="tituloAcoes">
       <header class="ac-cab">
-        <div><h2 id="tituloAcoes">Ações especiais</h2><p>Liga só o que vai rolar na noite. Participações, votos e pedidos zeram às 6h, junto com a noite.</p></div>
+        <div><h2 id="tituloAcoes">Ações da noite</h2><p>Liga só o que vai rolar na noite. Participações, votos e pedidos zeram às 6h, junto com a noite.</p></div>
         <div class="ac-todos">
           <div><b>Todas as ações</b><span id="acLigadas">0 de 8 ligadas</span></div>
           <label class="chave" title="Ligar ou desligar todas"><input type="checkbox" id="lig-todas" aria-label="Ligar ou desligar todas as ações"><span></span></label>
         </div>
       </header>
+      <div class="sugestao" id="sugestao" hidden>
+        <div><p class="sg-t" id="sgT"></p><p class="sg-p" id="sgP"></p></div>
+        <button type="button" class="sg-b" id="sgB">Ligar agora</button>
+      </div>
+      <div class="combos" aria-label="Combos prontos">
+        <p class="combos-t">Combos prontos <span>um toque liga tudo junto</span></p>
+        <div class="combos-g">
+          <button type="button" class="combo" data-liga="karaoke ranking"><b>Noite de karaokê</b><span>Karaokê e ranking de quem mais cantou</span><i style="--c:#7cc6fe"></i><i style="--c:#ffd166"></i></button>
+          <button type="button" class="combo" data-liga="concurso bingo ranking"><b>Noite de fotos</b><span>Concurso, Missões da noite e ranking</span><i style="--c:var(--neon)"></i><i style="--c:#ff8fc2"></i><i style="--c:#ffd166"></i></button>
+          <button type="button" class="combo" data-liga="roleta enquete"><b>Mesa polêmica</b><span>Roleta da rodada e uma polêmica sorteada no Galera decide</span><i style="--c:#3ddc97"></i><i style="--c:var(--lilas)"></i></button>
+        </div>
+        <p class="anunciado" id="comboMsg" role="status"></p>
+      </div>
       <div class="acoes-grade">
+        <p class="ac-tit ac-tit-on" id="acTitOn">Rolando agora</p>
+        <p class="ac-tit ac-tit-off">Pra ligar</p>
 
         <!-- Concurso de fotos -->
         <article class="acao" id="ac-concurso" style="--c:var(--neon)">
-          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h3>Concurso de fotos</h3><p>Melhor foto, melhor fantasia… A galera marca a foto pra concorrer (1 por pessoa) e as curtidas decidem.</p><span class="estado" id="est-concurso">Desligado</span></div>
+          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h3>Concurso de fotos</h3><p class="acao-curto">A galera posta, curte e elege a melhor foto da noite.</p><p class="acao-como">Melhor foto, melhor fantasia… A galera marca a foto pra concorrer (1 por pessoa) e as curtidas decidem.</p><span class="estado" id="est-concurso">Desligado</span></div>
           <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-concurso" aria-label="Ligar Concurso de fotos"><span></span></label></div>
+          <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">Melhor fantasia</span><span class="pv-l"><b>1º Bruxa</b><em>6 curtidas</em></span><span class="pv-l"><b>2º Vampiro</b><em>4</em></span></div><p class="acao-bom">Bom pra noite temática e fantasia</p></div>
+          <button type="button" class="acao-abrir" data-abre="ac-concurso">Ver como funciona e ajustar</button>
           <div class="campos">
             <div class="dupla">
               <div><label for="cNome">Nome do concurso</label><input id="cNome" maxlength="40" placeholder="Melhor fantasia"></div>
@@ -365,8 +535,10 @@
 
         <!-- Desafio -->
         <article class="acao" id="ac-desafio" style="--c:var(--laranja)">
-          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></span><div><h3>Desafio da noite</h3><p>Um desafio pra galera cumprir e mandar a foto. A equipe escolhe quem ganhou.</p><span class="estado" id="est-desafio">Desligado</span></div>
+          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></span><div><h3>Desafio da noite</h3><p class="acao-curto">Lança um desafio, a galera manda a foto e vocês escolhem quem levou.</p><p class="acao-como">Um desafio pra galera cumprir e mandar a foto. A equipe escolhe quem ganhou.</p><span class="estado" id="est-desafio">Desligado</span></div>
           <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-desafio" aria-label="Ligar Desafio da noite"><span></span></label></div>
+          <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">Desafio da noite</span><span class="pv-g">Foto brindando com um desconhecido</span></div><p class="acao-bom">Bom pra quebrar o gelo</p></div>
+          <button type="button" class="acao-abrir" data-abre="ac-desafio">Ver como funciona e ajustar</button>
           <div class="campos">
             <div><label for="dTitulo">Desafio</label><input id="dTitulo" maxlength="60" placeholder="Foto brindando com alguém que tu não conhecia"></div>
             <div><label for="dRegras">Como participar (opcional)</label><textarea id="dRegras" maxlength="200" placeholder="Manda a foto marcando “Desafio”. Vale até a meia-noite."></textarea></div>
@@ -380,10 +552,13 @@
 
         <!-- Enquete -->
         <article class="acao" id="ac-enquete" style="--c:var(--lilas)">
-          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><div><h3>Enquete</h3><p>Uma pergunta rápida pra galera votar no app. Resultado ao vivo.</p><span class="estado" id="est-enquete">Desligado</span></div>
-          <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-enquete" aria-label="Ligar Enquete"><span></span></label></div>
+          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><div><h3>Galera decide</h3><p class="acao-curto">Uma polêmica de mesa de bar, todo mundo escolhe um lado pelo app e o placar sai ao vivo no telão.</p><p class="acao-como">Escreve a tua pergunta ou sorteia uma pronta (biscoito ou bolacha, gelo na cerveja, quem paga no primeiro encontro…). Cada pessoa vota uma vez pelo app.</p><span class="estado" id="est-enquete">Desligado</span></div>
+          <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-enquete" aria-label="Ligar Galera decide"><span></span></label></div>
+          <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">Gelo na cerveja pode?</span><span class="pv-b" style="--p:58%"><b>Pode sim</b><em>58%</em></span><span class="pv-b" style="--p:42%"><b>Nunca</b><em>42%</em></span></div><p class="acao-bom">Bom pra dividir o bar em dois times</p></div>
+          <button type="button" class="acao-abrir" data-abre="ac-enquete">Ver como funciona e ajustar</button>
           <div class="campos">
-            <div><label for="eQ">Pergunta</label><input id="eQ" maxlength="80" placeholder="Qual a próxima música?"></div>
+            <div><label for="eQ">Pergunta</label><input id="eQ" maxlength="80" placeholder="Biscoito ou bolacha?"></div>
+            <button type="button" class="ghost" id="eSortear" style="padding:11px">Sortear uma polêmica pronta</button>
             <div class="dupla">
               <div><label for="eO0">Opção 1</label><input id="eO0" maxlength="30" placeholder="Funk"></div>
               <div><label for="eO1">Opção 2</label><input id="eO1" maxlength="30" placeholder="Sertanejo"></div>
@@ -395,32 +570,57 @@
           <div class="barras" id="eRes"></div>
           <div class="acao-bts">
             <button type="button" class="forte" id="eAnunciar">Anunciar resultado (festa no telão)</button>
-            <button type="button" id="eNova">Nova enquete (zera votos)</button>
+            <button type="button" id="eNova">Nova votação (zera votos)</button>
           </div>
           <p class="anunciado" id="eMsg" role="status"></p>
         </article>
 
         <!-- Roleta de regras -->
         <article class="acao" id="ac-roleta" style="--c:var(--ok)">
-          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 5v16M4 13h16M6.3 7.3l11.4 11.4M17.7 7.3 6.3 18.7"/><path d="M10 2.5h4L12 5z" fill="currentColor"/></svg></span><div><h3>Roleta de regras</h3><p>A roleta gira sozinha no telão e sorteia uma regra divertida pra noite. Sem prêmio, só zoeira. Passa por todas antes de repetir.</p><span class="estado" id="est-roleta">Desligado</span></div>
-          <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-roleta" aria-label="Ligar Roleta de regras"><span></span></label></div>
-          <div class="regra-agora"><small>Regra da vez</small><b id="rAgora">—</b><span id="rFalta"></span></div>
+          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 5v16M4 13h16M6.3 7.3l11.4 11.4M17.7 7.3 6.3 18.7"/><path d="M10 2.5h4L12 5z" fill="currentColor"/></svg></span><div><h3>Roleta da rodada</h3><p class="acao-curto">Gira sozinha no telão: uma hora cai uma regra, outra hora uma polêmica pra mesa resolver.</p><p class="acao-como">Passa por tudo antes de repetir. Dá pra pôr brinde da casa na lista, tipo “A mesa mais animada ganha uma rodada de shot”.</p><span class="estado" id="est-roleta">Desligado</span></div>
+          <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-roleta" aria-label="Ligar Roleta da rodada"><span></span></label></div>
+          <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">Na roleta</span><span class="pv-g">Polêmica: biscoito ou bolacha? 2 min pra mesa decidir</span></div><p class="acao-bom">Bom pra puxar assunto nas mesas</p></div>
+          <button type="button" class="acao-abrir" data-abre="ac-roleta">Ver como funciona e ajustar</button>
+          <div class="regra-agora"><small>Na roleta agora</small><b id="rAgora">—</b><span id="rFalta"></span></div>
           <div class="campos">
             <div class="dupla">
               <div><label for="rIntervalo">Troca a cada</label>
                 <select id="rIntervalo"><option value="10">10 minutos</option><option value="15">15 minutos</option><option value="20" selected>20 minutos</option><option value="30">30 minutos</option><option value="45">45 minutos</option><option value="60">1 hora</option></select></div>
               <div style="display:flex;align-items:flex-end"><button type="button" class="ghost" id="rGirar" style="width:100%;padding:12px">Girar agora</button></div>
             </div>
-            <div><label for="rRegras">Regras (uma por linha)</label><textarea id="rRegras" rows="8" maxlength="2000"></textarea></div>
+            <div><label for="rRegras">O que cai na roleta (uma por linha). Pode pôr brinde da casa</label><textarea id="rRegras" rows="8" maxlength="2000"></textarea></div>
           </div>
-          <div class="acao-bts"><button type="button" id="rPadrao">Voltar pras regras sugeridas</button></div>
+          <div class="brinde"><label for="rBrinde">Brinde da casa (opcional)</label>
+            <div class="brinde-l"><input id="rBrinde" maxlength="90" placeholder="A mesa mais animada ganha uma rodada de shot"><button type="button" id="rBrindeBt">Pôr na roleta</button></div></div>
+          <div class="acao-bts"><button type="button" id="rPadrao">Voltar pra lista sugerida</button></div>
           <p class="anunciado" id="rMsg" role="status"></p>
+        </article>
+
+        <!-- Quem da mesa? -->
+        <article class="acao" id="ac-mesa" style="--c:#f4a3c8" hidden>
+          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.5l5 2.5-5 2.5"/></svg></span><div><h3>Quem da mesa?</h3><p class="acao-curto">O telão pergunta “quem da mesa é mais provável de…”, a mesa conta até 3 e todo mundo aponta.</p><p class="acao-como">Não precisa de app nem de prêmio: a pergunta troca sozinha e a mesa se resolve. Quem levar mais dedos explica o porquê.</p><span class="estado" id="est-mesa">Desligado</span></div>
+          <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-mesa" aria-label="Ligar Quem da mesa"><span></span></label></div>
+          <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">Quem da mesa é mais provável de</span><span class="pv-g">…mandar mensagem pro ex hoje?</span></div><p class="acao-bom">Bom pra grupo de amigos e aniversário</p></div>
+          <button type="button" class="acao-abrir" data-abre="ac-mesa">Ver como funciona e ajustar</button>
+          <div class="regra-agora"><small>No telão agora</small><b id="mAgora">—</b><span id="mFalta"></span></div>
+          <div class="campos">
+            <div class="dupla">
+              <div><label for="mIntervalo">Troca a cada</label>
+                <select id="mIntervalo"><option value="5">5 minutos</option><option value="10" selected>10 minutos</option><option value="15">15 minutos</option><option value="20">20 minutos</option></select></div>
+              <div style="display:flex;align-items:flex-end"><button type="button" class="ghost" id="mProxima" style="width:100%;padding:12px">Próxima pergunta</button></div>
+            </div>
+            <div><label for="mPerguntas">“Quem da mesa é mais provável de…” (uma por linha)</label><textarea id="mPerguntas" rows="8" maxlength="2000"></textarea></div>
+          </div>
+          <div class="acao-bts"><button type="button" id="mPadrao">Voltar pras perguntas sugeridas</button></div>
+          <p class="anunciado" id="mMsg" role="status"></p>
         </article>
 
         <!-- Karaokê -->
         <article class="acao" id="ac-karaoke" style="--c:#7cc6fe">
-          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></span><div><h3>Karaokê</h3><p>A própria galera controla: entra na fila pelo app, quem canta toca em “Terminei” e a vez passa pro próximo. Aqui a equipe só acompanha e remove se precisar. Não aparece no telão.</p><span class="estado" id="est-karaoke">Desligado</span></div>
+          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></span><div><h3>Karaokê</h3><p class="acao-curto">A galera entra na fila pelo app e a vez passa sozinha.</p><p class="acao-como">A própria galera controla: entra na fila pelo app, quem canta toca em “Terminei” e a vez passa pro próximo. Aqui a equipe só acompanha e remove se precisar. Não aparece no telão.</p><span class="estado" id="est-karaoke">Desligado</span></div>
           <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-karaoke" aria-label="Ligar Karaokê"><span></span></label></div>
+          <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">No palco</span><span class="pv-g">Bia · Evidências</span><span class="pv-s">Próxima: Diego</span></div><p class="acao-bom">Bom pra noite de karaokê, claro</p></div>
+          <button type="button" class="acao-abrir" data-abre="ac-karaoke">Ver como funciona e ajustar</button>
           <p class="sub-t">No palco</p>
           <div class="ranking" id="kPalco"></div>
           <p class="sub-t">Fila <span id="kTotal"></span></p>
@@ -430,12 +630,14 @@
 
         <!-- Bingo de fotos -->
         <article class="acao" id="ac-bingo" style="--c:#ff8fc2">
-          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></svg></span><div><h3>Bingo de fotos</h3><p>Cada pessoa recebe uma cartela com 9 tarefas e cumpre cada uma tirando uma foto. Quem fechar aparece no telão. As fotos não vão pro telão: só a equipe vê aqui.</p><span class="estado" id="est-bingo">Desligado</span></div>
-          <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-bingo" aria-label="Ligar Bingo de fotos"><span></span></label></div>
+          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></svg></span><div><h3>Missões da noite</h3><p class="acao-curto">9 missões polêmicas de foto, tipo “foto com quem defende pizza com ketchup”. Quem cumprir todas aparece no telão.</p><p class="acao-como">Cada pessoa pega a cartela no app e cumpre as missões tirando foto. As fotos não vão pro telão: só a equipe vê aqui.</p><span class="estado" id="est-bingo">Desligado</span></div>
+          <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-bingo" aria-label="Ligar Missões da noite"><span></span></label></div>
+          <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">Missões da noite</span><span class="pv-q"><i class="ok"></i><i class="ok"></i><i></i><i class="ok"></i><i></i><i class="ok"></i><i></i><i class="ok"></i><i></i></span></div><p class="acao-bom">Bom pra fazer a galera circular e puxar papo</p></div>
+          <button type="button" class="acao-abrir" data-abre="ac-bingo">Ver como funciona e ajustar</button>
           <div class="campos">
-            <div><label for="bTarefas">As 9 tarefas (uma por linha)</label><textarea id="bTarefas" rows="9" spellcheck="false"></textarea></div>
+            <div><label for="bTarefas">As 9 missões (uma por linha)</label><textarea id="bTarefas" rows="9" spellcheck="false"></textarea></div>
           </div>
-          <div class="acao-bts"><button type="button" id="bPadrao">Voltar pras tarefas sugeridas</button></div>
+          <div class="acao-bts"><button type="button" id="bPadrao">Voltar pras missões sugeridas</button></div>
           <p class="sub-t">Cartelas da noite <span id="bTotal"></span></p>
           <div class="ranking" id="bLista"></div>
           <p class="anunciado" id="bMsg" role="status"></p>
@@ -443,78 +645,98 @@
 
         <!-- Ranking da noite -->
         <article class="acao" id="ac-ranking" style="--c:#ffc94d">
-          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8.5 20h7"/></svg></span><div><h3>Ranking da noite</h3><p>Mostra no telão e no app o recado mais reagido, a foto mais curtida, quem mais cantou e quem mais mandou pro telão. Bom pra ligar perto do fim da noite.</p><span class="estado" id="est-ranking">Desligado</span></div>
+          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8.5 20h7"/></svg></span><div><h3>Ranking da noite</h3><p class="acao-curto">Os destaques da noite no telão. Liga sozinho no fim da noite.</p><p class="acao-como">Mostra no telão e no app o recado mais reagido, a foto mais curtida, quem mais cantou e quem mais mandou pro telão. Bom pra ligar perto do fim da noite.</p><span class="estado" id="est-ranking">Desligado</span></div>
           <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-ranking" aria-label="Ligar Ranking da noite"><span></span></label></div>
+          <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">Destaques da noite</span><span class="pv-l"><b>Quem mais cantou</b><em>Bia, 4</em></span><span class="pv-l"><b>Foto mais curtida</b><em>12</em></span></div><p class="acao-bom">Bom pra fechar a noite em alta</p></div>
+          <button type="button" class="acao-abrir" data-abre="ac-ranking">Ver como funciona e ajustar</button>
+          <div class="campos"><div><label for="rkAuto">Liga sozinho às</label>
+            <select id="rkAuto"><option value="">Não liga sozinho</option><option value="23:00">23h</option><option value="00:00">Meia-noite</option><option value="00:30">0h30</option><option value="01:00">1h</option><option value="01:30">1h30</option><option value="02:00">2h</option><option value="03:00">3h</option></select></div></div>
           <p class="sub-t">Como está agora</p>
           <div class="ranking" id="rkLista"></div>
         </article>
 
-        <!-- Contagem regressiva -->
-        <article class="acao" id="ac-contagem" style="--c:#ffd166">
-          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><div><h3>Contagem regressiva</h3><p>Happy hour, rodada dobrada, show… mostra quanto tempo falta no app e no telão.</p><span class="estado" id="est-contagem">Desligado</span></div>
-          <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-contagem" aria-label="Ligar Contagem regressiva"><span></span></label></div>
-          <div class="campos">
-            <div class="dupla">
-              <div><label for="tTitulo">O que acaba / começa</label><input id="tTitulo" maxlength="40" placeholder="Happy hour acaba em"></div>
-              <div><label for="tHora">Horário</label><input id="tHora" type="time" value="22:00"></div>
-            </div>
-          </div>
-          <div class="relogio" id="tRelogio">--:--</div>
-          <div class="acao-bts"><button type="button" id="tAvisar">Avisar no telão agora</button></div>
-          <p class="anunciado" id="tMsg" role="status"></p>
-        </article>
 
       </div>
     </section>
 
-    <div class="card" id="medida" hidden></div>
+    <div class="card" data-em="agora" id="medida" hidden></div>
     <div class="cols">
-      <div class="o-fila" id="secFila"><h3>Pra decidir <span id="nFila"></span></h3><div class="lista" id="fila"></div>
+      <div class="o-fila" data-em="agora" id="secFila"><h3>Pra decidir <span id="nFila"></span></h3><div class="lista" id="fila"></div>
         <details class="barradas" id="secBarradas" hidden><summary><b id="nBarradas"></b> · o filtro barrou e pausou as fotos dessas pessoas até as 6h</summary><div class="lista" id="barradas"></div></details>
       </div>
-      <div class="o-den" id="secDen">
+      <div class="o-den" data-em="agora" id="secDen">
         <h3>Denúncias <span id="nDen"></span></h3><div class="lista" id="denuncias"></div>
         <h3 style="margin-top:20px">Contas suspensas</h3><div class="lista" id="suspensos"></div>
       </div>
-      <div class="o-telao" id="secTelao"><h3>No telão</h3><div class="lista" id="telao"></div></div>
+      <div class="o-telao" data-em="telao agora-pc" id="secTelao"><h3>No telão agora</h3><div class="lista" id="telao"></div></div>
     </div>
+    <section class="g-casa" data-em="casa" aria-label="A casa">
+      <a href="cardapio"><b>Cardápio</b><span>Produtos, preços e o que acabou</span></a>
+      <a href="reservas"><b>Reservas</b><span>Quem vem hoje e nos próximos dias</span></a>
+      <a href="agenda"><b>Agenda</b><span>As próximas noites, com foto</span></a>
+      <a href="bar#tituloTv"><b>Conectar uma TV</b><span>Liga o telão numa TV nova com o código</span></a>
+      <a href="telao" target="_blank" rel="noopener"><b>Abrir o telão nesta tela</b><span>Pra conferir o que a galera está vendo</span></a>
+      <a href="./" target="_blank" rel="noopener"><b>Ver o app da galera</b><span>Abre numa aba nova</span></a>
+      <button type="button" class="g-sair" id="sair2"><b>Sair da conta da equipe</b></button>
+    </section>
+  </div>
   </div>
   <footer class="lennon-pe" data-marca-lennon></footer>
 </div>
 <script>
-// Atalhos do balcão: copia os números de cada parte (fila, denúncias, drinks, ações ligadas) pro atalho
+// Gestão: troca de vista (Agora, Telão, Noite, Casa) e números nas abas
 (function () {
-  var nav = document.getElementById("atalhos"); if (!nav) return;
-  var links = nav.querySelectorAll("a");
-  function atualizar() {
-    for (var i = 0; i < links.length; i++) {
-      var a = links[i], fonte = a.getAttribute("data-n"), se = a.getAttribute("data-se");
-      if (se) { var alvo = document.getElementById(se), esc = !alvo || alvo.hidden; if (a.hidden !== esc) a.hidden = esc; }
-      if (!fonte) continue;
-      var f = document.getElementById(fonte), m = f ? (f.textContent || "").match(/\d+/) : null;
-      var n = m ? +m[0] : 0, em = a.querySelector("em");
-      var txt = n ? String(n) : ""; if (em.textContent !== txt) em.textContent = txt;   // só mexe se mudou (senão o observador entra em laço)
-      if (fonte !== "acLigadas") a.classList.toggle("pendente", n > 0);
-    }
+  var nav = document.getElementById("gNav"), painel = document.getElementById("painel");
+  var NOMES = { agora: "Agora", telao: "Telão", noite: "Noite", casa: "Casa" };
+  function vista(v, rolar) {
+    if (!NOMES[v]) v = "agora";
+    painel.setAttribute("data-v", v);
+    document.getElementById("gTitulo").textContent = NOMES[v];
+    var ls = nav.querySelectorAll("a[data-v]");
+    for (var i = 0; i < ls.length; i++) { var on = ls[i].getAttribute("data-v") === v; ls[i].classList.toggle("on", on); if (on) ls[i].setAttribute("aria-current", "page"); else ls[i].removeAttribute("aria-current"); }
+    try { sessionStorage.setItem("natela-gestao-vista", v); } catch (e) {}
+    if (rolar) window.scrollTo(0, 0);
   }
-  if (window.MutationObserver) new MutationObserver(atualizar).observe(document.getElementById("painel"), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
   nav.addEventListener("click", function (e) {
-    var a = e.target.closest ? e.target.closest("a") : null; if (!a) return;
-    var alvo = document.querySelector(a.getAttribute("href")); if (!alvo) return;
-    e.preventDefault(); alvo.scrollIntoView({ behavior: "smooth", block: "start" });
+    var a = e.target.closest ? e.target.closest("a[data-v]") : null; if (!a) return;
+    e.preventDefault(); vista(a.getAttribute("data-v"), true);
+    if (history.replaceState) history.replaceState(null, "", "#" + a.getAttribute("data-v"));
   });
+  var ini = (location.hash || "").slice(1);
+  if (!NOMES[ini]) { try { ini = sessionStorage.getItem("natela-gestao-vista") || "agora"; } catch (e) { ini = "agora"; } }
+  vista(ini, false);
+  window.addEventListener("hashchange", function () { vista(location.hash.slice(1), true); });
+
+  // Números: Agora soma o que espera a equipe (fila + denúncias + drinks); Noite mostra quantas ações estão ligadas
+  function num(id) { var f = document.getElementById(id); if (!f || (f.closest && f.closest("[hidden]") && id === "drinksN")) return 0; var m = (f.textContent || "").match(/\d+/); return m ? +m[0] : 0; }
+  function atualizar() {
+    var n = num("nFila") + num("nDen") + num("drinksN");
+    var em = document.getElementById("gN-agora"), t = n ? String(n) : "";
+    if (em.textContent !== t) em.textContent = t;
+    var lig = num("acLigadas"), sm = document.getElementById("gN-noite"), tl = lig ? lig + (lig === 1 ? " ligada" : " ligadas") : "";
+    if (sm.textContent !== tl) sm.textContent = tl;
+    var titulo = n ? "(" + n + ") Gestão · Na Tela" : "Gestão · Na Tela";
+    if (document.title !== titulo) document.title = titulo;
+  }
+  if (window.MutationObserver) new MutationObserver(atualizar).observe(painel, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
   atualizar();
+
+  // Nome da noite no topo
+  var campo = document.getElementById("noite"), sub = document.getElementById("gNoite");
+  function nomeNoite() { var v = (campo.value || "").trim(); sub.textContent = v || "Noite de hoje"; }
+  campo.addEventListener("input", nomeNoite);
+  window.gestaoNomeNoite = nomeNoite;
 })();
 </script>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="config.js?v=202612181916"></script>
+<script src="config.js?v=202612191501"></script>
 <script>window.SESSAO_EQUIPE = true;</script>
-<script src="marca.js?v=202612181916"></script>
-<script src="comum.js?v=202612181916"></script>
-<script src="equipe.js?v=202612181916"></script>
+<script src="marca.js?v=202612191501"></script>
+<script src="comum.js?v=202612191501"></script>
+<script src="equipe.js?v=202612191501"></script>
 <script>
   const $ = id => document.getElementById(id);
   const auth = appNaTela.auth();
@@ -522,13 +744,41 @@
   let parar = [];
 
   $("sair").onclick = () => auth.signOut();
+  $("sair2").onclick = () => auth.signOut();
+  // Aba Noite: combos prontos ligam várias ações de uma vez; "Ver como funciona" abre o card desligado
+  document.querySelectorAll(".combo").forEach(b => b.onclick = () => {
+    const ks = b.getAttribute("data-liga").split(" "); let n = 0;
+    if (ks.indexOf("enquete") >= 0 && !$("lig-enquete").checked && !(A.enquete && A.enquete.pergunta)) $("eSortear").click();
+    ks.forEach(k => { const c = $("lig-" + k); if (c && !c.checked) { c.checked = true; c.onchange && c.onchange({ target: c }); n++; } });
+    b.classList.add("feito"); setTimeout(() => b.classList.remove("feito"), 1800);
+    msg("comboMsg", n ? b.querySelector("b").textContent + " ligado. Ajusta os detalhes em Rolando agora." : "Esse combo já está todo ligado.");
+  });
+
+  // Sugestão pra hoje: puxa a próxima ação que combina com o que o bar já usa
+  const SUGESTOES = [
+    ["ranking", ["karaoke"], "Combina com o karaokê: Ranking da noite", "Mostra no telão quem mais cantou. Liga sozinho à 1h, mas dá pra ligar agora."],
+    ["desafio", [], "Lança um Desafio da noite", "A galera cumpre, manda a foto e vocês escolhem quem levou. Ótimo pra quebrar o gelo."],
+    ["enquete", [], "Deixa a Galera decidir", "Biscoito ou bolacha? Sorteia uma polêmica pronta e o bar se divide em dois times."],
+    ["roleta", [], "Liga a Roleta da rodada", "Regra e polêmica pra mesa resolver, girando sozinha no telão."],
+    ["bingo", [], "Solta as Missões da noite", "9 missões de foto que fazem a galera circular e puxar papo."],
+    ["concurso", [], "Faz um Concurso de fotos", "A galera posta, curte e elege a melhor foto da noite."]
+  ];
+  window.sugerirAcao = function (A) {
+    const on = k => !!(A[k] && A[k].ativo);
+    const sg = SUGESTOES.find(x => !on(x[0]) && x[1].every(on));
+    $("sugestao").hidden = !sg; if (!sg) return;
+    $("sgT").textContent = sg[2]; $("sgP").textContent = sg[3];
+    $("sgB").onclick = () => { const c = $("lig-" + sg[0]); c.checked = true; c.onchange({ target: c }); };
+  };
+  document.querySelectorAll(".acao-abrir").forEach(b => b.onclick = () => $(b.getAttribute("data-abre")).classList.add("aberta"));
+
 
   portaEquipe($("porta"), () => {
-    $("painel").hidden = false; $("sair").hidden = false;
+    $("painel").hidden = false; $("sair").hidden = false; $("gNav").hidden = false; $("gCab").hidden = false;
     iniciar();
   }, () => {
     parar.forEach(f => f()); parar = [];
-    $("painel").hidden = true; $("sair").hidden = true;
+    $("painel").hidden = true; $("sair").hidden = true; $("gNav").hidden = true; $("gCab").hidden = true;
   });
 
   const NOME_TIPO = { recado: "Recado", foto: "Foto", comentario: "Comentário", bar: "Recado do bar" };
@@ -715,6 +965,32 @@
       a.append(botao(post ? "Manter a foto" : "Arquivar", "", () => doc.ref.delete()));
       c.append(a); return c;
     }
+    // Bilhete secreto: a equipe vê quem mandou pra quem, o bilhete e a resposta
+    if (String(d.contra || "").indexOf("bilhete:") === 0) {
+      const bid = d.contra.slice(8);
+      const c = el("div", "card alerta"); c.style.setProperty("--c", "var(--laranja)");
+      const quem = el("div", "alvo", "Bilhete secreto · " + d.deNome + " denunciou");
+      const corpo = el("div", "bl-den"), a = el("div", "acoes");
+      c.append(quem, corpo);
+      const meta = el("div", "meta"); meta.append(el("span", "tipo", "Denúncia de bilhete"), el("span", "", horaDe(d.criado))); c.append(meta, a);
+      a.append(botao("Arquivar", "", () => doc.ref.delete()));
+      Promise.all([db.doc("remetentes/" + bid).get(), db.doc("bilhetes/" + bid).get()]).then(([r, b]) => {
+        const rem = r.exists ? r.data() : null, bil = b.exists ? b.data() : null;
+        if (!rem) { corpo.append(el("p", "", d.texto ? "“" + d.texto + "”" : "(o bilhete já foi apagado)")); return; }
+        quem.textContent = "Bilhete secreto · de " + rem.deNome + " pra " + rem.paraNome + " · " + d.deNome + " denunciou";
+        corpo.append(el("p", "", rem.deNome + " escreveu: “" + (bil ? bil.texto : String(d.texto).replace(/^Bilhete: /, "").split("\nResposta:")[0]) + "”"));
+        const resp = bil ? bil.resposta : null;
+        if (resp) corpo.append(el("p", "", rem.paraNome + " respondeu: “" + resp + "”"));
+        // Quem denunciou foi quem mandou? Então o problema é a resposta de quem recebeu.
+        const alvo = d.de === rem.de ? { uid: rem.para, nome: rem.paraNome } : { uid: rem.de, nome: rem.deNome };
+        a.prepend(botao("Suspender " + alvo.nome, "perigo", async () => {
+          const lote = db.batch();
+          lote.set(db.doc("suspensos/" + alvo.uid), { nome: alvo.nome, motivo: String(d.texto || "").slice(0, 200), criado: agoraServidor() });
+          lote.delete(doc.ref); await lote.commit();
+        }));
+      }).catch(() => corpo.append(el("p", "", d.texto ? "“" + d.texto + "”" : "(sem mensagem)")));
+      return c;
+    }
     const c = el("div", "card alerta"); c.style.setProperty("--c", "var(--laranja)");
     const doPerfil = String(d.texto || "").indexOf("Pelo perfil:") === 0;
     c.append(el("div", "alvo", (doPerfil ? "Perfil · " : "Conversa privada · ") + d.deNome + " denunciou " + d.contraNome));
@@ -747,7 +1023,7 @@
 
   // =================== AÇÕES ESPECIAIS ===================
   // Tudo fica em config/acoes (a equipe liga/desliga e configura). O app e o telão leem de lá.
-  const ACOES = ["concurso", "desafio", "enquete", "bingo", "roleta", "karaoke", "contagem", "ranking"];
+  const ACOES = ["concurso", "desafio", "enquete", "bingo", "roleta", "karaoke", "ranking"];   // 18/12: contagem saiu; "Quem da mesa?" escondido (lennon não curtiu)
   let bCartelas = [];        // cartelas do bingo da noite
   let A = {};                // config/acoes atual
   let postsNoite = [];       // posts da noite (pra concurso e desafio)
@@ -763,15 +1039,15 @@
         const d = { ativo: e.target.checked };
         if (e.target.checked) d.desde = agoraServidor();   // o app usa pra saber que é um evento novo
         if (k === "enquete" && e.target.checked && !(A.enquete && A.enquete.id)) d.id = novoId();
-        if (k === "contagem" && e.target.checked) d.ate = horarioAlvo();
         if (k === "concurso" && e.target.checked) d.encerrado = false;
-        if (k === "roleta" && e.target.checked) { d.base = agoraServidor(); d.semente = Math.floor(Math.random() * 1e6); }
+        if ((k === "roleta" || k === "mesa") && e.target.checked) { d.base = agoraServidor(); d.semente = Math.floor(Math.random() * 1e6); }
+        if (k === "ranking" && !e.target.checked) d.pausado = agoraServidor();   // desligou na mão: não liga sozinho de novo nesta noite
         salvar(k, d);
       };
     });
     // Campos de texto (salvam sozinhos enquanto digita)
     const CAMPOS = { cNome: ["concurso", "nome"], cPremio: ["concurso", "premio"], dTitulo: ["desafio", "titulo"], dRegras: ["desafio", "regras"],
-      dPremio: ["desafio", "premio"], eQ: ["enquete", "pergunta"], tTitulo: ["contagem", "titulo"] };
+      dPremio: ["desafio", "premio"], eQ: ["enquete", "pergunta"] };
     // Campos com alteração ainda não salva não são sobrescritos pelo que volta do banco
     const pendentes = new Set();
     const salvarDepois = (id, fn) => {
@@ -788,18 +1064,42 @@
     const livre = id => document.activeElement !== $(id) && !pendentes.has(id);
     // Roleta
     $("rIntervalo").onchange = () => salvar("roleta", { intervalo: +$("rIntervalo").value });
+    // Brinde da casa: entra na lista da roleta como mais uma fatia
+    $("rBrindeBt").onclick = () => {
+      const t = $("rBrinde").value.trim(); if (!t) return msg("rMsg", "Escreve o brinde primeiro.", true);
+      const lista = regrasDaRoleta(A.roleta || {}).concat("Brinde da casa: " + t.replace(/^brinde( da casa)?:\s*/i, "")).slice(0, 40);
+      salvar("roleta", { regras: lista }); $("rRegras").value = lista.join("\n"); $("rBrinde").value = "";
+      msg("rMsg", "Brinde na roleta! Quando cair, aparece no telão.");
+    };
+    // Quem da mesa?
+    $("mIntervalo").onchange = () => salvar("mesa", { intervalo: +$("mIntervalo").value });
+    $("mPerguntas").oninput = () => salvarDepois("mPerguntas", () => salvar("mesa", { perguntas: $("mPerguntas").value.split("\n").map(x => x.trim().replace(/\?+$/, "")).filter(Boolean).slice(0, 40) }));
+    $("mProxima").onclick = () => { salvar("mesa", { base: agoraServidor(), semente: Math.floor(Math.random() * 1e6) }); msg("mMsg", "Trocou! A pergunta nova já está no telão."); };
+    $("mPadrao").onclick = () => { salvar("mesa", { perguntas: MESA_PADRAO.slice() }); $("mPerguntas").value = MESA_PADRAO.join("\n"); };
+    const relMesa = setInterval(desenharMesa, 1000); parar.push(() => clearInterval(relMesa));
+    // Ranking: horário em que liga sozinho
+    $("rkAuto").onchange = () => salvar("ranking", { auto: $("rkAuto").value });
+    // Galera decide: sorteia uma polêmica pronta (zera os votos)
+    $("eSortear").onclick = () => {
+      const atual = (A.enquete && A.enquete.pergunta) || "", op = PERGUNTAS_GALERA.filter(x => x[0] !== atual);
+      const [q, ops] = op[Math.floor(Math.random() * op.length)];
+      $("eQ").value = q; [0, 1, 2, 3].forEach(i => $("eO" + i).value = ops[i] || "");
+      salvar("enquete", { pergunta: q, opcoes: [0, 1, 2, 3].map(i => ops[i] || ""), id: novoId(), desde: agoraServidor() });
+      msg("eMsg", "Sorteada! Os votos começam do zero.");
+    };
     $("rRegras").oninput = () => salvarDepois("rRegras", () => salvar("roleta", { regras: $("rRegras").value.split("\n").map(x => x.trim()).filter(Boolean).slice(0, 40) }));
     $("rGirar").onclick = () => { salvar("roleta", { base: agoraServidor(), semente: Math.floor(Math.random() * 1e6) }); msg("rMsg", "Girou! O telão mostra a roleta girando."); };
     $("rPadrao").onclick = () => { salvar("roleta", { regras: REGRAS_PADRAO.slice() }); $("rRegras").value = REGRAS_PADRAO.join("\n"); };
     const relRoleta = setInterval(desenharRoleta, 1000); parar.push(() => clearInterval(relRoleta));
-    $("tHora").onchange = () => salvar("contagem", { hora: $("tHora").value, ate: horarioAlvo() });
     // Bingo: as 9 tarefas
     $("bTarefas").oninput = () => salvarDepois("bTarefas", () => salvar("bingo", { tarefas: $("bTarefas").value.split("\n").map(x => x.trim().slice(0, 60)).filter(Boolean).slice(0, 9) }));
     $("bPadrao").onclick = () => { salvar("bingo", { tarefas: BINGO_PADRAO.slice() }); $("bTarefas").value = BINGO_PADRAO.join("\n"); };
 
     // refaz às 6h: o que foi ligado na noite anterior desliga sozinho (e grava desligado no banco)
-    parar.push(ouvirNoite(() => ref.onSnapshot(d => {
+    parar.push(ouvirNoite(() => ref.onSnapshot(comRankingAuto("balcao", d => {
       const noite = acoesDaNoite(d); A = noite.dados;
+      if (A.contagem && A.contagem.ativo) ref.set({ contagem: { ativo: false } }, { merge: true }).catch(() => {});
+      if (A.mesa && A.mesa.ativo) ref.set({ mesa: { ativo: false } }, { merge: true }).catch(() => {});
       if (noite.velhas.length) ref.set(noite.velhas.reduce((o, k) => (o[k] = { ativo: false }, o), {}), { merge: true }).catch(() => {});
       ACOES.forEach(k => {
         const on = !!(A[k] && A[k].ativo);
@@ -809,6 +1109,8 @@
       });
       const nOn = ACOES.filter(k => A[k] && A[k].ativo).length;
       $("acLigadas").textContent = nOn + " de " + ACOES.length + (nOn === 1 ? " ligada" : " ligadas");
+      sugerirAcao(A);
+      $("acTitOn").hidden = !nOn; $("acTitOn").textContent = "Rolando agora · " + nOn;
       $("lig-todas").checked = nOn === ACOES.length;
       document.querySelector(".ac-todos").classList.toggle("ligada", nOn === ACOES.length);
       const v = (a, c) => (A[a] && A[a][c]) || "";
@@ -817,10 +1119,14 @@
       [0, 1, 2, 3].forEach(i => { if (livre("eO" + i)) $("eO" + i).value = ops[i] || ""; });
       if (document.activeElement !== $("rIntervalo")) $("rIntervalo").value = String((A.roleta && A.roleta.intervalo) || 20);
       if (livre("rRegras")) $("rRegras").value = regrasDaRoleta(A.roleta || {}).join("\n");
-      if (A.contagem && A.contagem.hora && document.activeElement !== $("tHora")) $("tHora").value = A.contagem.hora;
       if (livre("bTarefas")) $("bTarefas").value = tarefasDoBingo(A.bingo || {}).join("\n");
+      if (document.activeElement !== $("mIntervalo")) $("mIntervalo").value = String((A.mesa && A.mesa.intervalo) || 10);
+      if (livre("mPerguntas")) $("mPerguntas").value = ((A.mesa && A.mesa.perguntas && A.mesa.perguntas.length) ? A.mesa.perguntas : MESA_PADRAO).join("\n");
+      if (document.activeElement !== $("rkAuto")) $("rkAuto").value = A.ranking && A.ranking.auto !== undefined ? A.ranking.auto : RANKING_AUTO_PADRAO;
+      if (A.ranking && A.ranking.automatico) $("est-ranking").textContent = "Ligou sozinho · aparece pra galera";
+      desenharMesa();
       ouvirVotos(); desenharConcurso(); desenharDesafio(); desenharKaraoke(); desenharRoleta(); desenharBingo(); desenharRanking();
-    }, () => {})));
+    }), () => {})));
 
     // Posts e curtidas da noite
     parar.push(ouvirNoite(desde => db.collection("telao").where("criado", ">=", desde).orderBy("criado", "desc").limit(300).onSnapshot(q => {
@@ -855,7 +1161,6 @@
       if (e.target.checked) {
         ACOES.forEach(k => { if (!(A[k] && A[k].ativo)) tudo[k] = { ativo: true, desde: agoraServidor() }; });
         if (tudo.enquete && !(A.enquete && A.enquete.id)) tudo.enquete.id = novoId();
-        if (tudo.contagem) tudo.contagem.ate = horarioAlvo();
         if (tudo.concurso) tudo.concurso.encerrado = false;
         if (tudo.roleta) { tudo.roleta.base = agoraServidor(); tudo.roleta.semente = Math.floor(Math.random() * 1e6); }
       } else ACOES.forEach(k => tudo[k] = { ativo: false });
@@ -876,11 +1181,6 @@
         detalhe: Math.round(lider.n * 100 / res.total) + "% dos votos (" + lider.n + " de " + res.total + ")" }, "eMsg");
     };
     $("eNova").onclick = () => salvar("enquete", { id: novoId(), desde: agoraServidor() });
-    $("tAvisar").onclick = () => {
-      const c = A.contagem || {}, ate = horarioAlvo();
-      anunciar((c.titulo || "Falta pouco!") + " " + String(ate.getHours()).padStart(2, "0") + ":" + String(ate.getMinutes()).padStart(2, "0") + " (faltam " + faltam(ate, true) + ")", "tMsg");
-    };
-    const rel = setInterval(desenharRelogio, 1000); parar.push(() => clearInterval(rel)); desenharRelogio();
   }
 
   const novoId = () => Date.now().toString(36);
@@ -1068,22 +1368,12 @@
     $("rFalta").textContent = c.ativo ? "Troca em " + faltaTexto(r.fim) : "Liga pra começar a girar";
   }
 
-  // ---- Contagem regressiva ----
-  function horarioAlvo() {
-    const [h, m] = ($("tHora").value || "22:00").split(":").map(Number), d = new Date();
-    d.setHours(h, m, 0, 0);
-    if (d < Date.now() - 60000) d.setDate(d.getDate() + 1);   // já passou hoje: é amanhã (madrugada)
-    return d;
-  }
-  function faltam(ate, curto) {
-    const s = Math.max(0, Math.round((ate - Date.now()) / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
-    if (curto) return h ? h + "h" + String(m).padStart(2, "0") : m + " min";
-    return (h ? h + ":" + String(m).padStart(2, "0") : String(m)) + ":" + String(ss).padStart(2, "0");
-  }
-  function desenharRelogio() {
-    const c = A.contagem || {};
-    const ate = c.ativo && c.ate && c.ate.toDate ? c.ate.toDate() : horarioAlvo();
-    $("tRelogio").textContent = ate - Date.now() > 0 ? faltam(ate) : "Acabou!";
+  // ---- Quem da mesa? ----
+  function desenharMesa() {
+    const c = A.mesa || {}, r = perguntaDaMesa(c);
+    if (!r) { $("mAgora").textContent = "Coloca pelo menos uma pergunta"; $("mFalta").textContent = ""; return; }
+    $("mAgora").textContent = "…" + r.texto + "?";
+    $("mFalta").textContent = c.ativo ? "Troca em " + faltaTexto(r.fim) : "Liga pra aparecer no telão";
   }
 
   function verFoto(r) {
@@ -1123,6 +1413,7 @@
     parar.push(cfg.onSnapshot(s => {
       const d = s.exists ? s.data() : {};
       if (document.activeElement !== $("noite")) $("noite").value = d.noite || "";
+      if (window.gestaoNomeNoite) gestaoNomeNoite();
     }, () => {}));
     let t; $("noite").oninput = e => { clearTimeout(t); t = setTimeout(() => cfg.set({ noite: e.target.value.trim() }, { merge: true }), 500); };
 
