@@ -12,6 +12,9 @@
 // No /teste o banco é o do projeto de teste, mas o Vision usa a chave do Oficial (só classifica a imagem).
 const { autenticar } = require("./_firebase.js");
 
+// Liga/desliga o Cloud Vision. Desligado: foto vai direto pro telão (a legenda continua no filtro).
+const FILTRO_FOTO_LIGADO = process.env.FILTRO_FOTO === "ligado";
+
 // ---------- Regra de decisão (ajustar aqui depois de medir) ----------
 // Níveis do SafeSearch: 1 muito improvável, 2 improvável, 3 possível, 4 provável, 5 muito provável
 const NIVEIS = { UNKNOWN: 0, VERY_UNLIKELY: 1, UNLIKELY: 2, POSSIBLE: 3, LIKELY: 4, VERY_LIKELY: 5 };
@@ -108,7 +111,10 @@ async function moderar(adm, db, uid, pedido, classificar, agora) {
   // Classifica (se o filtro falhar, a foto vai pro balcão: nunca direto pra TV sem checagem)
   let niveis = null, d;
   const t0 = Date.now();
-  try { niveis = await classificar(dados.data.slice("data:image/jpeg;base64,".length)); d = decidir(niveis); }
+  // Filtro de foto DESLIGADO (19/12, pedido do lennon): o Cloud Vision pede cobrança ativa no Google
+  // e, sem ela, toda foto caía na fila do balcão. Foto vai direto pro telão; a legenda continua no filtro.
+  if (!FILTRO_FOTO_LIGADO) d = { decisao: "telao", motivo: "" };
+  else try { niveis = await classificar(dados.data.slice("data:image/jpeg;base64,".length)); d = decidir(niveis); }
   catch (e) { console.error("[moderar] filtro falhou", e && e.message); d = { decisao: "fila", motivo: "Filtro automático fora do ar" }; }
   let legenda = "";
   if (d.decisao === "telao" && texto && suspeito(texto)) { d = { decisao: "fila", motivo: "Legenda suspeita" }; legenda = "sim"; }
