@@ -24,7 +24,7 @@
 <meta property="og:image" content="https://trela-telao.vercel.app/teste/icone-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&amp;display=swap">
-<link rel="stylesheet" href="estilo.css?v=202612191233">
+<link rel="stylesheet" href="estilo.css?v=202612191240">
 <style>
   /* ===== Abertura do Na Tela =====
      1) os cantos formam um quadrado com o ponto no meio  2) o quadro se abre e aparece "na tela"
@@ -1075,9 +1075,9 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
-<script src="config.js?v=202612191233"></script>
-<script src="marca.js?v=202612191233"></script>
-<script src="comum.js?v=202612191233"></script>
+<script src="config.js?v=202612191240"></script>
+<script src="marca.js?v=202612191240"></script>
+<script src="comum.js?v=202612191240"></script>
 <script>
   const $ = s => document.querySelector(s);
   const NOME_REACAO = { fogo: "Fogo", riso: "Risada", amor: "Amor" };
@@ -1787,29 +1787,39 @@
       redesenhar();
     }, () => {}));
 
-    // Bilhete secreto: o que chegou pra mim, o que eu mandei (e a resposta) e quantos ainda posso mandar hoje
-    parar.push(db.collection("bilhetes").where("para", "==", uid).onSnapshot(q => {
+    // Bilhete secreto: o que chegou pra mim, o que eu mandei (e a resposta) e quantos ainda posso mandar hoje.
+    // Se a escuta cair (sem rede, regra do banco ainda não publicada...), tenta de novo sozinha:
+    // antes ela morria calada e o bilhete só aparecia depois de fechar e abrir o app.
+    const ouvirTeimoso = (nome, montar) => {
+      let des = null, t = null, vivo = true;
+      const ligar = () => { clearTimeout(t); if (!vivo || des) return; des = montar(e => { console.warn("[Na Tela] " + nome, e && e.code); if (des) des(); des = null; if (vivo) t = setTimeout(ligar, 15000); }); };
+      const aoVoltar = () => { if (document.visibilityState === "visible") ligar(); };
+      document.addEventListener("visibilitychange", aoVoltar);
+      ligar();
+      return () => { vivo = false; clearTimeout(t); document.removeEventListener("visibilitychange", aoVoltar); if (des) des(); des = null; };
+    };
+    parar.push(ouvirTeimoso("bilhetes recebidos", erro => db.collection("bilhetes").where("para", "==", uid).onSnapshot(q => {
       const noite = inicioDaNoite().getTime();
       S.bilhetesRecebidos = q.docs.map(d => ({ id: d.id, ...d.data() })).filter(x => !x.criado || ms(x.criado) >= noite).sort((a, b) => ms(b.criado) - ms(a.criado));
       verCartas(); renderBadge();
-    }, () => {}));
+    }, erro)));
     const bilheteOuvido = new Map();
-    parar.push(() => bilheteOuvido.forEach(f => f()));
-    parar.push(db.collection("remetentes").where("de", "==", uid).onSnapshot(q => {
+    parar.push(() => { bilheteOuvido.forEach(f => f()); bilheteOuvido.clear(); });
+    parar.push(ouvirTeimoso("bilhetes mandados", erro => db.collection("remetentes").where("de", "==", uid).onSnapshot(q => {
       const noite = inicioDaNoite().getTime();
       const meus = q.docs.map(d => ({ id: d.id, ...d.data() })).filter(x => !x.criado || ms(x.criado) >= noite);
       S.bilhetesMandados = meus.map(r => Object.assign(S.bilhetesMandados.find(x => x.id === r.id) || {}, r)).sort((a, b) => ms(b.criado) - ms(a.criado));
       meus.forEach(r => {
         if (bilheteOuvido.has(r.id)) return;
-        bilheteOuvido.set(r.id, db.doc("bilhetes/" + r.id).onSnapshot(d => {
+        bilheteOuvido.set(r.id, ouvirTeimoso("bilhete " + r.id, erro2 => db.doc("bilhetes/" + r.id).onSnapshot(d => {
           const m = S.bilhetesMandados.find(x => x.id === r.id); if (!m || !d.exists) return;
           Object.assign(m, { texto: d.data().texto, resposta: d.data().resposta, respondido: d.data().respondido, lido: d.data().lido });
           verCartas(); renderBadge();
-        }, () => {}));
+        }, erro2)));
       });
       renderBadge();
-    }, () => {}));
-    parar.push(db.doc("cotas/" + uid).onSnapshot(d => { S.cotaBilhete = d.exists ? d.data() : null; }, () => {}));
+    }, erro)));
+    parar.push(ouvirTeimoso("cota de bilhetes", erro => db.doc("cotas/" + uid).onSnapshot(d => { S.cotaBilhete = d.exists ? d.data() : null; renderBadge(); }, erro)));
 
     // Convites pro Encara ou Bebe: aparece na tela na hora, e fica contado no menu
     const convitesVistos = new Set();
@@ -3744,16 +3754,21 @@
       const motivo = motivoSuspeito(texto);
       if (motivo) { erroToast("Esse bilhete não passou no filtro (" + motivo.toLowerCase() + "). Escreve sem ofensa, link ou telefone."); return; }
       env.disabled = true; env.textContent = "Mandando…";
+      // Lê a conta da noite direto do servidor: a da memória pode estar velha e o banco recusaria o envio
+      let usadosAgora = usados;
+      try { const c = await db.doc("cotas/" + EU.uid).get({ source: "server" }); S.cotaBilhete = c.exists ? c.data() : null; usadosAgora = bilhetesUsados(); } catch (e) {}
+      if (usadosAgora >= BILHETES_POR_NOITE) { env.disabled = false; env.textContent = "Mandar bilhete"; erroToast("Tu já mandou " + BILHETES_POR_NOITE + " bilhetes hoje. Amanhã tem mais."); return; }
       const ref = db.collection("bilhetes").doc(), lote = db.batch();
       lote.set(ref, { para: p.id, texto, criado: agoraServidor(), resposta: null, respondido: null, lido: false });
       lote.set(db.doc("remetentes/" + ref.id), { de: EU.uid, deNome: EU.nome, para: p.id, paraNome: String(p.nome).slice(0, 20), criado: agoraServidor() });
-      lote.set(db.doc("cotas/" + EU.uid), { noite: noiteBilhete(), n: usados + 1 });
+      lote.set(db.doc("cotas/" + EU.uid), { noite: noiteBilhete(), n: usadosAgora + 1 });
       try {
         await lote.commit();
         folha([el("h4", "", "Bilhete entregue"), el("p", "", p.nome + " vai ver uma carta chegando no celular, sem saber que foi tu. Se responder, a resposta chega aqui pra ti."), bt("Ok", "sim", fecharFolha)]);
       } catch (e) {
         env.disabled = false; env.textContent = "Mandar bilhete";
-        erroToast(e && e.code === "permission-denied" ? "Não deu pra mandar. Confere se não tem ofensa no texto (ou as regras do banco precisam ser publicadas)." : "Não deu pra mandar agora. Tenta de novo.");
+        console.warn("[Na Tela] bilhete", e && e.code, e && e.message);
+        erroToast(e && e.code === "permission-denied" ? "O bilhete não foi. Pode ser que " + p.nome + " tenha te bloqueado, ou o texto tem algo que o filtro barra." : "O bilhete não foi (sem conexão?). Tenta de novo.");
       }
     });
     folha([el("h4", "", "Bilhete secreto pra " + p.nome),
