@@ -24,7 +24,7 @@
 <meta property="og:image" content="https://trela-telao.vercel.app/teste/icone-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&amp;display=swap">
-<link rel="stylesheet" href="estilo.css?v=202612191240">
+<link rel="stylesheet" href="estilo.css?v=202612192251">
 <style>
   /* ===== Abertura do Na Tela =====
      1) os cantos formam um quadrado com o ponto no meio  2) o quadro se abre e aparece "na tela"
@@ -1075,9 +1075,9 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
-<script src="config.js?v=202612191240"></script>
-<script src="marca.js?v=202612191240"></script>
-<script src="comum.js?v=202612191240"></script>
+<script src="config.js?v=202612192251"></script>
+<script src="marca.js?v=202612192251"></script>
+<script src="comum.js?v=202612192251"></script>
 <script>
   const $ = s => document.querySelector(s);
   const NOME_REACAO = { fogo: "Fogo", riso: "Risada", amor: "Amor" };
@@ -3783,11 +3783,11 @@
   function atalhoBilhete(nb) {
     const b = $("#blAtalho"); if (!b || !EU) return;
     const temGente = hojeNoBar().length > 0;
-    b.hidden = !nb && !temGente && !S.bilhetesRecebidos.length && !S.bilhetesMandados.length;
+    b.hidden = false;   // sempre na tela inicial (pedido do lennon: estava escondido demais)
     b.classList.toggle("novo", nb > 0);
     const resta = BILHETES_POR_NOITE - bilhetesUsados();
     $("#blAtalhoTit").textContent = nb ? (nb === 1 ? "Chegou um bilhete pra ti" : "Chegaram " + nb + " bilhetes pra ti") : "Bilhete secreto";
-    $("#blAtalhoTxt").textContent = nb ? "Toca pra ler" : resta > 0 ? "Manda pra alguém do bar sem dizer que foi tu · " + resta + " de " + BILHETES_POR_NOITE + " hoje" : "Tu já mandou os " + BILHETES_POR_NOITE + " de hoje · ver respostas";
+    $("#blAtalhoTxt").textContent = nb ? "Toca pra ler" : !temGente ? "Quando mais gente abrir o app no bar, tu pode mandar um sem dizer que foi tu" : resta > 0 ? "Manda pra alguém do bar sem dizer que foi tu · " + resta + " de " + BILHETES_POR_NOITE + " hoje" : "Tu já mandou os " + BILHETES_POR_NOITE + " de hoje · ver respostas";
   }
   $("#blAtalho").onclick = () => {
     if (bilhetesNovos() || BILHETES_POR_NOITE - bilhetesUsados() <= 0 || !hojeNoBar().length) { abrirBilhetes(); return; }
