@@ -51,13 +51,19 @@ module.exports = async (req, res) => {
       if (!ids.has(doc.id)) { apagados++; l.enviados++; l.apagados = (l.apagados || 0) + 1; }
     });
 
+    // Totais do período sem contar a mesma pessoa duas vezes
+    const de = new Set(), para = new Set();
+    Object.values(noites).forEach(l => { l._de.forEach(u => de.add(u)); l._para.forEach(u => para.add(u)); });
+    const todas = new Set([...de, ...para]);
     const saida = {};
     Object.keys(noites).sort().forEach(n => {
       const l = noites[n];
       saida[n] = { enviados: l.enviados, respondidos: l.respondidos, lidos: l.lidos, apagados: l.apagados || 0, pessoasQueMandaram: l._de.size, pessoasQueReceberam: l._para.size };
     });
     res.setHeader("Cache-Control", "no-store");
-    return res.status(200).json({ desde: new Date(desdeMs).toISOString(), total: Object.values(saida).reduce((s, l) => s + l.enviados, 0), apagados, noites: saida });
+    return res.status(200).json({ desde: new Date(desdeMs).toISOString(), total: Object.values(saida).reduce((s, l) => s + l.enviados, 0), apagados,
+      pessoasDiferentes: todas.size, pessoasQueMandaram: de.size, pessoasQueReceberam: para.size,
+      mandaramEReceberam: [...de].filter(u => para.has(u)).length, noites: saida });
   } catch (e) {
     return res.status(e.status || 500).json({ erro: String(e.message || e) });
   }
