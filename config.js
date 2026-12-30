@@ -13,9 +13,9 @@ window.FIREBASE_CONFIG = {
 
 // Marca "feito por Na Tela" no rodapé das telas (app, balcão, menu da equipe e telão).
 // Cada contato vira um botão. No telão aparece só o primeiro (sem link).
-// Sem contato por enquanto (rodapé mostra só "feito por Na Tela"). Pra voltar, coloque itens assim:
+// Lista vazia = rodapé mostra só "feito por Na Tela". Outro contato entra assim:
 // { texto: "WhatsApp (00) 00000-0000", link: "https://wa.me/5500000000000" }
-window.CONTATO_LENNON = [];
+window.CONTATO_LENNON = [{ texto: "@natela.app", link: "https://www.instagram.com/natela.app/" }];
 
 // Quanto tempo cada recado fica no telão (em segundos)
 window.TEMPO_POR_RECADO = 8;
