@@ -25,6 +25,17 @@ async function montarAvisos(db, uid, pedido) {
     const outro = membros.find(x => x !== uid);
     return [{ para: outro, titulo: await nomeDe(uid), texto: m.fotoId ? "Mandou uma foto. Abre o Trela pra ver." : corta(m.texto, 110), caminho: "", tag: "chat-" + par, chave: "msg_" + id }];
   }
+  if (tipo === "bilhete" || tipo === "bilheteResposta") {   // bilhete secreto: o aviso nunca diz quem mandou nem mostra o texto
+    if (!id) return [];
+    const [b, r] = await Promise.all([ler("bilhetes/" + id), ler("remetentes/" + id)]);
+    if (!b || !r) return [];
+    if (tipo === "bilhete") {
+      if (r.de !== uid) return [];
+      return [{ para: b.para, titulo: "Chegou um bilhete secreto", texto: "Alguém do bar te escreveu. Toca pra ler.", caminho: "", tag: "bilhete-" + id, chave: "bilhete_" + id }];
+    }
+    if (b.para !== uid || !b.resposta) return [];
+    return [{ para: r.de, titulo: "Responderam teu bilhete", texto: "Toca pra ler a resposta.", caminho: "", tag: "resposta-" + id, chave: "bilhete_resposta_" + id }];
+  }
   if (tipo === "drink") {
     const d = id && await ler("drinks/" + id); if (!d) return [];
     if (d.status === "enviado" && d.de === uid)

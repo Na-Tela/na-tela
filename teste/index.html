@@ -1075,9 +1075,9 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
-<script src="config.js?v=202612192251"></script>
+<script src="config.js?v=202612301540"></script>
 <script src="marca.js?v=202612192251"></script>
-<script src="comum.js?v=202612301530"></script>
+<script src="comum.js?v=202612301540"></script>
 <script>
   const $ = s => document.querySelector(s);
   const NOME_REACAO = { fogo: "Fogo", riso: "Risada", amor: "Amor" };
@@ -1166,7 +1166,7 @@
     pushToken = tok; guardado.salvar("natela-push-token", tok);
   }
   async function ativarPush() {
-    if (ehIOS) return false;   // iPhone: fica só no sino
+    if (ehIOS && !pushPossivel()) { passosIphone(); return false; }   // iPhone: só funciona aberto pelo ícone da Tela de Início
     if (!pushPossivel()) { erroToast("Esse navegador não aceita notificações. Tenta pelo Chrome."); return false; }
     if (notifBloqueada()) { comoLiberar(); return false; }
     const perm = await Notification.requestPermission();
@@ -1189,14 +1189,31 @@
   function desenharPush() {
     const fx = $("#pushFaixa");
     if (fx) {
-      fx.hidden = !EU || ehIOS || !pushConfigurado() || pushLigado();
-      $("#pushFaixaTxt").textContent = notifBloqueada() ? "Notificações bloqueadas: toca pra ver como liberar" : "Ativar notificações";
+      fx.hidden = !EU || !pushConfigurado() || pushLigado();
+      $("#pushFaixaTxt").textContent = notifBloqueada() ? "Notificações bloqueadas: toca pra ver como liberar" : ehIOS && !instalado() ? "Receber avisos no iPhone: vê como" : "Ativar notificações";
     }
   }
-  // Toque na faixa: ativa direto (bloqueada: mostra como liberar). No iPhone a faixa nem aparece: lá é só o sino.
+  // Toque na faixa: ativa direto (bloqueada: mostra como liberar). No iPhone fora do ícone da Tela de Início, mostra o passo a passo.
+  // iPhone: a Apple só deixa avisar quem abre o app pelo ícone da Tela de Início (iOS 16.4 ou mais novo)
+  function passosIphone(depois) {
+    const fechar = () => { fecharFolha(); if (depois) depois(); };
+    if (instalado()) {
+      folha([el("h4", "", "Teu iPhone precisa atualizar"), el("p", "", "Os avisos funcionam do iOS 16.4 pra cima. Atualiza em Ajustes → Geral → Atualização de Software. Enquanto isso, tudo aparece aqui no app."), bt("Entendi", "sim", fechar)]);
+      return;
+    }
+    const passos = el("ol", "passos-ios");
+    ["Toca em <b>Compartilhar</b> (o quadrado com a seta pra cima). Se não aparecer, toca antes nos <b>três pontinhos</b>.",
+      "Escolhe <b>Adicionar à Tela de Início</b> e confirma. Se perguntar, deixa ligado <b>Abrir como app</b>.",
+      "Abre o Na Tela pelo <b>ícone novo</b> e entra de novo na tua conta.",
+      "Toca em <b>Ativar notificações</b> e em <b>Permitir</b>."
+    ].forEach(t => { const li = el("li"); li.innerHTML = t; passos.append(li); });
+    folha([el("h4", "", "Recebe avisos no iPhone"), el("p", "", "Bilhete secreto, match, drink e mensagem chegam no teu celular mesmo com o app fechado. No iPhone, só funciona pelo ícone na Tela de Início:"), passos,
+      el("p", "nota-s", "Abriu por dentro do Instagram ou de outro app? Abre o link no Safari antes."), bt("Entendi", "sim", fechar)]);
+  }
   function comoLiberar() {
     const passos = el("ol", "passos-ios");
-    (instalado()
+    (ehIOS ? ["Abre os <b>Ajustes</b> do iPhone.", "Toca em <b>Notificações</b> e procura <b>Na Tela</b> na lista.", "Liga <b>Permitir Notificações</b>.", "Volta pro Na Tela: a faixa some quando estiver ligado."]
+      : instalado()
       ? ["Segura o dedo no ícone do Na Tela na tela do celular.", "Toca em <b>Informações do app</b> (ou no ⓘ).", "Vai em <b>Notificações</b> e liga.", "Volta pro Na Tela: a faixa some quando estiver ligado."]
       : ["Toca no <b>cadeado</b> (ou nos três pontinhos) ao lado do endereço do site.", "Vai em <b>Permissões</b> ou <b>Configurações do site</b>.", "Em <b>Notificações</b>, escolhe <b>Permitir</b>.", "Recarrega a página e toca de novo em <b>Ativar notificações</b>."]
     ).forEach(t => { const li = el("li"); li.innerHTML = t; passos.append(li); });
@@ -1218,15 +1235,21 @@
   });
   function janelaPush(depois, tentativa) {
     const seguir = () => { if (depois) depois(); };
-    if (!EU || ehIOS || !pushConfigurado() || pushLigado() || ("Notification" in window && Notification.permission === "granted")) return seguir();   // iPhone: sem notificação no celular, só o sino
+    if (!EU || !pushConfigurado() || pushLigado() || ("Notification" in window && Notification.permission === "granted")) return seguir();
     // outra janela aberta (convite de drink, match...): espera ela fechar e aparece depois
     if (!$("#veu").hidden) { if ((tentativa || 0) < 40) setTimeout(() => janelaPush(depois, (tentativa || 0) + 1), 3000); return; }
     if (pushDispensadoAgora) return seguir();
+    // iPhone sem como ativar aqui: mostra o passo a passo, uma vez por noite (a faixa continua lá)
+    if (ehIOS && !pushPossivel()) {
+      if (guardado.ler("natela-iphone-perguntado", "") === chaveNoite()) return seguir();
+      guardado.salvar("natela-iphone-perguntado", chaveNoite()); pushDispensadoAgora = true;
+      return passosIphone(depois);
+    }
     pushDispensadoAgora = true;   // "Agora não" vale só até a próxima vez que abrir o app
     const bloq = notifBloqueada();
     const ic = el("div", "push-ic"); ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
     const lista = el("ul", "push-lista");
-    ["Tua vez no karaokê", "Convite de drink, e a resposta do teu", "Quem tem interesse em ti, e quando dá match", "Mensagens e pedidos de amizade", "Curtidas e quando te marcam", "Convite pro Encara ou Bebe"].forEach(t => lista.append(el("li", "", t)));
+    ["Bilhete secreto, e a resposta do teu", "Tua vez no karaokê", "Convite de drink, e a resposta do teu", "Quem tem interesse em ti, e quando dá match", "Mensagens e pedidos de amizade", "Curtidas e quando te marcam", "Convite pro Encara ou Bebe"].forEach(t => lista.append(el("li", "", t)));
     const nao = () => { fecharFolha(); seguir(); };
     const itens = [ic, el("h4", "", "Fica sabendo na hora, mesmo com o Na Tela fechado"), el("p", "", "Com as notificações ligadas, o celular te avisa de:"), lista,
       el("p", "push-nota", "E de vez em quando uma dica do que dá pra fazer no app. Dá pra desligar quando quiser nas configurações do celular.")];
@@ -1745,7 +1768,7 @@
     const chamarDicas = () => auth.currentUser && auth.currentUser.getIdToken().then(t => fetch("/api/dicas", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ base: BASE_APP }) })).catch(() => {});
     const tDicas = setInterval(chamarDicas, 10 * 60 * 1000); setTimeout(chamarDicas, 90 * 1000); parar.push(() => clearInterval(tDicas));
     // Notificações no celular: cartão de convite e token sempre em dia
-    setTimeout(() => { if (!ehIOS && pushPossivel() && Notification.permission === "granted") pegarToken().then(desenharPush).catch(() => {}); desenharPush(); }, 1500);
+    setTimeout(() => { if (pushPossivel() && Notification.permission === "granted") pegarToken().then(desenharPush).catch(() => {}); desenharPush(); }, 1500);
 
     // Tenho interesse: os meus interesses e os matches
     parar.push(db.collection("interesses").where("de", "==", uid).onSnapshot(q => {
@@ -3764,6 +3787,7 @@
       lote.set(db.doc("cotas/" + EU.uid), { noite: noiteBilhete(), n: usadosAgora + 1 });
       try {
         await lote.commit();
+        avisarCelular({ tipo: "bilhete", id: ref.id });   // o aviso não diz quem mandou
         folha([el("h4", "", "Bilhete entregue"), el("p", "", p.nome + " vai ver uma carta chegando no celular, sem saber que foi tu. Se responder, a resposta chega aqui pra ti."), bt("Ok", "sim", fecharFolha)]);
       } catch (e) {
         env.disabled = false; env.textContent = "Mandar bilhete";
@@ -3846,7 +3870,7 @@
         const motivo = motivoSuspeito(texto);
         if (motivo) { erroToast("Essa resposta não passou no filtro (" + motivo.toLowerCase() + "). Escreve sem ofensa, link ou telefone."); return; }
         env.disabled = true; env.textContent = "Mandando…";
-        try { await db.doc("bilhetes/" + id).update({ lido: true, resposta: texto, respondido: agoraServidor() }); toast(EU.uid, "Resposta enviada. Só quem mandou o bilhete vai ler."); fecharFolha(); }
+        try { await db.doc("bilhetes/" + id).update({ lido: true, resposta: texto, respondido: agoraServidor() }); avisarCelular({ tipo: "bilheteResposta", id }); toast(EU.uid, "Resposta enviada. Só quem mandou o bilhete vai ler."); fecharFolha(); }
         catch (e) { env.disabled = false; env.textContent = "Mandar resposta"; erroToast("Não deu pra responder agora. Tenta de novo."); }
       });
       itens.push(campo, el("p", "nota-s", "Tu pode responder uma vez. Quem mandou lê a tua resposta."), env);
