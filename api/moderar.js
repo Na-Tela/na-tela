@@ -10,7 +10,7 @@
 // Precisa da FIREBASE_SERVICE_ACCOUNT no Vercel (a mesma do /api/avisar) e da Cloud Vision API
 // ativada no projeto trela-telao do Google Cloud. Opcional: VISION_API_KEY, se preferir usar uma chave.
 // No /teste o banco é o do projeto de teste, mas o Vision usa a chave do Oficial (só classifica a imagem).
-const { autenticar } = require("./_firebase.js");
+const { autenticar, suspensa } = require("./_firebase.js");
 
 // Liga/desliga o Cloud Vision. Desligado: foto vai direto pro telão (a legenda continua no filtro).
 const FILTRO_FOTO_LIGADO = process.env.FILTRO_FOTO === "ligado";
@@ -86,7 +86,7 @@ async function moderar(adm, db, uid, pedido, classificar, agora) {
   if (!fotoId || fotoId.includes("/") || texto.length > 80) return { status: 400, corpo: { erro: "pedido inválido" } };
 
   const [susp, perfil, foto] = await Promise.all([db.doc("suspensos/" + uid).get(), db.doc("usuarios/" + uid).get(), db.doc("fotos/" + fotoId).get()]);
-  if (susp.exists) return { status: 403, corpo: { erro: "conta suspensa" } };
+  if (suspensa(susp, agora)) return { status: 403, corpo: { erro: "conta suspensa" } };
   const nome = perfil.exists ? String(perfil.data().nome || "").slice(0, 20) : "";
   if (!nome) return { status: 403, corpo: { erro: "perfil não encontrado" } };
   const dados = foto.exists ? foto.data() : null;

@@ -1544,15 +1544,24 @@
     });
   }
 
+  // Suspensão com prazo ("ate") acaba sozinha; sem prazo vale até a equipe reativar
+  let voltaSusp = null;
+  const contaSuspensa = d => d.exists && (!d.data().ate || ms(d.data().ate) > Date.now());
   auth.onAuthStateChanged(async u => {
+    clearTimeout(voltaSusp);
     parar.forEach(f => f()); parar = []; clearInterval(batida);
     if (!u) { EU = null; pilha = []; ir("tLogin"); return; }
     carregando("Entrando…");
     try {
       const ref = db.doc("usuarios/" + u.uid);
       const [susp, s] = await Promise.all([db.doc("suspensos/" + u.uid).get(), ref.get()]);
-      if (susp.exists) {
-        folha([el("h4", "", "Conta suspensa"), el("p", "", "A equipe do bar suspendeu tua conta. Fala com alguém no balcão."), bt("Ok", "sim", () => { fecharFolha(); auth.signOut(); })], true);
+      if (contaSuspensa(susp)) {
+        const ate = susp.data().ate;
+        // Com prazo, a pessoa continua logada e volta sozinha na hora marcada
+        if (ate) {
+          folha([el("h4", "", "Conta suspensa até " + horaDe(ate)), el("p", "", "A equipe do bar pausou tua conta por um tempo. Dá pra voltar às " + horaDe(ate) + ". Qualquer dúvida, fala com alguém no balcão."), bt("Tentar de novo", "sim", () => location.reload())], true);
+          clearTimeout(voltaSusp); voltaSusp = setTimeout(() => location.reload(), Math.max(1000, ms(ate) - Date.now() + 1500));
+        } else folha([el("h4", "", "Conta suspensa"), el("p", "", "A equipe do bar suspendeu tua conta. Fala com alguém no balcão."), bt("Ok", "sim", () => { fecharFolha(); auth.signOut(); })], true);
         return;
       }
       let nome, cor = corDe(u.uid);
@@ -1563,6 +1572,8 @@
       } else { nome = s.data().nome; cor = s.data().cor || cor; }
       EU = { uid: u.uid, nome, cor, fotoV: s.exists ? s.data().fotoV || null : null, aberto: s.exists ? s.data().aberto || null : null, sinal: s.exists ? s.data().sinal || null : null, sinalEm: s.exists ? s.data().sinalEm || null : null };
       iniciarApp();
+      // Suspensa com o app aberto: recarrega e cai no aviso acima
+      parar.push(db.doc("suspensos/" + u.uid).onSnapshot(d => { if (contaSuspensa(d)) location.reload(); }, () => {}));
     } catch (e) {
       folha([el("h4", "", "Não deu pra carregar"), el("p", "", "Confere a internet e tenta de novo."), bt("Tentar de novo", "sim", () => location.reload())], true);
     }
