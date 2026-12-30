@@ -179,6 +179,13 @@
   .cartela-g img,.cartela-g .falta{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
   .cartela-g .falta{display:grid;place-items:center;color:var(--muted);font-size:12px}
   .cartela-g figcaption{font-size:11px;color:var(--muted);line-height:1.25}
+  .susp-op{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .susp-op button,.susp-pe button{border-radius:10px;padding:13px 10px;font:700 14px/1.1 var(--f-body);text-transform:none;letter-spacing:0;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
+  .susp-op button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+  .susp-pe{display:flex;gap:8px}.susp-pe button{flex:1}
+  .susp-pe .perigo{background:var(--laranja);border-color:var(--laranja);color:#1a0b05}
+  .susp-pe button:disabled{opacity:.5;cursor:default}
+  .cartela-cx p{margin:0;font-size:14px;color:var(--muted)}
   @media (max-width:960px){.acoes-grade{grid-template-columns:minmax(0,1fr)}}
   @media (max-width:960px){.cols{grid-template-columns:minmax(0,1fr)}}
   @media (max-width:700px){
@@ -417,6 +424,7 @@
     <div class="g-pc">
       <p class="g-sep">A casa</p>
       <a href="cardapio" class="g-link">Cardápio</a>
+      <a href="resumo" class="g-link">Resumo da noite</a>
       <a href="reservas" class="g-link">Reservas</a>
       <a href="agenda" class="g-link">Agenda</a>
       <a href="bar#tituloTv" class="g-link">Conectar uma TV</a>
@@ -672,6 +680,7 @@
       <div class="o-telao" data-em="telao agora-pc" id="secTelao"><h3>No telão agora</h3><div class="lista" id="telao"></div></div>
     </div>
     <section class="g-casa" data-em="casa" aria-label="A casa">
+      <a href="resumo"><b>Resumo da noite</b><span>Quantas pessoas, posts e drinks a noite teve</span></a>
       <a href="cardapio"><b>Cardápio</b><span>Produtos, preços e o que acabou</span></a>
       <a href="reservas"><b>Reservas</b><span>Quem vem hoje e nos próximos dias</span></a>
       <a href="agenda"><b>Agenda</b><span>As próximas noites, com foto</span></a>
@@ -866,6 +875,7 @@
     const a = el("div", "acoes");
     if (noTelao) {
       a.append(botao("Tirar do telão", "", async () => { await doc.ref.delete(); if (r.fotoId) db.doc("fotos/" + r.fotoId).delete().catch(() => {}); }));
+      if (r.autor && r.tipo !== "bar") a.append(botao("Suspender", "perigo", () => janelaSuspender(r)));
       if (r.tipo === "bar" && r.repetir) a.append(botao("Parar de repetir", "", () => doc.ref.update({ repetir: false })));
     } else {
       a.append(botao("Mostrar", "sim", async ev => {
@@ -894,6 +904,47 @@
     }
     c.append(meta, a);
     return c;
+  }
+
+  // ---- Suspender direto do post: escolhe o tempo, tira os posts da noite e a conta volta sozinha ----
+  const TEMPOS_SUSP = [["15 minutos", 15], ["30 minutos", 30], ["1 hora", 60], ["2 horas", 120], ["4 horas", 240], ["Até as 6h", 0]];
+  const fimDaNoite = () => { const f = inicioDaNoite(); f.setDate(f.getDate() + 1); return f; };
+  function janelaSuspender(r) {
+    const volta = document.activeElement, nome = r.nome || "essa pessoa";
+    let min = 30;
+    const fundo = el("div", "cartela-ver"), cx = el("div", "cartela-cx");
+    cx.setAttribute("role", "dialog"); cx.setAttribute("aria-modal", "true"); cx.setAttribute("aria-label", "Suspender " + nome);
+    const fechar = () => { document.removeEventListener("keydown", tecla); fundo.remove(); if (volta && volta.isConnected) volta.focus(); };
+    const tecla = e => { if (e.key === "Escape") fechar(); };
+    const op = el("div", "susp-op"), aviso = el("p"); aviso.setAttribute("role", "status");
+    const ate = () => min ? new Date(Date.now() + min * 60000) : fimDaNoite();
+    const pintar = () => {
+      op.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", String(TEMPOS_SUSP[i][1] === min)));
+      aviso.style.color = ""; aviso.textContent = "Volta sozinha às " + ate().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + ".";
+    };
+    TEMPOS_SUSP.forEach(([t, m]) => op.append(botao(t, "", () => { min = m; pintar(); })));
+    const ok = botao("Suspender e tirar os posts", "perigo", async () => {
+      ok.disabled = true; aviso.style.color = ""; aviso.textContent = "Suspendendo…";
+      try {
+        await db.doc("suspensos/" + r.autor).set({ nome, motivo: String(r.texto || "Post no telão").slice(0, 200), criado: agoraServidor(), ate: FS.Timestamp.fromDate(ate()) });
+      } catch (e) { ok.disabled = false; aviso.style.color = "var(--laranja)"; aviso.textContent = "Não deu pra suspender. Tenta de novo."; return; }
+      try { await tirarPostsDe(r.autor); fechar(); }
+      catch (e) { ok.disabled = false; ok.textContent = "Tentar tirar os posts"; aviso.style.color = "var(--laranja)"; aviso.textContent = "A conta foi suspensa, mas nem todos os posts saíram. Tenta de novo."; }
+    });
+    const pe = el("div", "susp-pe"); pe.append(botao("Cancelar", "", fechar), ok);
+    cx.append(el("h3", "", "Suspender " + nome), el("p", "", "Os posts dessa pessoa nesta noite saem do telão e do Rolou hoje. Enquanto durar, ela não posta, não comenta e não conversa."), op, aviso, pe);
+    fundo.append(cx); fundo.onclick = e => { if (e.target === fundo) fechar(); };
+    document.addEventListener("keydown", tecla); document.body.append(fundo); pintar(); op.children[1].focus();
+  }
+  // Tira do telão tudo o que a pessoa postou nesta noite (post, foto e vaga no concurso)
+  async function tirarPostsDe(uid) {
+    const refs = [];
+    postsNoite.filter(p => p.autor === uid && !p.demo).forEach(p => {
+      refs.push(db.doc("telao/" + p.id));
+      if (p.fotoId) refs.push(db.doc("fotos/" + p.fotoId));
+      if (p.vaga) refs.push(db.doc("concorrentes/" + p.vaga));
+    });
+    for (let i = 0; i < refs.length; i += 400) { const b = db.batch(); refs.slice(i, i + 400).forEach(x => b.delete(x)); await b.commit(); }
   }
 
   // Foto que o filtro barrou: não aparece e pausa as fotos da pessoa até as 6h.
@@ -1007,11 +1058,19 @@
     a.append(botao("Arquivar", "", () => doc.ref.delete()));
     c.append(a); return c;
   }
+  // Prazo vencido sai da lista e é apagado
+  let suspDocs = [];
+  function desenharSuspensos() {
+    const venceu = d => d.data().ate && ms(d.data().ate) <= Date.now();
+    suspDocs.filter(venceu).forEach(d => d.ref.delete().catch(() => {}));
+    suspDocs = suspDocs.filter(d => !venceu(d));
+    lista($("suspensos"), suspDocs.map(cartaoSuspenso), "Ninguém suspenso.");
+  }
   function cartaoSuspenso(doc) {
     const d = doc.data();
     const c = el("div", "card"); c.style.setProperty("--c", "var(--muted)");
     c.append(el("p", "", d.nome || "Conta"));
-    const meta = el("div", "meta"); meta.append(el("span", "", "Suspensa às " + horaDe(d.criado))); c.append(meta);
+    const meta = el("div", "meta"); meta.append(el("span", "", "Suspensa às " + horaDe(d.criado)), el("span", "", d.ate ? "Volta às " + horaDe(d.ate) : "Sem prazo")); c.append(meta);
     const a = el("div", "acoes"); a.append(botao("Reativar", "", () => doc.ref.delete())); c.append(a);
     return c;
   }
@@ -1434,8 +1493,9 @@
       denDocs = s.docs; desenharDenuncias();
     }, () => {}));
     parar.push(db.collection("suspensos").orderBy("criado", "desc").limit(30).onSnapshot(s => {
-      lista($("suspensos"), s.docs.map(cartaoSuspenso), "Ninguém suspenso.");
+      suspDocs = s.docs; desenharSuspensos();
     }, () => {}));
+    const relSusp = setInterval(desenharSuspensos, 30000); parar.push(() => clearInterval(relSusp));
 
     // =================== AÇÕES ESPECIAIS ===================
     iniciarAcoes();

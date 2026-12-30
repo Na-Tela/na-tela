@@ -105,6 +105,8 @@ Esse mesmo usuário e senha abrem o **telão**. Pra mais alguém da equipe, cria
 - **Pra decidir**: o que o filtro achou suspeito (recados, legendas e comentários), com o motivo. **Mostrar** ou **Descartar**.
 - **Denúncias**: quando alguém denuncia uma conversa, aparece **só a última mensagem** da pessoa denunciada. O resto da conversa continua privado. **Suspender** bloqueia a conta de postar, comentar, conversar e adicionar amigos.
 - **Contas suspensas**: dá pra **Reativar**.
+- **Suspender pelo post** (só no /teste por enquanto): em "No telão agora", **Suspender** tira os posts da pessoa na noite e pausa a conta de 15 minutos até as 6h. A conta volta sozinha na hora marcada (campo `ate` em `/suspensos`; precisa do `firestore.rules` publicado).
+- **Resumo da noite** (só no /teste por enquanto): `/teste/resumo` mostra pessoas, posts e drinks da noite e das 7 anteriores. Quem conta é o `api/resumo.js`, que guarda só números em `/resumos/{noite}` e fecha a noite sozinho entre 5h e 6h (`vercel.json`). Pra levar pro Oficial, põe `"oficial"` em `FECHAR`.
 - **No telão**: tudo na rotação, com **Tirar do telão**.
 - **Limite do telão**: só os **10 recados/fotos mais recentes da galera** giram na TV. Quando chega o 11º, o mais antigo sai da rotação (continua no feed do app). Os recados do Trela não contam nesse limite. Pra mudar o número: `MAX_GALERA` no `telao.html`.
 

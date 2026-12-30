@@ -5,7 +5,7 @@
 //
 // Precisa da variável FIREBASE_SERVICE_ACCOUNT no Vercel (o JSON da conta de serviço do Firebase do Oficial)
 // e da FIREBASE_SERVICE_ACCOUNT_TESTE (a do projeto do /teste). Quem escolhe é o api/_firebase.js.
-const { autenticar, pushLiberado } = require("./_firebase.js");
+const { autenticar, pushLiberado, suspensa } = require("./_firebase.js");
 
 const corta = (t, n) => { t = String(t || ""); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
 const BASES = ["/", "/teste/"];
@@ -203,7 +203,7 @@ module.exports = async (req, res) => {
   try {
     const db = adm.firestore();
     const susp = await db.doc("suspensos/" + uid).get();
-    if (susp.exists) return res.status(403).json({ erro: "conta suspensa" });
+    if (suspensa(susp)) return res.status(403).json({ erro: "conta suspensa" });
     if (pedido.tipo === "geral") { const g = await avisoGeral(adm, db, uid, pedido, base); return res.status(g.status).json(g.corpo); }
     const avisos = await montarAvisos(db, uid, pedido);
     let enviados = 0;

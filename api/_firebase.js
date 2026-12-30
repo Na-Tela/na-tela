@@ -95,7 +95,14 @@ function pushLiberado(adm, base) {
   return true;   // teste e emulador: só existem aparelhos de teste
 }
 
+// Conta suspensa pela equipe? Com prazo ("ate"), vale só até a hora marcada (igual ao firestore.rules)
+function suspensa(doc, agora) {
+  if (!doc.exists) return false;
+  const ate = doc.data().ate;
+  return !(ate && ate.toMillis) || ate.toMillis() > (agora || Date.now());
+}
+
 // Pra o cron e o GET de status, que não têm conta de quem chama: sempre o Oficial
 function oficial() { return embrulhar(appDe("oficial"), "oficial"); }
 
-module.exports = { autenticar, pushLiberado, oficial, projetoDoToken, ambienteDoToken, embrulhar, appDe, noEmulador };
+module.exports = { suspensa, autenticar, pushLiberado, oficial, projetoDoToken, ambienteDoToken, embrulhar, appDe, noEmulador };

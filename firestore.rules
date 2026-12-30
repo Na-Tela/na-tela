@@ -12,7 +12,12 @@ service cloud.firestore {
     // Pessoa de verdade (Google ou e-mail), não a TV
     function pessoa() { return logado() && !anonimo(); }
     // Conta ativa: pessoa logada e não suspensa pela equipe
-    function ativo() { return pessoa() && !exists(/databases/$(database)/documents/suspensos/$(eu())); }
+    function ativo() { return pessoa() && !suspenso(); }
+    // Suspensão com prazo (campo "ate") acaba sozinha na hora marcada; sem "ate" vale até a equipe reativar
+    function suspenso() {
+      let s = /databases/$(database)/documents/suspensos/$(eu());
+      return exists(s) && (get(s).data.get('ate', null) == null || get(s).data.ate > request.time);
+    }
     // TV pareada pela equipe (conta anônima liberada em /telas)
     function tela() { return logado() && exists(/databases/$(database)/documents/telas/$(eu())); }
 
