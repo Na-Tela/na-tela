@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Telão · Na Tela</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="estilo.css?v=202612192251">
+<link rel="stylesheet" href="estilo.css?v=202612302042">
 <style>
   html,body{height:100%;overflow:hidden;background:#09060d;margin:0}
   /* --u = 1% da largura do telão (16:9). O JS ajusta; este é só o valor inicial. */
@@ -432,11 +432,11 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="config.js?v=202612192251"></script>
+<script src="config.js?v=202612302042"></script>
 <script>window.SESSAO_EQUIPE = true;</script>
-<script src="marca.js?v=202612192251"></script>
-<script src="comum.js?v=202612192251"></script>
-<script src="equipe.js?v=202612192251"></script>
+<script src="marca.js?v=202612302042"></script>
+<script src="comum.js?v=202612302042"></script>
+<script src="equipe.js?v=202612302042"></script>
 <script>
   // Escrito sem recursos novos de JavaScript pra rodar em navegador de Smart TV
   const $ = id => document.getElementById(id);
@@ -926,7 +926,7 @@
     fundoCor(null); palco.className = "palco entra evento dica";
     palco.style.setProperty("--c", d.cor);
     const ic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d.ic + "</svg>";
-    palco.innerHTML = '<div class="ev-tv"><div class="ev-cab"><span class="ev-ic">' + ic + '</span><div><small>Dica do app do Na Tela</small><h2' + (d.titulo.length > 30 ? ' class="longo"' : "") + ">" + escHtml(d.titulo) + "</h2></div></div>" +
+    palco.innerHTML = '<div class="ev-tv"><div class="ev-cab"><span class="ev-ic">' + ic + '</span><div><small>' + escHtml(d.selo || "Dica do app do Na Tela") + '</small><h2' + (d.titulo.length > 30 ? ' class="longo"' : "") + ">" + escHtml(d.titulo) + "</h2></div></div>" +
       '<div class="ev-corpo"><p class="ev-grande dica-txt">' + escHtml(d.texto) + '</p></div><p class="ev-cta">Ainda não tem o app? Aponta a câmera pro <b>QR code</b> aqui do lado</p></div>';
   }
   function atualizarEventoNaTela() {

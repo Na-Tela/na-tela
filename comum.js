@@ -121,6 +121,8 @@ function msAteVirada() {
 // ---------- Dicas do app (telão; o servidor das notificações tem a mesma lista em api/avisar.js) ----------
 // precisaCardapio: só aparece quando a equipe já cadastrou algum produto no cardápio.
 var DICAS_APP = [
+  // "bilhete" é a chamada principal: o telão mostra ela uma vez sim, uma não (ver dicasDoApp)
+  { k: "bilhete", selo: "Bilhete secreto", titulo: "Manda sem dizer teu nome", texto: "Escolhe alguém do bar no app e manda um bilhete. A pessoa lê, mas não sabe que foi tu.", ic: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>', cor: "#ffc94d" },
   { k: "crush", titulo: "Tá de olho em alguém?", texto: "Marca \"Tenho interesse\" em Quem tá no bar, no app. A pessoa fica sabendo e, se marcar de volta, dá match.", ic: '<path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5h2c.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/>', cor: "#ff3fa4" },
   { k: "drink", precisaCardapio: true, titulo: "Quer oferecer um drink pra alguém?", texto: "Manda o convite pelo app. Se a pessoa aceitar, tu pega no balcão.", ic: '<path d="M6 4h12l-1.5 15a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8z"/><path d="M6.5 9h11"/>', cor: "#ff7a2e" },
   { k: "anel", titulo: "Como tá tua sinaleira?", texto: "Toca nas três luzes do lado do sino: verde chega junto, amarelo depende, vermelho só curtindo.", ic: '<rect x="8" y="2.5" width="8" height="19" rx="3"/><circle cx="12" cy="7" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="17" r="1.6"/>', cor: "#3ddc97" },
@@ -128,7 +130,12 @@ var DICAS_APP = [
   { k: "cardapio", precisaCardapio: true, titulo: "O cardápio do bar tá no app", texto: "Com os preços de 500 e 700 ml.", ic: '<path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6M9 10.5h4"/>', cor: "#a95cf2" },
   { k: "notificacoes", titulo: "Fica sabendo na hora", texto: "Recebe aviso no celular de mensagem, drink e da tua vez no karaokê. O app pergunta quando tu entra.", ic: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>', cor: "#3ddc97" }
 ];
-function dicasDoApp(temCardapio) { return DICAS_APP.filter(function (d) { return !d.precisaCardapio || temCardapio; }); }
+// Ordem do telão: bilhete, outra dica, bilhete, outra dica...
+function dicasDoApp(temCardapio) {
+  var bilhete = DICAS_APP.filter(function (d) { return d.k === "bilhete"; })[0], lista = [];
+  DICAS_APP.forEach(function (d) { if (d !== bilhete && (!d.precisaCardapio || temCardapio)) lista.push(bilhete, d); });
+  return lista;
+}
 
 // Ações especiais: o que foi ligado antes da virada (6h) conta como desligado.
 // Assim nada fica ligado de uma noite pra outra, mesmo sem ninguém desligar.
