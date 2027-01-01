@@ -351,6 +351,16 @@
   .ev-op i{position:absolute;top:0;left:0;bottom:0;background:rgba(169,92,242,.28);transition:width .4s}
   .ev-op span,.ev-op b{position:relative}
   .ev-op.meu{border-color:var(--lilas);box-shadow:0 0 0 1px var(--lilas) inset}
+  #eventoScroll .bt:disabled{opacity:.5;cursor:default}
+  .sol-ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .sol-op{min-height:48px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);font:600 15px/1.2 var(--f-body);cursor:pointer}
+  .sol-op[aria-pressed=true]{border-color:#ff6f91;box-shadow:0 0 0 1px #ff6f91 inset}
+  .sol-quem{align-items:center;text-align:center}
+  .sol-quem h3{margin:0;font:700 22px/1.15 "Inter Tight",var(--f-body)}
+  .sol-comum{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+  .sol-comum span{border:1px solid #ff6f91;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+  .sol-assunto{margin:0;font:600 18px/1.35 var(--f-body)}
+  .sol-pe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .ev-relogio{text-align:center;font:400 64px/1 var(--f-display);font-variant-numeric:tabular-nums;color:#ffd166;padding:10px 0}
 
   .roleta-card{background:radial-gradient(90% 120% at 50% 0%,rgba(61,220,151,.18),transparent 70%),var(--panel);border:1px solid var(--ok);border-radius:18px;padding:20px 18px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
@@ -1077,7 +1087,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 <script src="config.js?v=202612301540"></script>
 <script src="marca.js?v=202612192251"></script>
-<script src="comum.js?v=202612301540"></script>
+<script src="comum.js?v=202701011414"></script>
 <script>
   const $ = s => document.querySelector(s);
   const NOME_REACAO = { fogo: "Fogo", riso: "Risada", amor: "Amor" };
@@ -1996,6 +2006,7 @@
   async function excluirConta(u) {
     const uid = u.uid;
     parar.forEach(f => f()); parar = []; clearInterval(batida);
+    await chamarSolteiros({ acao: "sair" });
     const apagarTudo = async consulta => { const s = await consulta.get().catch(() => null); if (s) await Promise.all(s.docs.map(d => d.ref.delete().catch(() => {}))); };
     await Promise.all([
       apagarTudo(db.collection("amizades").where("membros", "array-contains", uid)),
@@ -2271,9 +2282,11 @@
     bingo: { cor: "#ff8fc2", rotulo: "Missões da noite", ic: SVG('<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/>'),
       titulo: c => "9 missões, cada uma é uma foto", resumo: c => { const m = minhaCartela(); return m && m.fechou ? "Tu fechou a cartela!" : (m ? (m.n || 0) + " de 9 fotos" : "9 fotos pra fechar a cartela"); } },
     ranking: { cor: "#ffc94d", rotulo: "Ranking da noite", ic: SVG('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8.5 20h7"/>'),
-      titulo: c => "Quem mais bombou hoje", resumo: c => "Recado, foto e karaokê: muda ao vivo" }
+      titulo: c => "Quem mais bombou hoje", resumo: c => "Recado, foto e karaokê: muda ao vivo" },
+    solteiros: { cor: "#ff6f91", rotulo: "Noite dos solteiros", ic: SVG('<path d="M9.5 19.5S3 15.6 3 10.9A3.6 3.6 0 0 1 9.5 8.7a3.6 3.6 0 0 1 6.5 2.2c0 4.7-6.5 8.6-6.5 8.6z"/><path d="M15 5.2a3 3 0 0 1 5.6 1.8c0 2.4-1.6 4.3-3 5.6"/>'),
+      titulo: c => "Veio sem par? A gente puxa assunto", resumo: c => "3 perguntas e o app sugere alguém do bar" }
   };
-  const ORDEM_EV = ["concurso", "desafio", "enquete", "bingo", "roleta", "mesa", "contagem", "karaoke", "ranking"];
+  const ORDEM_EV = ["concurso", "desafio", "enquete", "bingo", "roleta", "mesa", "contagem", "karaoke", "solteiros", "ranking"];
   const chaveNoite = () => { const d = inicioDaNoite(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
   const chaveEvento = (k, c) => k + ":" + (ms(c.desde) || 0) + (k === "enquete" ? ":" + (c.id || "") : "");
   let eventosVistos = guardado.ler("natela-eventos-vistos", {});
@@ -2638,6 +2651,7 @@
   function abrirEvento(k) {
     const e = eventosAtivos().find(x => x.k === k); if (!e) return;
     marcarEventoVisto(e); eventoAberto = k; fotoEvento = null; assinaturaEvento = "";
+    if (k === "solteiros") abrirSolteiros();
     ir("tEvento"); renderEvento(); renderFaixas(); renderBadge();
   }
   const pBloco = (titulo, ...filhos) => { const b = el("section", "ev-bloco"); if (titulo) b.append(el("h4", "", titulo)); b.append(...filhos); return b; };
@@ -2651,6 +2665,7 @@
       S.jaConcorri, S.meuVoto, k0 === "enquete" ? S.votos : 0, k0 === "karaoke" ? [S.karaoke, S.karaokeErro] : 0,
       k0 === "roleta" ? (regraDaRoleta(e.c) || {}).slot : 0, k0 === "mesa" ? (perguntaDaMesa(e.c) || {}).slot : 0,
       k0 === "bingo" ? [S.bingos.map(b => [b.id, b.n, ms(b.fechou), b.fotos]), bingoEnviando] : 0,
+      k0 === "solteiros" ? assinaturaSolteiros() : 0,
       k0 === "ranking" ? rankingDaNoite(S.posts, S.karaoke, null).map(x => [x.k, x.nome, x.n]) : 0,
       (k0 === "concurso" || k0 === "desafio") ? [S.postsAcao.map(p => [p.id, p.nome, p.texto, (p.reacoes || {}).amor]), Array.from(S.curti)] : 0]);
     if (assinatura === assinaturaEvento && sc.childElementCount) return;
@@ -2713,6 +2728,7 @@
     if (k === "karaoke") out.push(blocoKaraoke());
     if (k === "bingo") out.push(...blocosBingo(c));
     if (k === "ranking") out.push(blocoRanking());
+    if (k === "solteiros") out.push(...blocosSolteiros());
     if (k === "contagem") {
       const d = ate(c);
       const r = el("div", "ev-relogio cont-relogio", d ? faltam(d) : "--:--");
@@ -2990,6 +3006,95 @@
     });
     b.append(el("p", "ev-mut", meu == null ? "Um voto por pessoa. Depois dá pra trocar." : "Tu votou em “" + (ops.find(o => o.i === meu) || {}).t + "”. Toca em outra opção pra trocar."));
     return b;
+  }
+
+  // ---- Noite dos solteiros: 3 perguntas e o servidor (/api/solteiros) sugere alguém, com assunto ----
+  // As respostas ficam só no servidor; aqui chega só o que as duas pessoas têm em comum.
+  let SOL = { dados: null, erro: "", carregando: false, editando: false, escolhas: [], em: 0 };
+  const assinaturaSolteiros = () => {
+    const s = SOL.dados && SOL.dados.sugestao, p = s && perfil(s.id);
+    return [SOL, sinalDe(EU), p ? [p.nome, sinalDe(p), ms(p.fotoV), fotosPerfil.size, S.interesses.has(p.id), S.matches.has(p.id), interesseEmMim(p.id), S.bloqueados.has(p.id),
+      S.drinksMandados.map(x => x.id + x.status), cardapio ? cardapio.length : -1, cardapioAtivo] : 0];
+  };
+  async function chamarSolteiros(pedido) {
+    try {
+      const t = await auth.currentUser.getIdToken();
+      const r = await fetch("/api/solteiros", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify(pedido) });
+      const j = await r.json().catch(() => ({}));
+      return r.ok ? j : { erro: j.erro || "erro" };
+    } catch (e) { return { erro: "rede" }; }
+  }
+  async function pedirSolteiros(pedido) {
+    if (SOL.carregando) return;
+    SOL.carregando = true; SOL.erro = ""; redesenhar();
+    const r = await chamarSolteiros(pedido);
+    SOL.carregando = false; SOL.em = Date.now();
+    if (r.erro) SOL.erro = r.erro;
+    else { SOL.dados = r; SOL.editando = false; SOL.escolhas = r.respostas ? r.respostas.slice() : []; }
+    redesenhar();
+    if (!r.erro && pedido.acao !== "ver") requestAnimationFrame(() => { if (telaAtual() === "tEvento") $("#eventoScroll").scrollTop = 0; });
+  }
+  function abrirSolteiros() {
+    const dono = EU.uid + chaveNoite();   // outra conta neste celular ou outra noite: começa do zero
+    if (SOL.dono !== dono) SOL = { dono, dados: null, erro: "", carregando: false, editando: false, escolhas: [], em: 0 };
+    ouvirCardapio(); SOL.editando = false;
+    if (abertoAgora(EU)) pedirSolteiros({ acao: "ver" });
+  }
+  function blocosSolteiros() {
+    if (!abertoAgora(EU)) return [
+      pBloco("Como funciona", passos(["Acende teu sinal verde. A galera vê a cor na tua foto até às 6h.", "Responde 3 perguntas rápidas.", "O app sugere alguém que também respondeu, com um assunto pra puxar conversa."]),
+        bt("Acender meu sinal verde", "sim", async () => { await marcarSinal("verde"); if (abertoAgora(EU)) pedirSolteiros({ acao: "ver" }); }),
+        el("p", "ev-mut", "Só participa quem quer. O telão nunca mostra quem está participando."))];
+    const d = SOL.dados;
+    if (SOL.erro) return [pBloco("", el("p", "ev-txt", SOL.erro === "rede" ? "Não deu pra conectar. Confere a internet e tenta de novo." : "Não deu agora. Tenta de novo em instantes."),
+      bt("Tentar de novo", "sim", () => pedirSolteiros(d && SOL.editando && podeMandarSolteiros() ? { acao: "responder", respostas: SOL.escolhas } : { acao: "ver" })))];
+    if (!d) return [pBloco("", el("p", "ev-mut", "Carregando..."))];
+    if (!d.respostas || SOL.editando) return [perguntasSolteiros(!!d.respostas)];
+    const pe = el("div", "sol-pe");
+    pe.append(bt("Mudar respostas", "", () => { SOL.editando = true; redesenhar(); }), bt("Sair da lista", "", sairSolteiros));
+    const s = d.sugestao;
+    // a pessoa apagou o sinal ou foi bloqueada depois da sugestão: busca outra
+    if (s && (S.bloqueados.has(s.id) || (S.noBar.some(x => x.id === s.id) && !abertoAgora(perfil(s.id))))) {
+      if (!SOL.carregando && Date.now() - SOL.em > 5000) setTimeout(() => pedirSolteiros({ acao: "ver" }), 0);
+      return [pBloco("", el("p", "ev-mut", "Procurando alguém pra ti...")), pe];
+    }
+    if (!s) {
+      const b = bt(SOL.carregando ? "Procurando..." : d.vistos ? "Ver todo mundo de novo" : "Procurar de novo", "sim", () => pedirSolteiros({ acao: d.vistos ? "outra" : "ver" })); b.disabled = SOL.carregando;
+      return [pBloco("", el("p", "ev-txt", d.vistos ? "Por enquanto, tu já viu todo mundo que respondeu." : "Tu tá na lista! Ainda não tem outra pessoa pra te sugerir."),
+        el("p", "ev-mut", "Chama a galera pra responder também e volta aqui daqui a pouco."), b), pe];
+    }
+    const p = Object.assign({}, perfil(s.id), { id: s.id, nome: s.nome });
+    const quem = pBloco("", avatar(s.id, "g"), el("h3", "", p.nome)); quem.classList.add("sol-quem");
+    if (s.comum.length) {
+      const c = el("div", "sol-comum"); s.comum.forEach(i => c.append(el("span", "", SOLTEIROS_PERGUNTAS[i].ops[d.respostas[i]])));
+      quem.append(el("p", "ev-mut", "Vocês têm em comum"), c);
+    }
+    quem.append(bt("Ver perfil", "", () => abrirPerfil(s.id)));
+    const outra = bt(SOL.carregando ? "Procurando..." : "Mostrar outra pessoa", "", () => pedirSolteiros({ acao: "outra" })); outra.disabled = SOL.carregando;
+    return [quem, pBloco("Pra puxar assunto", el("p", "sol-assunto", s.assunto)), pBloco("Ou começa pelo app", blocoSocial(p)), outra, pe];
+  }
+  const podeMandarSolteiros = () => SOLTEIROS_PERGUNTAS.every((_, i) => SOL.escolhas[i] != null);
+  function perguntasSolteiros(mudando) {
+    const b = pBloco("3 perguntas rápidas");
+    SOLTEIROS_PERGUNTAS.forEach((p, i) => {
+      const g = el("div", "sol-ops"); g.setAttribute("role", "group"); g.setAttribute("aria-label", p.q);
+      p.ops.forEach((t, j) => {
+        const o = el("button", "sol-op", t); o.type = "button"; o.setAttribute("aria-pressed", SOL.escolhas[i] === j);
+        o.onclick = () => { SOL.escolhas[i] = j; redesenhar(); }; g.append(o);
+      });
+      b.append(el("p", "ev-txt", p.q), g);
+    });
+    const vai = bt(SOL.carregando ? "Procurando..." : "Achar alguém", "sim", () => pedirSolteiros({ acao: "responder", respostas: SOL.escolhas }));
+    vai.disabled = SOL.carregando || !podeMandarSolteiros(); b.append(vai);
+    if (mudando) b.append(bt("Deixa como tá", "", () => { SOL.editando = false; SOL.escolhas = SOL.dados.respostas.slice(); redesenhar(); }));
+    b.append(el("p", "ev-mut", "Respondendo, tu também pode aparecer como sugestão pra outras pessoas. Elas só veem o que vocês responderam igual. Vale até às 6h."));
+    return b;
+  }
+  async function sairSolteiros() {
+    await pedirSolteiros({ acao: "sair" });
+    if (SOL.erro) return;
+    toast(EU.uid, "Pronto! Tu saiu da lista e tuas respostas foram apagadas.");
+    while (telaAtual() === "tEvento") voltarTela();
   }
   function votar(c, i) {
     S.meuVoto = i; renderEvento();

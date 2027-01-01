@@ -139,7 +139,14 @@ function dicasDoApp(temCardapio) {
 
 // Ações especiais: o que foi ligado antes da virada (6h) conta como desligado.
 // Assim nada fica ligado de uma noite pra outra, mesmo sem ninguém desligar.
-var ACOES_DA_NOITE = ["concurso", "desafio", "enquete", "roleta", "karaoke", "contagem", "jogo", "bingo", "ranking", "mesa"];
+var ACOES_DA_NOITE = ["concurso", "desafio", "enquete", "roleta", "karaoke", "contagem", "jogo", "bingo", "ranking", "mesa", "solteiros"];
+
+// Noite dos solteiros: as 3 perguntas do app. As opções seguem a mesma ordem dos ASSUNTOS de api/solteiros.js.
+var SOLTEIROS_PERGUNTAS = [
+  { q: "Tua noite hoje pede", ops: ["Conversa boa", "Dançar e cantar", "Risada e bagunça"] },
+  { q: "Teu primeiro pedido é", ops: ["Cerveja", "Drink", "Sem álcool"] },
+  { q: "Papo que te prende", ops: ["Música", "Viagem", "Série e filme", "Futebol"] }
+];
 function acoesDaNoite(d) {
   var dados = d.exists ? d.data({ serverTimestamps: "estimate" }) : {};
   var pendente = !!(d.metadata && d.metadata.hasPendingWrites), noite = inicioDaNoite().getTime(), velhas = [];

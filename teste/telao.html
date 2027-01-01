@@ -192,6 +192,11 @@
   .podio .lug.p2 .pos,.podio .lug.p3 .pos{background:var(--ink)}
   .podio .lug b{display:block;margin-top:calc(var(--u) * .8);font:700 calc(var(--u) * 1.8)/1.1 var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .podio .lug span{display:block;margin-top:calc(var(--u) * .3);font-family:var(--f-mono);font-size:calc(var(--u) * 1.3);letter-spacing:.08em;color:var(--c)}
+  .sol-tv{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column}
+  .sol-tv li{display:flex;align-items:center;font:600 calc(var(--u) * 2.6)/1.2 var(--f-body);padding:calc(var(--u) * 1.1) 0;border-bottom:1px solid var(--line)}
+  .sol-tv li:last-child{border-bottom:0}
+  .sol-tv i{flex:none;width:calc(var(--u) * 4.5);font:400 calc(var(--u) * 4)/1 var(--f-display);color:var(--c)}
+  .sol-tv b{font-weight:600}
   .ev-vazio{font-family:var(--f-display);text-transform:uppercase;font-size:calc(var(--u) * 3);color:var(--muted);line-height:1.05}
   .ev-regra{font:600 calc(var(--u) * 2)/1.3 var(--f-body);color:var(--ink);margin:0;max-width:calc(var(--u) * 60)}
   .miniaturas{display:flex;margin-top:calc(var(--u) * 1.4)}
@@ -436,7 +441,7 @@
 <script src="config.js?v=202612301540"></script>
 <script>window.SESSAO_EQUIPE = true;</script>
 <script src="marca.js?v=202612192251"></script>
-<script src="comum.js?v=202612301540"></script>
+<script src="comum.js?v=202701011414"></script>
 <script src="equipe.js?v=202612192251"></script>
 <script>
   // Escrito sem recursos novos de JavaScript pra rodar em navegador de Smart TV
@@ -800,10 +805,11 @@
     musica: { cor: "#7cc6fe", rotulo: "Pedidos de música", ic: svgIc('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'), titulo: c => "Pede tua música pelo app" },
     contagem: { cor: "#ffd166", rotulo: "Contagem", ic: svgIc('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'), titulo: c => c.titulo || "Falta pouco" },
     bingo: { cor: "#ff8fc2", rotulo: "Missões da noite", ic: svgIc('<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/>'), titulo: c => "9 missões pra fechar a cartela" },
-    ranking: { cor: "#ffc94d", rotulo: "Ranking da noite", ic: svgIc('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8.5 20h7"/>'), titulo: c => "Quem mais bombou hoje" }
+    ranking: { cor: "#ffc94d", rotulo: "Ranking da noite", ic: svgIc('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8.5 20h7"/>'), titulo: c => "Quem mais bombou hoje" },
+    solteiros: { cor: "#ff6f91", rotulo: "Noite dos solteiros", ic: svgIc('<path d="M9.5 19.5S3 15.6 3 10.9A3.6 3.6 0 0 1 9.5 8.7a3.6 3.6 0 0 1 6.5 2.2c0 4.7-6.5 8.6-6.5 8.6z"/><path d="M15 5.2a3 3 0 0 1 5.6 1.8c0 2.4-1.6 4.3-3 5.6"/>'), titulo: c => "Veio sem par? O app puxa assunto" }
   };
   // O karaokê não aparece no telão (só no app)
-  const ORDEM_EV = ["concurso", "desafio", "enquete", "bingo", "roleta", "mesa", "contagem", "ranking"];
+  const ORDEM_EV = ["concurso", "desafio", "enquete", "bingo", "roleta", "mesa", "contagem", "solteiros", "ranking"];
   let A = {}, postsAcao = [], curtidasPor = {}, votos = [];
   let cartelasBingo = [], postsRanking = [], curtidasRanking = {}, cantouRanking = [];
   function eventosAtivos() { return ORDEM_EV.filter(k => A[k] && A[k].ativo).map(k => ({ k: k, c: A[k], m: EVENTOS[k] })); }
@@ -1044,6 +1050,10 @@
       corpo = rk.length ? '<ol class="bingo-tv">' + rk.map((b, i) => '<li class="' + (b.fechou ? "fechou" : "") + '"><i>' + (i + 1) + "º</i><b>" + escHtml(b.nome) + "</b><span>" + (b.fechou ? "Fechou!" : (b.n || 0) + " de 9") + "</span></li>").join("") + "</ol>"
         : '<div class="ev-vazio">Ninguém começou ainda.<br>Pega a tua cartela!</div>';
       cta = "Cada missão é uma foto. Pega a cartela: <b>menu</b> › <b>Eventos da noite</b>";
+    } else if (k === "solteiros") {
+      // Nunca mostra nome nem quantidade: quem participa só aparece no app, pra quem também participa
+      corpo = '<ol class="sol-tv"><li><i>1</i><b>Acende o sinal verde no app</b></li><li><i>2</i><b>Responde 3 perguntas rápidas</b></li><li><i>3</i><b>O app sugere alguém do bar e um assunto</b></li></ol>';
+      cta = "Entra pelo app: <b>menu</b> › <b>Eventos da noite</b>";
     } else if (k === "ranking") {
       const rk = rankingDaNoite(postsRanking, cantouRanking, curtidasRanking);
       corpo = rk.length ? '<div class="rk-tv">' + rk.map(x => "<div><small>" + escHtml(x.rotulo) + "</small><b>" + escHtml(x.nome) + "</b><span><em>" + x.n + " " + x.un + "</em>" + (x.detalhe ? " · " + escHtml(x.detalhe) : "") + "</span></div>").join("") + "</div>"
