@@ -652,6 +652,14 @@
           <p class="anunciado" id="bMsg" role="status"></p>
         </article>
 
+        <!-- Noite dos solteiros -->
+        <article class="acao" id="ac-solteiros" style="--c:#ff6f91">
+          <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 19.5S3 15.6 3 10.9A3.6 3.6 0 0 1 9.5 8.7a3.6 3.6 0 0 1 6.5 2.2c0 4.7-6.5 8.6-6.5 8.6z"/><path d="M15 5.2a3 3 0 0 1 5.6 1.8c0 2.4-1.6 4.3-3 5.6"/></svg></span><div><h3>Noite dos solteiros</h3><p class="acao-curto">O app sugere alguém do bar e dá um assunto pra puxar conversa.</p><p class="acao-como">Quem está de sinal verde responde 3 perguntas rápidas no app. O app sugere outra pessoa que também respondeu e mostra o que as duas têm em comum. O telão só convida: nunca mostra quem está participando. As respostas ninguém vê, nem a equipe do bar.</p><span class="estado" id="est-solteiros">Desligado</span></div>
+          <label class="chave" title="Ligar ou desligar"><input type="checkbox" id="lig-solteiros" aria-label="Ligar Noite dos solteiros"><span></span></label></div>
+          <div class="acao-prev"><div class="pv" aria-hidden="true"><span class="pv-t">Vocês têm em comum</span><span class="pv-l"><b>Música</b></span><span class="pv-l"><b>Cerveja</b></span></div><p class="acao-bom">Bom pra noite com bastante gente nova</p></div>
+          <button type="button" class="acao-abrir" data-abre="ac-solteiros">Ver como funciona</button>
+        </article>
+
         <!-- Ranking da noite -->
         <article class="acao" id="ac-ranking" style="--c:#ffc94d">
           <div class="acao-topo"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8.5 20h7"/></svg></span><div><h3>Ranking da noite</h3><p class="acao-curto">Os destaques da noite no telão. Liga sozinho no fim da noite.</p><p class="acao-como">Mostra no telão e no app o recado mais reagido, a foto mais curtida, quem mais cantou e quem mais mandou pro telão. Bom pra ligar perto do fim da noite.</p><span class="estado" id="est-ranking">Desligado</span></div>
@@ -745,7 +753,7 @@
 <script src="config.js?v=202612301540"></script>
 <script>window.SESSAO_EQUIPE = true;</script>
 <script src="marca.js?v=202612192251"></script>
-<script src="comum.js?v=202612301540"></script>
+<script src="comum.js?v=202701011414"></script>
 <script src="equipe.js?v=202612192251"></script>
 <script>
   const $ = id => document.getElementById(id);
@@ -1083,7 +1091,7 @@
 
   // =================== AÇÕES ESPECIAIS ===================
   // Tudo fica em config/acoes (a equipe liga/desliga e configura). O app e o telão leem de lá.
-  const ACOES = ["concurso", "desafio", "enquete", "bingo", "roleta", "karaoke", "ranking"];   // 18/12: contagem saiu; "Quem da mesa?" escondido (lennon não curtiu)
+  const ACOES = ["concurso", "desafio", "enquete", "bingo", "roleta", "karaoke", "solteiros", "ranking"];   // 18/12: contagem saiu; "Quem da mesa?" escondido (lennon não curtiu)
   let bCartelas = [];        // cartelas do bingo da noite
   let A = {};                // config/acoes atual
   let postsNoite = [];       // posts da noite (pra concurso e desafio)
